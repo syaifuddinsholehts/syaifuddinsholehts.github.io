@@ -84,7 +84,7 @@ tailwind.config = {
     <div class="flex items-center justify-between h-[72px]">
       <!-- Logo -->
       <a href="#home" class="flex items-center gap-1 shrink-0">
-        <span class="text-[26px] font-extrabold tracking-tight text-ink">Syaifuddin<span class="text-peachd">.</span></span>
+        <span class="logo-text text-[26px] font-extrabold tracking-tight text-ink">Syaifuddin<span class="text-peachd">.</span></span>
       </a>
 
       <!-- Desktop Nav -->
@@ -131,33 +131,33 @@ tailwind.config = {
       <!-- Left -->
       <div class="lg:col-span-6 gsap-hero-element relative z-10">
         <div class="flex items-center gap-3 mb-4">
-          <span class="text-[11px] font-bold tracking-[0.22em] text-ink/70 uppercase">Hello, I'm</span>
+          <span id="hero-greeting" class="text-[11px] font-bold tracking-[0.22em] text-ink/70 uppercase">Hello, I'm</span>
           <span class="h-px w-10 bg-ink/30"></span>
-          <span class="text-[11px] font-bold tracking-[0.22em] text-ink/70 uppercase hidden sm:inline">ASN & Profesional Kebijakan</span>
+          <span id="hero-badge" class="text-[11px] font-bold tracking-[0.22em] text-ink/70 uppercase hidden sm:inline">ASN & Profesional Kebijakan</span>
         </div>
 
-        <h1 class="text-[52px] leading-[0.95] sm:text-[72px] lg:text-[84px] font-extrabold tracking-tight text-ink">
+        <h1 id="hero-name" class="text-[52px] leading-[0.95] sm:text-[72px] lg:text-[84px] font-extrabold tracking-tight text-ink">
           Syaifuddin<br>
           <span class="relative inline-block">Sholeh Ts
             <svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 220 10" fill="none"><path d="M3 7 Q 30 2, 60 6 T 120 6 T 180 6 T 217 5" stroke="#E8A87C" stroke-width="3" stroke-linecap="round"/></svg>
           </span>
         </h1>
 
-        <p class="mt-7 text-[22px] sm:text-[28px] leading-[1.25] font-bold text-ink max-w-[520px]">
+        <p id="hero-title" class="mt-7 text-[22px] sm:text-[28px] leading-[1.25] font-bold text-ink max-w-[520px]">
           Penelaah Teknis Kebijakan<br>
           Yang Membangun <span class="script font-bold text-peachd text-[30px] sm:text-[38px] leading-none">Pengalaman Digital</span><br>
           Yang Disukai Masyarakat.
         </p>
 
-        <p class="mt-4 text-[15px] leading-relaxed text-ink2/80 max-w-[480px]">
+        <p id="hero-desc" class="mt-4 text-[15px] leading-relaxed text-ink2/80 max-w-[480px]">
           Saya membantu instansi dan bisnis mengubah ide menjadi produk digital yang indah, cepat, dan berdampak — melalui perencanaan berbasis data dan teknologi yang etis.
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-4">
-          <a href="#work" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
+          <a id="hero-primary-btn" href="#work" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
             Lihat Karya Saya <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
-          <a href="#about" class="group inline-flex items-center gap-3 font-semibold text-sm text-ink">
+          <a id="hero-secondary-btn" href="#about" class="group inline-flex items-center gap-3 font-semibold text-sm text-ink">
             <span class="w-11 h-11 rounded-full bg-white border border-black/10 shadow-card flex items-center justify-center group-hover:scale-105 transition"><i class="fa-solid fa-play text-[11px] ml-0.5"></i></span>
             Kenalan Dulu
           </a>
@@ -173,13 +173,13 @@ tailwind.config = {
           </div>
           <div class="flex items-center gap-2 text-[13px] font-medium text-ink2">
             <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
-            Tersedia untuk proyek baru
+            <span id="hero-availability">Tersedia untuk proyek baru</span>
           </div>
         </div>
 
         <!-- handwritten note -->
         <div class="hidden md:block absolute -top-2 right-2 lg:right-6 rotate-[-4deg] pointer-events-none">
-          <p class="script text-[26px] leading-[0.9] text-ink/80">Good Design<br>Brighter<br>Tomorrow</p>
+          <p id="hero-note" class="script text-[26px] leading-[0.9] text-ink/80">Good Design<br>Brighter<br>Tomorrow</p>
           <svg class="doodle-arrow mt-1 ml-8" width="42" height="28" viewBox="0 0 42 28" fill="none"><path d="M4 4 C 14 18, 24 20, 36 14" stroke="#E8A87C" stroke-width="2" stroke-linecap="round"/><path d="M30 12 L37 14 L33 20" stroke="#E8A87C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </div>
@@ -189,7 +189,7 @@ tailwind.config = {
         <div class="relative max-w-[520px] mx-auto">
           <!-- arch frame -->
           <div class="relative arch overflow-hidden bg-peach shadow-soft aspect-[4/4.6] sm:aspect-[4/4.2]">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
+            <img id="hero-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent"></div>
           </div>
 
@@ -202,21 +202,21 @@ tailwind.config = {
           <!-- badge 100+ -->
           <div class="float-slow absolute -right-2 sm:-right-6 top-10 bg-white rounded-2xl shadow-soft px-5 py-4 flex items-center gap-3">
             <div>
-              <p class="text-[22px] font-extrabold leading-none text-ink">100+</p>
-              <p class="text-[11px] text-ink2/70 mt-1 leading-tight">Proyek & Dokumen<br>Selesai</p>
+              <p id="hero-badge1-value" class="text-[22px] font-extrabold leading-none text-ink">100+</p>
+              <p id="hero-badge1-label" class="text-[11px] text-ink2/70 mt-1 leading-tight">Proyek & Dokumen<br>Selesai</p>
             </div>
             <span class="text-peachd text-lg">✦</span>
           </div>
 
           <!-- badge 5+ -->
           <div class="float-slower absolute left-2 sm:-left-6 bottom-10 bg-white rounded-2xl shadow-soft px-5 py-4">
-            <p class="text-[22px] font-extrabold leading-none text-ink">5+ <span class="text-peachd">Tahun</span></p>
-            <p class="text-[11px] text-ink2/70 mt-1">Pengalaman Profesional</p>
+            <p id="hero-badge2-value" class="text-[22px] font-extrabold leading-none text-ink">5+ <span class="text-peachd">Tahun</span></p>
+            <p id="hero-badge2-label" class="text-[11px] text-ink2/70 mt-1">Pengalaman Profesional</p>
           </div>
 
           <!-- vertical handwritten -->
           <div class="hidden lg:block absolute -right-10 bottom-24 rotate-3 pointer-events-none">
-            <p class="script text-[24px] leading-[0.9] text-ink/80 text-right">Ideas<br>Design<br>Create<br>Repeat ♡</p>
+            <p id="hero-vertical-note" class="script text-[24px] leading-[0.9] text-ink/80 text-right">Ideas<br>Design<br>Create<br>Repeat ♡</p>
           </div>
 
           <!-- sparkles -->
@@ -237,7 +237,7 @@ tailwind.config = {
         <!-- photo -->
         <div class="lg:col-span-3 relative">
           <div class="relative rounded-[28px] overflow-hidden aspect-[4/4.4] bg-cream2">
-            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Profil" class="w-full h-full object-cover grayscale">
+            <img id="about-image" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Profil" class="w-full h-full object-cover grayscale">
           </div>
           <span class="absolute -top-3 -left-3 text-ink/40 text-xl rotate-12">✦</span>
           <span class="absolute -bottom-3 -right-2 script text-[28px] text-peachd rotate-[-6deg] hidden sm:block">hello! 👋</span>
@@ -249,22 +249,22 @@ tailwind.config = {
             <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-ink/60">About Me</span>
             <span class="h-px w-10 bg-ink/20"></span>
           </div>
-          <h2 class="text-[30px] sm:text-[38px] leading-[1.1] font-extrabold text-ink">
+          <h2 id="about-title" class="text-[30px] sm:text-[38px] leading-[1.1] font-extrabold text-ink">
             Mengubah Ide Menjadi<br><span class="squiggle">Pengalaman yang Bermakna</span>
           </h2>
-          <p class="mt-5 text-[15px] leading-relaxed text-ink2/80">
+          <p id="about-desc" class="mt-5 text-[15px] leading-relaxed text-ink2/80">
             Saya <strong class="text-ink">Syaifuddin Sholeh Ts</strong>, ASN Penelaah Teknis Kebijakan di Pengadilan Agama Amuntai, Mahkamah Agung RI. Berlatar belakang Sosiologi UIN Sunan Kalijaga, saya memadukan strategi, desain, dan teknologi untuk membantu instansi tumbuh dan memberikan dampak nyata bagi pelayanan publik.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-4">
-            <a href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full">
+            <a id="about-button" href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full">
               <i class="fa-solid fa-download text-xs"></i> Unduh Resume
             </a>
-            <span class="script text-[26px] text-ink/70 rotate-[-3deg]">Design A Better You <span class="text-peachd">↗</span></span>
+            <span id="about-note" class="script text-[26px] text-ink/70 rotate-[-3deg]">Design A Better You <span class="text-peachd">↗</span></span>
           </div>
         </div>
 
         <!-- stats -->
-        <div class="lg:col-span-3 space-y-5">
+        <div id="about-stats" class="lg:col-span-3 space-y-5">
           <div class="flex items-center gap-4">
             <span class="w-12 h-12 rounded-2xl bg-mint flex items-center justify-center text-emerald-600 text-lg shrink-0"><i class="fa-regular fa-folder-open"></i></span>
             <div><p class="font-extrabold text-ink leading-none">100+</p><p class="text-[12px] text-ink2/70 mt-1">Dokumen & Proyek Selesai</p></div>
@@ -295,7 +295,7 @@ tailwind.config = {
       <span class="absolute right-4 sm:right-24 top-0 text-ink/30 text-xl hidden sm:block">✦</span>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <!-- card 1 -->
       <div class="card-hover bg-peach rounded-[28px] p-7 relative min-h-[240px] flex flex-col gsap-fade-up">
         <span class="w-12 h-12 rounded-full bg-white/70 flex items-center justify-center text-ink text-xl mb-5"><i class="fa-solid fa-pen-nib"></i></span>
@@ -327,7 +327,7 @@ tailwind.config = {
     </div>
 
     <!-- detail list -->
-    <div class="mt-6 bg-white rounded-[28px] border border-black/5 shadow-card p-6 sm:p-8 grid md:grid-cols-3 gap-6 gsap-fade-up">
+    <div id="skill-details" class="mt-6 bg-white rounded-[28px] border border-black/5 shadow-card p-6 sm:p-8 grid md:grid-cols-3 gap-6 gsap-fade-up">
       <div>
         <h4 class="font-bold text-ink flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-peachd"></span> Perencanaan</h4>
         <ul class="mt-3 space-y-2 text-[13.5px] text-ink2/80">
@@ -361,7 +361,7 @@ tailwind.config = {
       <a href="#experience" class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:gap-3 transition-all">Lihat Semua Pengalaman <i class="fa-solid fa-arrow-right text-xs"></i></a>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
+    <div id="featured-grid" class="grid md:grid-cols-3 gap-6">
       <!-- project 1 -->
       <article class="group gsap-fade-up">
         <div class="rounded-[28px] overflow-hidden bg-white shadow-card aspect-[4/3] relative">
@@ -410,7 +410,7 @@ tailwind.config = {
     <div id="experience" class="mt-14 grid lg:grid-cols-12 gap-8">
       <div class="lg:col-span-7 bg-white rounded-[28px] border border-black/5 shadow-card p-6 sm:p-8 gsap-fade-up">
         <h3 class="font-extrabold text-xl text-ink mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-peach flex items-center justify-center text-sm"><i class="fa-solid fa-briefcase"></i></span> Jejak Karir</h3>
-        <div class="space-y-7">
+        <div id="timeline-list" class="space-y-7">
           <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Penelaah Teknis Kebijakan</h4><span class="text-[11px] font-bold bg-peach px-3 py-1 rounded-full">Juni 2025 — Sekarang</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai, MA RI — Hulu Sungai Utara, Kalsel</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Dukungan teknis perencanaan strategis, monev & evaluasi capaian instansi.</li><li>Sistem otomasi tugas repetitif yang memangkas waktu operasional.</li><li>Tools AI untuk analisis kebijakan & laporan dengan keamanan data terjaga.</li></ul></div></div>
           <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Analis Perencanaan, Evaluasi & Pelaporan</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Apr 2022 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai Kelas 1 B</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Analisis kinerja berbasis IKU & sasaran strategis.</li><li>Penyusunan LAKIP & dokumen perencanaan tahunan.</li><li>Koordinasi verifikasi data dengan eselon I Mahkamah Agung.</li></ul></div></div>
           <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Graphic Designer (Freelance)</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Mei 2016 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Fiverr — Remote</p><p class="mt-2 text-[13.5px] text-ink2/80">Identitas visual & konten multimedia untuk klien internasional, end-to-end dari brief hingga delivery.</p></div></div>
@@ -424,19 +424,19 @@ tailwind.config = {
         <div class="bg-ink text-white rounded-[28px] p-7 sm:p-8 relative overflow-hidden gsap-fade-up">
           <span class="absolute -right-4 -top-4 text-white/10 text-[110px]"><i class="fa-solid fa-graduation-cap"></i></span>
           <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-white/60">Pendidikan</span>
-          <h3 class="mt-2 text-2xl font-extrabold">S1 Sosiologi</h3>
-          <p class="text-peachd font-semibold">UIN Sunan Kalijaga Yogyakarta</p>
-          <p class="text-white/60 text-[13px] mt-1 font-mono">FISHUM | 2016 — 2021</p>
+          <h3 id="education-degree" class="mt-2 text-2xl font-extrabold">S1 Sosiologi</h3>
+          <p id="education-school" class="text-peachd font-semibold">UIN Sunan Kalijaga Yogyakarta</p>
+          <p id="education-meta" class="text-white/60 text-[13px] mt-1 font-mono">FISHUM | 2016 — 2021</p>
           <div class="mt-5 bg-white/10 rounded-2xl p-4 backdrop-blur">
             <p class="text-[12px] font-bold tracking-wide text-white/70 uppercase">Skripsi</p>
-            <p class="italic text-[14px] leading-relaxed mt-1">"Kapitalisme Terselubung pada Bisnis Digital; Studi Kasus GOJEK (2010–2020)"</p>
-            <p class="text-white/60 text-[12px] mt-2">Teori skizoanalisis Deleuze & Guattari — pergeseran sharing economy ke kapitalisme eksploitatif.</p>
+            <p id="education-thesis" class="italic text-[14px] leading-relaxed mt-1">"Kapitalisme Terselubung pada Bisnis Digital; Studi Kasus GOJEK (2010–2020)"</p>
+            <p id="education-thesis-desc" class="text-white/60 text-[12px] mt-2">Teori skizoanalisis Deleuze & Guattari — pergeseran sharing economy ke kapitalisme eksploitatif.</p>
           </div>
         </div>
 
         <div class="bg-white rounded-[28px] border border-black/5 shadow-card p-7 gsap-fade-up">
           <h3 class="font-extrabold text-ink flex items-center gap-3 mb-5"><span class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 text-sm"><i class="fa-solid fa-trophy"></i></span> Prestasi & Aktivitas</h3>
-          <div class="space-y-4">
+          <div id="achievements-list" class="space-y-4">
             <div class="flex gap-3"><span class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0"><i class="fa-solid fa-medal"></i></span><div><p class="font-bold text-[14px] text-ink">Juara 2 Business Model Canvas</p><p class="text-[12.5px] text-ink2/70">Mewakili UIN Sunan Kalijaga bersama FEBI (2019)</p></div></div>
             <div class="flex gap-3"><span class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0"><i class="fa-solid fa-award"></i></span><div><p class="font-bold text-[14px] text-ink">Juara I Debat DIY & Jateng</p><p class="text-[12.5px] text-ink2/70">Kompetisi debat antar universitas (2019)</p></div></div>
             <div class="flex gap-3"><span class="w-10 h-10 rounded-xl bg-sky2 flex items-center justify-center text-sky-600 shrink-0"><i class="fa-solid fa-microphone"></i></span><div><p class="font-bold text-[14px] text-ink">Best Speaker Debat Jawa</p><p class="text-[12.5px] text-ink2/70">Penghargaan pembicara terbaik (2018)</p></div></div>
@@ -456,7 +456,7 @@ tailwind.config = {
       <h2 class="mt-2 text-[34px] sm:text-[44px] font-extrabold tracking-tight text-ink">Apa Kata Mereka <span class="text-peachd text-2xl align-top">✦</span></h2>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-5">
+    <div id="testimonials-grid" class="grid md:grid-cols-3 gap-5">
       <figure class="card-hover bg-white rounded-[28px] border border-black/5 shadow-card p-7 gsap-fade-up">
         <span class="script text-[42px] leading-none text-peachd">"</span>
         <blockquote class="text-[14.5px] leading-relaxed text-ink2/90 -mt-2">Syaifuddin adalah analis yang teliti dan kreatif. Ia memahami kebutuhan unit kami dengan sempurna dan selalu melampaui ekspektasi dalam setiap laporan.</blockquote>
@@ -497,7 +497,7 @@ tailwind.config = {
         <svg width="260" height="180" viewBox="0 0 260 180" fill="none"><ellipse cx="70" cy="150" rx="55" ry="28" fill="#fff" opacity=".7"/><path d="M70 150 C 60 110, 40 90, 20 80 C 45 78, 65 95, 72 120 Z" fill="#7BA05B"/><path d="M72 150 C 78 105, 95 80, 120 65 C 118 95, 100 125, 80 140 Z" fill="#8FBC7A"/><path d="M75 150 C 85 120, 110 105, 135 100 C 125 125, 100 142, 82 148 Z" fill="#6B9A52"/></svg>
       </div>
       <div class="absolute right-6 top-6 rotate-3 pointer-events-none hidden md:block">
-        <p class="script text-[26px] leading-[0.9] text-ink/80 text-right">Great Ideas Start<br>with a<br>Conversation ♡</p>
+        <p id="cta-note" class="script text-[26px] leading-[0.9] text-ink/80 text-right">Great Ideas Start<br>with a<br>Conversation ♡</p>
       </div>
 
       <div class="relative max-w-2xl">
@@ -505,11 +505,11 @@ tailwind.config = {
           <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-ink/60">Let's Work Together</span>
           <span class="h-px w-10 bg-ink/20"></span>
         </div>
-        <h2 class="text-[34px] sm:text-[48px] leading-[1.05] font-extrabold tracking-tight text-ink">Punya Proyek<br>dalam Pikiran?</h2>
-        <p class="mt-4 text-[15px] leading-relaxed text-ink2/80 max-w-lg">Mari ciptakan sesuatu yang luar biasa bersama. Saya selalu terbuka untuk mendiskusikan ide baru, peluang, dan proyek kreatif — dari transformasi birokrasi hingga desain digital.</p>
+        <h2 id="cta-title" class="text-[34px] sm:text-[48px] leading-[1.05] font-extrabold tracking-tight text-ink">Punya Proyek<br>dalam Pikiran?</h2>
+        <p id="cta-desc" class="mt-4 text-[15px] leading-relaxed text-ink2/80 max-w-lg">Mari ciptakan sesuatu yang luar biasa bersama. Saya selalu terbuka untuk mendiskusikan ide baru, peluang, dan proyek kreatif — dari transformasi birokrasi hingga desain digital.</p>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
+          <a id="cta-button" href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
             Hubungi Saya <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <a href="https://linkedin.com/in/syaifuddin-sholeh-ts-850647193" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-black/10 font-semibold text-sm px-6 py-3.5 rounded-full text-ink hover:bg-white transition">
@@ -518,8 +518,8 @@ tailwind.config = {
         </div>
 
         <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink2/80">
-          <span><i class="fa-regular fa-envelope mr-2 text-peachd"></i>syaifuddinsholehtsani@gmail.com</span>
-          <span><i class="fa-solid fa-location-dot mr-2 text-peachd"></i>Amuntai, Hulu Sungai Utara, Kalsel</span>
+          <span><i class="fa-regular fa-envelope mr-2 text-peachd"></i><span id="cta-email">syaifuddinsholehtsani@gmail.com</span></span>
+          <span><i class="fa-solid fa-location-dot mr-2 text-peachd"></i><span id="cta-location">Amuntai, Hulu Sungai Utara, Kalsel</span></span>
         </div>
       </div>
     </div>
@@ -531,8 +531,8 @@ tailwind.config = {
   <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
       <div class="text-center lg:text-left">
-        <p class="text-[26px] font-extrabold tracking-tight text-ink">Syaifuddin<span class="text-peachd">.</span></p>
-        <p class="text-[13px] text-ink2/70 mt-1">Designing a Better Digital Tomorrow.</p>
+        <p class="logo-text text-[26px] font-extrabold tracking-tight text-ink">Syaifuddin<span class="text-peachd">.</span></p>
+        <p id="footer-tagline" class="text-[13px] text-ink2/70 mt-1">Designing a Better Digital Tomorrow.</p>
       </div>
       <nav class="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13.5px] font-medium text-ink2">
         <a href="#home" class="hover:text-ink">Home</a>
@@ -550,8 +550,9 @@ tailwind.config = {
       </div>
     </div>
     <div class="mt-8 pt-6 border-t border-black/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-ink2/60">
-      <p>© <span id="current-year"></span> Syaifuddin Sholeh Ts. All rights reserved.</p>
-      <p>ASN Mahkamah Agung RI (LHKASN terdaftar) • Amuntai, Kalimantan Selatan</p>
+      <p>© <span id="current-year"></span> <span id="footer-copyright">Syaifuddin Sholeh Ts</span>. All rights reserved.</p>
+      <p id="footer-note">ASN Mahkamah Agung RI (LHKASN terdaftar) • Amuntai, Kalimantan Selatan</p>
+      <a href="admin.html" class="hover:text-ink font-semibold">Admin Dashboard →</a>
     </div>
   </div>
 </footer>
@@ -609,5 +610,182 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
+
+<!-- ============ DYNAMIC CONTENT (dari content.json / draft admin) ============ -->
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const br = s => esc(s).replace(/\n/g,'<br>');
+  const setText = (id, v) => { const el=$(id); if(el && v!=null) el.textContent=v; };
+  const setHTML = (id, v) => { const el=$(id); if(el && v!=null) el.innerHTML=br(v); };
+
+  function applyContent(c){
+    if(!c) return;
+    try{
+      // Logo
+      if(c.site?.logo){ document.querySelectorAll('.logo-text').forEach(el=>{ el.innerHTML = esc(c.site.logo) + '<span class="text-peachd">.</span>'; }); }
+      setText('footer-tagline', c.site?.tagline);
+      setText('footer-copyright', c.site?.copyrightName);
+      setText('footer-note', c.site?.footerNote);
+
+      // Hero
+      const h = c.hero || {};
+      setText('hero-greeting', h.greeting);
+      setText('hero-badge', h.badge);
+      if($('hero-name') && h.nameLine1) $('hero-name').innerHTML = esc(h.nameLine1) + '<br><span class="relative inline-block">' + esc(h.nameLine2||'') + '<svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 220 10" fill="none"><path d="M3 7 Q 30 2, 60 6 T 120 6 T 180 6 T 217 5" stroke="#E8A87C" stroke-width="3" stroke-linecap="round"/></svg></span>';
+      if($('hero-title') && h.titleLine1) $('hero-title').innerHTML = esc(h.titleLine1) + '<br>' + esc(h.titleBefore||'') + ' <span class="script font-bold text-peachd text-[30px] sm:text-[38px] leading-none">' + esc(h.titleScript||'') + '</span><br>' + esc(h.titleAfter||'');
+      setText('hero-desc', h.description);
+      if($('hero-primary-btn') && h.primaryButton){ $('hero-primary-btn').href = h.primaryLink||'#work'; $('hero-primary-btn').innerHTML = esc(h.primaryButton) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; }
+      if($('hero-secondary-btn') && h.secondaryButton){ $('hero-secondary-btn').href = h.secondaryLink||'#about'; $('hero-secondary-btn').innerHTML = '<span class="w-11 h-11 rounded-full bg-white border border-black/10 shadow-card flex items-center justify-center group-hover:scale-105 transition"><i class="fa-solid fa-play text-[11px] ml-0.5"></i></span> ' + esc(h.secondaryButton); }
+      setText('hero-availability', h.availability);
+      setHTML('hero-note', h.note);
+      setHTML('hero-vertical-note', h.verticalNote);
+      if($('hero-image') && h.image) $('hero-image').src = h.image;
+      setText('hero-badge1-value', h.badge1Value);
+      setHTML('hero-badge1-label', h.badge1Label);
+      if($('hero-badge2-value') && h.badge2Value) $('hero-badge2-value').innerHTML = esc(h.badge2Value) + ' <span class="text-peachd">Tahun</span>';
+      setText('hero-badge2-label', h.badge2Label);
+      // social links in hero (first 3 anchors in social row)
+      const socialRow = document.querySelector('#home .mt-8 .flex.items-center.gap-3');
+      if(socialRow){
+        const links = socialRow.querySelectorAll('a');
+        if(links[0] && h.linkedin) links[0].href = h.linkedin;
+        if(links[1] && h.instagram) links[1].href = h.instagram;
+        if(links[2] && h.email) links[2].href = 'mailto:' + h.email;
+      }
+
+      // About
+      const a = c.about || {};
+      if($('about-image') && a.image) $('about-image').src = a.image;
+      setHTML('about-title', a.title);
+      if($('about-desc') && a.description) $('about-desc').innerHTML = esc(a.description);
+      if($('about-button') && a.button){ $('about-button').href = a.buttonLink||'#'; $('about-button').innerHTML = '<i class="fa-solid fa-download text-xs"></i> ' + esc(a.button); }
+      if($('about-note') && a.note) $('about-note').innerHTML = esc(a.note) + ' <span class="text-peachd">↗</span>';
+      if($('about-stats') && Array.isArray(a.stats)){
+        $('about-stats').innerHTML = a.stats.map((s,i)=>`
+          ${i>0?'<div class="h-px bg-black/5"></div>':''}
+          <div class="flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl ${esc(s.color||'bg-peach')} flex items-center justify-center text-lg shrink-0"><i class="${esc(s.icon||'fa-solid fa-star')}"></i></span>
+            <div><p class="font-extrabold text-ink leading-none">${esc(s.value)}</p><p class="text-[12px] text-ink2/70 mt-1">${esc(s.label)}</p></div>
+          </div>`).join('');
+      }
+
+      // Skills
+      if($('skills-grid') && Array.isArray(c.skills)){
+        $('skills-grid').innerHTML = c.skills.map(s=>`
+          <div class="card-hover ${esc(s.bg||'bg-peach')} rounded-[28px] p-7 relative min-h-[240px] flex flex-col">
+            <span class="w-12 h-12 rounded-full bg-white/70 flex items-center justify-center text-ink text-xl mb-5"><i class="${esc(s.icon||'fa-solid fa-star')}"></i></span>
+            <h3 class="font-extrabold text-[19px] text-ink">${esc(s.title)}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-ink2/80 flex-1">${esc(s.description)}</p>
+            <span class="self-end w-9 h-9 rounded-full bg-white flex items-center justify-center text-ink text-xs shadow-card"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>`).join('');
+      }
+      if($('skill-details') && Array.isArray(c.skillDetails)){
+        $('skill-details').innerHTML = c.skillDetails.map(g=>`
+          <div>
+            <h4 class="font-bold text-ink flex items-center gap-2"><span class="w-2 h-2 rounded-full ${esc(g.color||'bg-peachd')}"></span> ${esc(g.title)}</h4>
+            <ul class="mt-3 space-y-2 text-[13.5px] text-ink2/80">${(g.items||[]).map(it=>`<li>✓ ${esc(it)}</li>`).join('')}</ul>
+          </div>`).join('');
+      }
+
+      // Featured
+      if($('featured-grid') && Array.isArray(c.featured)){
+        $('featured-grid').innerHTML = c.featured.map(f=>`
+          <article class="group">
+            <div class="rounded-[28px] overflow-hidden bg-white shadow-card aspect-[4/3] relative">
+              <img src="${esc(f.image)}" alt="${esc(f.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+              <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[11px] font-bold px-3 py-1.5 rounded-full text-ink">${esc(f.period)}</span>
+            </div>
+            <div class="flex items-start justify-between mt-4 px-1">
+              <div><h3 class="font-extrabold text-[17px] text-ink group-hover:text-peachd transition">${esc(f.title)}</h3><p class="text-[13px] text-ink2/70 mt-0.5">${esc(f.subtitle)}</p></div>
+              <span class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-ink text-xs shrink-0 group-hover:bg-ink group-hover:text-white transition"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </article>`).join('');
+      }
+
+      // Timeline
+      if($('timeline-list') && Array.isArray(c.experiences)){
+        $('timeline-list').innerHTML = c.experiences.map(e=>`
+          <div class="flex gap-4"><span class="timeline-dot"></span><div class="flex-1">
+            <div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">${esc(e.title)}</h4><span class="text-[11px] font-bold bg-peach px-3 py-1 rounded-full">${esc(e.period)}</span></div>
+            <p class="text-[13px] text-peachd font-semibold mt-0.5">${esc(e.org)}</p>
+            ${e.location?`<p class="text-[12px] text-ink2/60 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${esc(e.location)}</p>`:''}
+            ${(e.points&&e.points.length>1)?`<ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1">${e.points.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>`:`<p class="mt-2 text-[13.5px] text-ink2/80">${esc((e.points||[])[0]||'')}</p>`}
+          </div></div>`).join('');
+      }
+
+      // Education
+      const ed = c.education || {};
+      setText('education-degree', ed.degree);
+      setText('education-school', ed.school);
+      setText('education-meta', ed.meta);
+      if($('education-thesis') && ed.thesisTitle) $('education-thesis').textContent = '"' + ed.thesisTitle + '"';
+      setText('education-thesis-desc', ed.thesisDesc);
+
+      // Achievements
+      if($('achievements-list') && Array.isArray(c.achievements)){
+        $('achievements-list').innerHTML = c.achievements.map(x=>`
+          <div class="flex gap-3"><span class="w-10 h-10 rounded-xl ${esc(x.color||'bg-amber-50 text-amber-600')} flex items-center justify-center shrink-0"><i class="${esc(x.icon||'fa-solid fa-trophy')}"></i></span><div><p class="font-bold text-[14px] text-ink">${esc(x.title)}</p><p class="text-[12.5px] text-ink2/70">${esc(x.desc)}</p></div></div>`).join('');
+      }
+
+      // Testimonials
+      if($('testimonials-grid') && Array.isArray(c.testimonials)){
+        $('testimonials-grid').innerHTML = c.testimonials.map(x=>`
+          <figure class="card-hover bg-white rounded-[28px] border border-black/5 shadow-card p-7">
+            <span class="script text-[42px] leading-none text-peachd">"</span>
+            <blockquote class="text-[14.5px] leading-relaxed text-ink2/90 -mt-2">${esc(x.quote)}</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <img src="${esc(x.avatar)}" alt="${esc(x.name)}" class="w-11 h-11 rounded-full object-cover">
+              <div class="flex-1"><p class="font-bold text-[14px] text-ink">${esc(x.name)}</p><p class="text-[12px] text-ink2/60">${esc(x.role)}</p></div>
+              <span class="text-amber-400 text-[11px] tracking-widest">★★★★★</span>
+            </figcaption>
+          </figure>`).join('');
+      }
+
+      // CTA
+      const ct = c.cta || {};
+      setHTML('cta-title', ct.title);
+      setText('cta-desc', ct.description);
+      if($('cta-button') && ct.button){ $('cta-button').href = ct.buttonLink||'#'; $('cta-button').innerHTML = esc(ct.button) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; }
+      setHTML('cta-note', ct.note);
+      setText('cta-email', ct.email);
+      setText('cta-location', ct.location);
+
+      // Contact links (footer socials)
+      const contact = c.contact || {};
+      document.querySelectorAll('footer a[href*="linkedin"]').forEach(el=>{ if(contact.linkedin) el.href=contact.linkedin; });
+      document.querySelectorAll('footer a[href*="instagram"]').forEach(el=>{ if(contact.instagram) el.href=contact.instagram; });
+      document.querySelectorAll('footer a[href^="mailto:"]').forEach(el=>{ if(contact.email) el.href='mailto:'+contact.email; });
+
+      document.title = (c.site?.copyrightName || 'Syaifuddin Sholeh Ts') + ' — Penelaah Teknis Kebijakan & Transformasi Digital';
+    }catch(err){ console.warn('Gagal menerapkan content.json:', err); }
+  }
+
+  // Prioritas: draft admin (hanya di mode pratinjau ?preview=1) > content.json > HTML statis
+  const params = new URLSearchParams(location.search);
+  const previewMode = params.get('preview') === '1';
+  let draft = null;
+  if(previewMode){
+    try{ draft = localStorage.getItem('syaifuddin_content_draft'); }catch(e){}
+  }
+  if(draft){
+    try{
+      applyContent(JSON.parse(draft));
+      console.info('[Content] Mode pratinjau: memakai draft dari Admin Dashboard.');
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;background:#101E2E;color:#fff;font:600 13px/1 "Plus Jakarta Sans",sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px';
+      bar.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#E8A87C;display:inline-block"></span> Mode Pratinjau — konten belum diterbitkan';
+      document.body.appendChild(bar);
+    }catch(e){}
+  } else {
+    fetch('content.json?t=' + Date.now(), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(c=>{
+      applyContent(c);
+      window.__SITE_CONTENT__ = c;
+    }).catch(()=>{ /* offline / file:// — tetap pakai HTML statis */ });
+  }
+})();
+</script>
+
 </body>
 </html>
