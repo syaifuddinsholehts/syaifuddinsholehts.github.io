@@ -849,21 +849,32 @@ async function publishToGitHub(){
     }
 
     logTo(log, 'Mengunggah konten terbaru...');
-    const body = {
-      message: `Update konten website — ${new Date().toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'})}`,
-      content: b64encodeUtf8(JSON.stringify(content, null, 2) + '\n'),
-      branch: ghCfg.branch
-    };
-    if(sha) body.sha = sha;
+    const payload = JSON.stringify(content, null, 2) + '\n';
+    const message = `Update konten website — ${new Date().toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'})}`;
 
-    const res = await ghApi(ghPath('/contents/content.json'), {
-      method: 'PUT',
-      body: JSON.stringify(body)
-    });
+    // Coba commit; bila sha sudah usang (409) ambil sha terbaru lalu ulangi sekali.
+    let res = null;
+    for(let attempt = 1; attempt <= 2; attempt++){
+      const body = {message, content: b64encodeUtf8(payload), branch: ghCfg.branch};
+      if(sha) body.sha = sha;
+      try{
+        res = await ghApi(ghPath('/contents/content.json'), {method:'PUT', body: JSON.stringify(body)});
+        break;
+      }catch(err){
+        if(err.status === 409 && attempt === 1){
+          logTo(log, 'File berubah di GitHub — mengambil versi terbaru lalu mencoba lagi...');
+          const fresh = await ghApi(ghPath('/contents/content.json?ref=' + encodeURIComponent(ghCfg.branch)));
+          sha = fresh.sha;
+          continue;
+        }
+        throw err;
+      }
+    }
+    res = res || {};
 
-    remoteSha = res.content?.sha || null;
-    const commit = (res.commit && res.commit.sha) || '';
-    logTo(log, 'Commit dibuat: ' + commit.slice(0,7), 'ok');
+    remoteSha = (res.content && res.content.sha) || null;
+    const commit = String((res.commit && res.commit.sha) || '');
+    logTo(log, commit ? 'Commit dibuat: ' + commit.slice(0,7) : 'Perubahan tersimpan di GitHub.', 'ok');
 
     // Terbit = draft lokal tidak diperlukan lagi (supaya situs menampilkan versi yang sama dengan pengunjung)
     localStorage.removeItem(DRAFT_KEY);
@@ -875,7 +886,7 @@ async function publishToGitHub(){
     const siteUrl = ghCfg.repo.toLowerCase() === `${ghCfg.owner.toLowerCase()}.github.io`
       ? `https://${ghCfg.owner}.github.io/`
       : `https://${ghCfg.owner}.github.io/${ghCfg.repo}/`;
-    result.innerHTML = `✅ Berhasil diterbitkan! Commit <span class="font-mono">${esc(commit.slice(0,7))}</span> di branch <strong>${esc(ghCfg.branch)}</strong>.
+    result.innerHTML = `✅ Berhasil diterbitkan!${commit ? ` Commit <span class="font-mono">${esc(commit.slice(0,7))}</span>` : ''} di branch <strong>${esc(ghCfg.branch)}</strong>.
       <div class="mt-2 text-[12.5px] font-medium text-emerald-700/90">GitHub Pages butuh 1–2 menit untuk deploy. <a class="underline font-bold" href="${esc(siteUrl)}" target="_blank" rel="noopener">Buka website →</a></div>`;
     toast('Berhasil diterbitkan — website update dalam 1–2 menit');
 
