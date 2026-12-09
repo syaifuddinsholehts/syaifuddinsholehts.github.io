@@ -80,6 +80,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-se
       <button class="nav-btn whitespace-nowrap" data-section="skills"><i class="fa-solid fa-layer-group w-5 text-center"></i> Keahlian</button>
       <button class="nav-btn whitespace-nowrap" data-section="experience"><i class="fa-solid fa-briefcase w-5 text-center"></i> Pengalaman</button>
       <button class="nav-btn whitespace-nowrap" data-section="education"><i class="fa-solid fa-graduation-cap w-5 text-center"></i> Pendidikan & Prestasi</button>
+      <button class="nav-btn whitespace-nowrap" data-section="notes"><i class="fa-solid fa-pen-nib w-5 text-center"></i> Catatan</button>
       <button class="nav-btn whitespace-nowrap" data-section="testimonials"><i class="fa-solid fa-quote-left w-5 text-center"></i> Testimoni</button>
       <button class="nav-btn whitespace-nowrap" data-section="cta"><i class="fa-solid fa-paper-plane w-5 text-center"></i> CTA & Kontak</button>
       <button class="nav-btn whitespace-nowrap" data-section="github"><i class="fa-brands fa-github w-5 text-center"></i> Koneksi GitHub</button>
@@ -234,6 +235,35 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-se
       </div>
     </section>
 
+
+    <!-- NOTES -->
+    <section id="panel-notes" class="section-panel space-y-5">
+      <div class="card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-extrabold text-lg">Bagian Catatan / Tulisan</h2>
+            <p class="text-sm text-ink2/65 mt-1">Tulisan pendek (seperti digital garden) yang tampil sebagai kartu bertape.</p>
+          </div>
+          <label class="flex items-center gap-2 text-sm font-bold cursor-pointer select-none">
+            <input id="f-notes-enabled" type="checkbox" class="w-4 h-4 accent-[#101E2E]"> Tampilkan di website
+          </label>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div><label class="label">Label kecil</label><input id="f-notes-label" class="field" placeholder="Catatan"></div>
+          <div class="sm:col-span-2"><label class="label">Judul bagian</label><input id="f-notes-title" class="field" placeholder="Catatan & Pemikiran"></div>
+        </div>
+        <div class="mt-4"><label class="label">Deskripsi</label><textarea id="f-notes-desc" class="field" rows="2"></textarea></div>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-extrabold">Daftar Catatan</h3>
+          <button id="add-note" class="btn-dark !py-2.5 !px-5 !text-[13px]"><i class="fa-solid fa-plus"></i> Tambah Catatan</button>
+        </div>
+        <div id="notes-list" class="space-y-4"></div>
+      </div>
+    </section>
+
     <!-- TESTIMONIALS -->
     <section id="panel-testimonials" class="section-panel space-y-5">
       <div class="card p-6 sm:p-8">
@@ -320,6 +350,13 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-se
         </div>
       </div>
     </section>
+
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="font-extrabold text-lg mb-1">Efek & Interaksi</h2>
+        <p class="text-sm text-ink2/65 mb-5">Matikan jika ingin situs terasa lebih tenang.</p>
+        <div id="feature-toggles" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
 
     <!-- PUBLISH -->
     <section id="panel-publish" class="section-panel space-y-5">
@@ -417,6 +454,7 @@ const TITLES = {
   skills:['Keahlian','Kartu layanan & detail kompetensi'],
   experience:['Pengalaman','Kartu pilihan & jejak karir'],
   education:['Pendidikan & Prestasi','Riwayat pendidikan dan penghargaan'],
+  notes:['Catatan & Tulisan','Tulisan pendek yang tampil di website'],
   testimonials:['Testimoni','Kata mereka tentang Anda'],
   cta:['CTA & Kontak','Ajakan menghubungi & footer'],
   github:['Koneksi GitHub','Hubungkan dashboard langsung ke repository'],
@@ -465,6 +503,77 @@ function itemHeader(title, btn){
   h.innerHTML = `<p class="font-bold text-sm">${esc(title)}</p>`;
   h.appendChild(btn);
   return h;
+}
+
+
+/* ---------- Catatan / Tulisan ---------- */
+function renderNotes(){
+  const c = content;
+  c.notes = c.notes || {label:'Catatan', title:'Catatan & Pemikiran', description:'', items:[]};
+  if(!Array.isArray(c.notes.items)) c.notes.items = [];
+  bind('f-notes-label', ()=>c.notes.label, v=>c.notes.label=v);
+  bind('f-notes-title', ()=>c.notes.title, v=>c.notes.title=v);
+  bind('f-notes-desc', ()=>c.notes.description, v=>c.notes.description=v);
+  const en = $('f-notes-enabled');
+  if(en){
+    en.checked = !(c.features && c.features.notesEnabled === false);
+    en.onchange = () => {
+      c.features = c.features || {};
+      c.features.notesEnabled = en.checked;
+      markDirty();
+    };
+  }
+
+  const list = $('notes-list');
+  if(!list) return;
+  list.innerHTML = '';
+  c.notes.items.forEach((n, i) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.appendChild(itemHeader('Catatan ' + (i+1), delBtn(()=>{ c.notes.items.splice(i,1); renderNotes(); markDirty(); })));
+    const grid = document.createElement('div');
+    grid.className = 'grid sm:grid-cols-2 gap-3';
+    grid.appendChild(fieldRow('Tanggal (YYYY-MM)', n.date||'', v=>n.date=v, '2025-11'));
+    grid.appendChild(fieldRow('Tag / Kategori', n.tag||'', v=>n.tag=v, 'Transformasi Digital'));
+    card.appendChild(grid);
+    card.appendChild(fieldRow('Judul', n.title||'', v=>n.title=v));
+    card.appendChild(areaRow('Ringkasan', n.excerpt||'', v=>n.excerpt=v, 3));
+    card.appendChild(fieldRow('Tautan (opsional, # jika belum ada)', n.link||'', v=>n.link=v, '#'));
+    list.appendChild(card);
+  });
+  if(!c.notes.items.length){
+    list.innerHTML = '<p class="text-sm text-ink2/50 text-center py-6">Belum ada catatan. Klik “Tambah Catatan”.</p>';
+  }
+}
+
+/* ---------- Toggle efek & interaksi ---------- */
+const FEATURES = [
+  {key:'deskEnabled', label:'Meja kerja bisa digeser', desc:'Objek di hero bisa di-drag'},
+  {key:'nameHover', label:'Efek nama di hero', desc:'Huruf bergeser & stabilo'},
+  {key:'magneticButtons', label:'Tombol magnetik', desc:'Tombol mengikuti kursor'},
+  {key:'paperTexture', label:'Tekstur kertas', desc:'Nuansa buku pada latar'},
+  {key:'timelineJourney', label:'Timeline perjalanan', desc:'Garis progres saat scroll'},
+  {key:'notesEnabled', label:'Bagian Catatan', desc:'Tampilkan kartu tulisan'}
+];
+function renderFeatures(){
+  const box = $('feature-toggles');
+  if(!box) return;
+  content.features = content.features || {};
+  box.innerHTML = '';
+  FEATURES.forEach(f => {
+    const id = 'feat-' + f.key;
+    const on = content.features[f.key] !== false;
+    const wrap = document.createElement('label');
+    wrap.className = 'flex items-start gap-3 bg-cream2/70 rounded-2xl p-4 cursor-pointer select-none';
+    wrap.innerHTML = `<input id="${id}" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#101E2E]" ${on?'checked':''}>
+      <span><span class="block font-bold text-[13.5px]">${esc(f.label)}</span>
+      <span class="block text-[12px] text-ink2/60">${esc(f.desc)}</span></span>`;
+    box.appendChild(wrap);
+    wrap.querySelector('input').addEventListener('change', e => {
+      content.features[f.key] = e.target.checked;
+      markDirty();
+    });
+  });
 }
 
 /* ---------- Renderers ---------- */
@@ -526,6 +635,7 @@ function renderAll(){
   bind('f-contact-linkedin', ()=>c.contact.linkedin, v=>c.contact.linkedin=v);
   bind('f-contact-instagram', ()=>c.contact.instagram, v=>c.contact.instagram=v);
 
+  renderNotes(); renderFeatures();
   renderStats(); renderSkills(); renderSkillDetails(); renderFeatured(); renderExp(); renderAch(); renderTesti();
   updatePreview(); updateStats();
 }
@@ -643,6 +753,7 @@ $('add-skilldetail').addEventListener('click', ()=>{ content.skillDetails.push({
 $('add-featured').addEventListener('click', ()=>{ content.featured.push({image:'', period:'', title:'', subtitle:''}); renderFeatured(); markDirty(); });
 $('add-exp').addEventListener('click', ()=>{ content.experiences.push({title:'', org:'', period:'', location:'', points:['']}); renderExp(); markDirty(); });
 $('add-ach').addEventListener('click', ()=>{ content.achievements.push({icon:'fa-solid fa-trophy', color:'bg-amber-50 text-amber-600', title:'', desc:''}); renderAch(); markDirty(); });
+$('add-note')?.addEventListener('click', ()=>{ content.notes = content.notes || {label:'Catatan',title:'Catatan & Pemikiran',description:'',items:[]}; content.notes.items.push({date:new Date().toISOString().slice(0,7), tag:'Catatan', title:'', excerpt:'', link:'#'}); renderNotes(); markDirty(); });
 $('add-testi').addEventListener('click', ()=>{ content.testimonials.push({quote:'', name:'', role:'', avatar:''}); renderTesti(); markDirty(); });
 
 
