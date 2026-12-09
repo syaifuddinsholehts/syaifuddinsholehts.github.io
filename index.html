@@ -90,13 +90,20 @@ tailwind.config = {
 
   /* 2. Drop cap + paragraf buku (About) */
   .drop-cap::first-letter{
-    float:left; font-size:4.05em; line-height:.82; padding:.06em .12em 0 0;
+    float:left; font-size:3.9em; line-height:.78; padding:.1em .11em 0 0;
     font-weight:800; color:#101E2E; font-family:'Plus Jakarta Sans',sans-serif;
+    letter-spacing:-.02em;
   }
-  .bookish{ line-height:1.85; }
-  .bookish::after{
-    content:''; display:block; clear:both;
+  .bookish{ line-height:1.9; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+  .bookish::after{ content:''; display:block; clear:both; }
+  @media (max-width:640px){ .bookish{ text-align:left; } }
+  .bookish .opening{ font-variant:small-caps; letter-spacing:.045em; font-weight:700; color:#101E2E; }
+  .page-edge{ position:absolute; inset:0; pointer-events:none; border-radius:inherit; }
+  .page-edge::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:linear-gradient(to bottom, transparent, rgba(232,168,124,.5) 12%, rgba(232,168,124,.5) 88%, transparent);
   }
+  .page-mark{ font-variant-numeric:tabular-nums; letter-spacing:.18em; }
   .col-rule{ position:relative; }
   @media (min-width:1024px){
     .col-rule::before{
@@ -106,14 +113,36 @@ tailwind.config = {
   }
 
   /* 3. Efek nama di hero */
-  .name-play{ display:inline-block; }
-  .name-play .nl{ display:inline-block; transition: transform .45s cubic-bezier(.22,1,.36,1), color .3s; will-change:transform; }
-  .name-play:hover .nl{ color:#101E2E; }
-  .name-play:hover .nl:nth-child(odd){ transform:translateY(-7px) rotate(-2.5deg); }
-  .name-play:hover .nl:nth-child(even){ transform:translateY(5px) rotate(2deg); }
-  .name-play .nl:nth-child(3n){ transition-delay:.04s; }
-  .name-play .nl:nth-child(4n){ transition-delay:.08s; }
-  .name-play .nl:nth-child(5n){ transition-delay:.12s; }
+  .name-play{ display:inline-block; cursor:pointer; }
+  .name-play .nl{
+    display:inline-block; transform-origin:50% 90%;
+    transition: transform .38s cubic-bezier(.34,1.56,.64,1), color .3s, text-shadow .3s;
+    will-change:transform; color:#101E2E;
+  }
+  .name-play .nl:hover{
+    transform: translateY(-9px) rotate(-5deg) scale(1.06);
+    color:#E8784A;
+    text-shadow: 0 10px 22px rgba(232,120,74,.28);
+    transition-delay:0s !important;
+  }
+  /* gelombang saat hover seluruh judul */
+  .name-play:hover .nl:nth-child(3n){ transition-delay:.026s; }
+  .name-play:hover .nl:nth-child(3n+1){ transition-delay:.052s; }
+  .name-play:hover .nl:nth-child(5n){ transition-delay:.078s; }
+  /* alfabet pergi-main saat diklik */
+  .name-play.name-boost .nl{
+    animation: letterPop .62s cubic-bezier(.34,1.56,.64,1) both;
+    animation-delay: calc(var(--i,0) * 18ms);
+  }
+  @keyframes letterPop{
+    0%{ transform:translateY(0) rotate(0) scale(1) }
+    35%{ transform:translateY(-20px) rotate(-9deg) scale(1.12) }
+    62%{ transform:translateY(4px) rotate(4deg) scale(.96) }
+    100%{ transform:translateY(0) rotate(0) scale(1) }
+  }
+  .name-play .nl.cursor-dot{ position:relative; }
+  /* kurva bahasa: apostrof dekoratif */
+  .name-play .nl-line1{ position:relative; }
   .marker{ position:relative; display:inline-block; z-index:0; }
   .marker::after{
     content:''; position:absolute; left:-.12em; right:-.12em; bottom:.06em; height:.42em; z-index:-1;
@@ -130,9 +159,26 @@ tailwind.config = {
   .marker.on::before{ opacity:1; }
 
   /* 4. Tombol magnetik */
-  .magnetic{ transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .25s, background-color .25s; }
+  .magnetic{
+    position:relative; overflow:hidden; isolation:isolate;
+    transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .25s, background-color .25s;
+  }
   .magnetic.is-pulling{ transition: transform .06s linear; }
-  .magnetic .m-label{ display:inline-block; transition:transform .2s; }
+  .magnetic::after{ /* kilau yang menyapu saat hover */
+    content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.34) 48%, transparent 66%);
+    transform:translateX(-120%); transition:transform .75s cubic-bezier(.22,1,.36,1);
+  }
+  .magnetic:hover::after{ transform:translateX(120%); }
+  .magnetic > *{ position:relative; z-index:1; }
+  .magnetic:active{ transform:scale(.975); }
+  .magnetic:focus-visible{ outline:2.5px solid #E8A87C; outline-offset:3px; }
+  .ripple{
+    position:absolute; border-radius:50%; pointer-events:none; z-index:0;
+    background:rgba(255,255,255,.5); transform:scale(0); animation:rippleOut .62s ease-out forwards;
+  }
+  .btn-light.magnetic .ripple{ background:rgba(16,30,46,.12); }
+  @keyframes rippleOut{ to{ transform:scale(1); opacity:0 } }
 
   /* 5. Meja kerja (hero) */
   .desk{ position:relative; touch-action:pan-y; }
@@ -165,14 +211,17 @@ tailwind.config = {
   /* 6. Timeline perjalanan */
   .journey{ position:relative; }
   .journey-track{
-    position:absolute; left:13px; top:10px; bottom:10px; width:3px; border-radius:3px;
-    background:rgba(16,30,46,.09); overflow:hidden;
+    position:absolute; left:20px; top:12px; bottom:12px; width:3px; border-radius:3px;
+    background:rgba(16,30,46,.09);
   }
   .journey-fill{
     position:absolute; left:0; right:0; top:0; height:0%;
     background:linear-gradient(#E8A87C,#101E2E); border-radius:3px;
     transition:height .12s linear;
   }
+  /* beri ruang untuk chip tahun di kiri rel */
+  .journey-stop{ padding-left:34px; }
+  .journey-stop .station{ margin-left:-34px; }
   .journey-stop .station{
     width:15px; height:15px; border-radius:50%; background:#FFFBF3; border:3px solid #E8A87C;
     transition:all .35s cubic-bezier(.22,1,.36,1); flex-shrink:0; margin-top:5px;
@@ -186,6 +235,23 @@ tailwind.config = {
   .journey-off .journey-stop .station{ display:none !important; }
   .journey-off .journey-stop .stop-body{ opacity:1 !important; transform:none !important; }
   .journey-off .journey-stop{ padding-left:0 !important; }
+  .journey-stop .station{ position:relative; }
+  .journey-stop .station::after{
+    content:''; position:absolute; inset:-6px; border-radius:50%;
+    border:1.5px solid rgba(232,168,124,.5); opacity:0; transform:scale(.7);
+    transition:opacity .4s, transform .4s;
+  }
+  .journey-stop.is-reached .station::after{ opacity:1; transform:scale(1); }
+  /* chip tahun yang bergerak di rel */
+  .journey-year{
+    position:absolute; left:0; top:0; z-index:3;
+    transform:translate(-50%, -50%);
+    background:#fff; border:1.5px solid rgba(16,30,46,.1); color:#101E2E;
+    font-size:10px; font-weight:800; letter-spacing:.04em; padding:2px 7px; border-radius:999px;
+    box-shadow:0 4px 12px rgba(16,30,46,.1); white-space:nowrap;
+    transition:opacity .3s;
+    font-variant-numeric:tabular-nums;
+  }
   .journey-badge{
     position:absolute; left:50%; transform:translateX(-50%); top:-34px;
     background:#101E2E; color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.04em;
@@ -249,7 +315,7 @@ tailwind.config = {
         <a href="#about" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Profil</a>
         <a href="#services" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Keahlian</a>
         <a href="#work" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Pengalaman</a>
-        <a href="#notes" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Catatan</a>
+        <a href="#notes" data-nav-notes class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Catatan</a>
         <a href="#testimonials" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Testimoni</a>
         <a href="#contact" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Kontak</a>
       </nav>
@@ -270,7 +336,7 @@ tailwind.config = {
     <a href="#about" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Profil</a>
     <a href="#services" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Keahlian</a>
     <a href="#work" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Pengalaman</a>
-    <a href="#notes" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Catatan</a>
+    <a href="#notes" data-nav-notes class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Catatan</a>
     <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Testimoni</a>
     <a href="#contact" class="mobile-link mt-2 flex items-center justify-center gap-2 bg-ink text-white font-semibold px-4 py-3.5 rounded-full"><i class="fa-regular fa-paper-plane"></i> Let's Talk</a>
   </div>
@@ -348,102 +414,180 @@ tailwind.config = {
       <div class="lg:col-span-6 relative gsap-hero-element">
         <div class="relative max-w-[560px] mx-auto">
 
-          <!-- Kartu meja -->
+          <!-- Kartu meja (drag & play) -->
           <div id="desk" class="desk rounded-[30px] bg-white border border-black/5 shadow-soft overflow-hidden select-none"
-               style="aspect-ratio:4/4.15">
+               style="aspect-ratio:4/4.43">
 
-            <!-- Latar: dinding + permukaan meja -->
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 560 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="560" height="580" fill="#FFF9F0"/>
-              <!-- cahaya jendela -->
-              <path d="M340 0 L560 0 L560 250 Z" fill="#FDF0E2" opacity=".85"/>
-              <!-- poster di dinding -->
-              <g transform="translate(56 54) rotate(-3)">
-                <rect width="126" height="160" rx="4" fill="#fff" stroke="#E7DCCC"/>
-                <rect x="9" y="10" width="108" height="86" rx="2" fill="#EAF3FC"/>
-                <circle cx="42" cy="46" r="17" fill="#E8A87C" opacity=".85"/>
-                <path d="M9 96 L48 66 L80 88 L117 62 L117 96 Z" fill="#DDEBD3"/>
-                <rect x="9" y="106" width="70" height="6" rx="3" fill="#E7DCCC"/>
-                <rect x="9" y="120" width="46" height="6" rx="3" fill="#EFE7DA"/>
-                <rect x="9" y="134" width="88" height="6" rx="3" fill="#EFE7DA"/>
+            <!-- ===== Latar: dinding, jendela, papan, meja ===== -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 560 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FDF4E7"/>
+                </linearGradient>
+                <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#EFDCC2"/><stop offset="1" stop-color="#E4CBA9"/>
+                </linearGradient>
+                <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#EAF4FF"/><stop offset="1" stop-color="#FDF0E2"/>
+                </linearGradient>
+                <radialGradient id="lampG" cx="50%" cy="0%" r="80%">
+                  <stop offset="0" stop-color="#FFF3D6" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- dinding -->
+              <rect width="560" height="620" fill="url(#wallG)"/>
+              <!-- cahaya dari jendela -->
+              <path d="M296 0 H560 V318 Z" fill="url(#winG)" opacity=".7"/>
+              <path d="M296 0 H560 V318 Z" fill="url(#lampG)"/>
+
+              <!-- jendela + kusen -->
+              <g>
+                <rect x="410" y="34" width="112" height="142" rx="5" fill="#E6F2FE" stroke="#DCC9AE" stroke-width="4"/>
+                <path d="M466 34 V176 M410 105 H522" stroke="#E4D3BB" stroke-width="3"/>
+                <path d="M416 44 q26 24 0 48 q-19 -24 0 -48" fill="#DDEBD3" opacity=".75"/>
+                <rect x="402" y="176" width="128" height="8" rx="4" fill="#E3D0B5"/>
               </g>
+
+              <!-- tanaman gantung di samping jendela -->
+              <g transform="translate(352 0)">
+                <path d="M14 0 V30" stroke="#C9B49A" stroke-width="2"/>
+                <path d="M4 30 h20 l-3 15 h-14 z" fill="#EBD8BE"/>
+                <path d="M8 45 q-8 16 -2 26 q8 -11 3 -26" fill="#8FBC7A"/>
+                <path d="M18 45 q9 14 3 24 q-9 -10 -4 -24" fill="#7BA05B"/>
+              </g>
+
               <!-- jam dinding -->
-              <g transform="translate(452 96)">
-                <circle r="34" fill="#fff" stroke="#E7DCCC" stroke-width="3"/>
-                <circle cx="0" cy="0" r="2.5" fill="#101E2E"/>
-                <path d="M0 0 L0 -20" stroke="#101E2E" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M0 0 L14 6" stroke="#E8A87C" stroke-width="2.6" stroke-linecap="round"/>
+              <g transform="translate(296 120)">
+                <circle r="29" fill="#fff" stroke="#E3D5C2" stroke-width="3"/>
+                <circle r="24" fill="none" stroke="#F4EBDD" stroke-width="1.2"/>
+                <g stroke="#DCCFBB" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M0 -21 v4 M0 21 v-4 M-21 0 h4 M21 0 h-4"/>
+                </g>
+                <path d="M0 0 L-7 -13" stroke="#101E2E" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M0 0 L10 6" stroke="#E8A87C" stroke-width="2.4" stroke-linecap="round"/>
+                <circle r="2.4" fill="#101E2E"/>
               </g>
+
+              <!-- papan gabus -->
+              <g transform="translate(36 56)">
+                <rect width="196" height="152" rx="7" fill="#F5E9D8" stroke="#E5D3B9" stroke-width="3"/>
+                <g transform="translate(14 15) rotate(-4)">
+                  <rect width="56" height="50" rx="2" fill="#FFF3B8"/>
+                  <path d="M8 13 h32 M8 23 h40 M8 33 h24" stroke="#DACB90" stroke-width="2.3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(78 12) rotate(3)">
+                  <rect width="50" height="44" rx="2" fill="#FBD3D3"/>
+                  <path d="M8 12 h28 M8 21 h32 M8 30 h18" stroke="#D9A9A9" stroke-width="2.3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(136 18) rotate(-2)">
+                  <rect width="44" height="38" rx="2" fill="#D9EAFB"/>
+                  <path d="M7 11 h25 M7 20 h28 M7 29 h14" stroke="#A9C3D9" stroke-width="2.3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(20 78) rotate(2)">
+                  <rect width="70" height="56" rx="3" fill="#fff" stroke="#E8D9C3" stroke-width="2"/>
+                  <rect x="5" y="5" width="60" height="38" rx="2" fill="#EAF3FC"/>
+                  <circle cx="25" cy="22" r="8.5" fill="#E8A87C"/>
+                  <path d="M5 43 l20 -13 l15 9 l14 -8 l11 6 v6 h-60z" fill="#DDEBD3"/>
+                </g>
+                <g transform="translate(104 82) rotate(-3)">
+                  <rect width="76" height="50" rx="2" fill="#fff"/>
+                  <path d="M8 13 h58 M8 23 h46 M8 33 h54 M8 43 h30" stroke="#E4DACB" stroke-width="2.1" stroke-linecap="round"/>
+                </g>
+                <circle cx="98" cy="3" r="4" fill="#E8A87C"/>
+                <circle cx="34" cy="3" r="4" fill="#7BA05B"/>
+              </g>
+
               <!-- permukaan meja -->
-              <rect y="352" width="560" height="228" fill="#F6E7D2"/>
-              <rect y="352" width="560" height="7" fill="#EAD6BC"/>
-              <path d="M0 380 H560 M0 420 H560 M0 470 H560 M0 520 H560" stroke="#EEDFC7" stroke-width="1.4"/>
+              <rect y="318" width="560" height="302" fill="url(#deskG)"/>
+              <rect y="318" width="560" height="7" fill="#DCC0A0"/>
+              <rect y="325" width="560" height="10" fill="#C9AB89" opacity=".22"/>
+              <g stroke="#DCC7AB" stroke-width="1.5" opacity=".8">
+                <path d="M0 372 H560 M0 430 H560 M0 496 H560 M0 560 H560"/>
+              </g>
+              <!-- bayangan dasar -->
+              <ellipse cx="280" cy="556" rx="250" ry="34" fill="#C9AB89" opacity=".3"/>
             </svg>
 
-            <!-- Foto potret -->
-            <div class="absolute" style="left:50%;bottom:16.5%;transform:translateX(-50%);width:35.4%">
-              <div class="relative rounded-[16px] bg-white p-2 shadow-[0_10px_26px_rgba(16,30,46,.16)]" style="transform:rotate(-2deg)">
-                <div class="rounded-[11px] overflow-hidden bg-cream2" style="aspect-ratio:4/4.6">
-                  <img id="hero-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
-                       alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
+            <!-- ===== Foto potret (bisa digeser) ===== -->
+            <div class="desk-item" data-item="photo" tabindex="0" role="button"
+                 aria-label="Geser foto profil" style="left:50%;bottom:19%;width:33.5%;margin-left:-16.75%">
+              <div style="transform:rotate(-2deg)">
+                <div class="relative bg-white p-2 shadow-[0_12px_28px_rgba(16,30,46,.18)]" style="border-radius:5px">
+                  <div class="overflow-hidden bg-cream2" style="aspect-ratio:4/4.6;border-radius:3px">
+                    <img id="hero-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
+                         alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
+                  </div>
+                  <p class="script text-center leading-none text-ink/65 pt-1.5 pb-0.5" style="font-size:clamp(12px,1.6vw,20px)">Syaifuddin ♡</p>
                 </div>
-                <p class="script text-center leading-none text-ink/70 pt-1.5 pb-0.5" style="font-size:clamp(12px,1.6vw,20px)">Syaifuddin ♡</p>
               </div>
             </div>
 
-            <!-- ==== OBJEK BISA DIGESER ==== -->
-            <!-- 1. Mug kopi -->
+            <!-- ===== 1. Mug kopi ===== -->
             <div class="desk-item" data-item="mug" tabindex="0" role="button" aria-label="Geser mug kopi"
-                 style="left:13.9%;bottom:25.8%;width:18.6%">
+                 style="left:7.5%;bottom:23%;width:20%">
               <div class="wiggle-hint">
                 <svg viewBox="0 0 104 100" style="width:100%;height:auto;display:block" aria-hidden="true">
-                  <ellipse cx="46" cy="93" rx="34" ry="6" fill="#E7D6BD" opacity=".65"/>
+                  <ellipse cx="46" cy="93" rx="34" ry="6" fill="#C9AE8C" opacity=".55"/>
                   <path d="M18 40 h56 v22 a26 26 0 0 1 -26 26 h-4 a26 26 0 0 1 -26 -26 z" fill="#fff" stroke="#101E2E" stroke-width="2.5" stroke-linejoin="round"/>
                   <path d="M74 46 h7 a11 11 0 0 1 0 22 h-7" fill="none" stroke="#101E2E" stroke-width="2.5" stroke-linecap="round"/>
-                  <rect x="18" y="40" width="56" height="9" rx="4.5" fill="#E8A87C" opacity=".7"/>
+                  <rect x="18" y="40" width="56" height="9" rx="4.5" fill="#E8A87C" opacity=".75"/>
                   <path d="M35 30 c 6 -7, -4 -12, 2 -19 M50 30 c 6 -7, -4 -12, 2 -19 M65 30 c 6 -7, -4 -12, 2 -19"
-                        fill="none" stroke="#C9B8A4" stroke-width="2.2" stroke-linecap="round"/>
+                        fill="none" stroke="#B9A588" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M31 52 h22" stroke="#101E2E" stroke-width="1.6" stroke-linecap="round" opacity=".25"/>
                 </svg>
               </div>
             </div>
 
-            <!-- 2. Map dokumen -->
+            <!-- ===== 2. Map dokumen ===== -->
             <div class="desk-item" data-item="folder" tabindex="0" role="button" aria-label="Geser map dokumen"
-                 style="left:53.6%;bottom:22%;width:33.9%">
+                 style="left:54%;bottom:6.5%;width:28%">
               <svg viewBox="0 0 190 118" style="width:100%;height:auto;display:block" aria-hidden="true">
-                <ellipse cx="96" cy="110" rx="72" ry="7" fill="#E7D6BD" opacity=".6"/>
+                <ellipse cx="96" cy="110" rx="72" ry="7" fill="#C9AE8C" opacity=".5"/>
                 <g transform="rotate(-4 96 60)">
                   <rect x="10" y="18" width="170" height="86" rx="8" fill="#FBEEEA" stroke="#101E2E" stroke-width="2.3"/>
                   <rect x="10" y="18" width="170" height="18" rx="8" fill="#F3DCD4"/>
                   <path d="M24 46 h96 M24 58 h120 M24 70 h80 M24 82 h108" stroke="#D9C3BB" stroke-width="2.4" stroke-linecap="round"/>
-                  <rect x="126" y="52" width="40" height="26" rx="5" fill="#E8A87C" opacity=".55"/>
+                  <rect x="126" y="50" width="42" height="28" rx="5" fill="#E8A87C" opacity=".55"/>
+                  <path d="M132 58 h26 M132 66 h18" stroke="#B5734A" stroke-width="2" stroke-linecap="round" opacity=".6"/>
                 </g>
               </svg>
             </div>
 
-            <!-- 3. Kamera -->
+            <!-- ===== 3. Kamera ===== -->
             <div class="desk-item" data-item="camera" tabindex="0" role="button" aria-label="Geser kamera"
-                 style="left:72.1%;bottom:33.7%;width:17.1%">
+                 style="left:74%;bottom:37%;width:15.5%">
               <svg viewBox="0 0 96 72" style="width:100%;height:auto;display:block" aria-hidden="true">
-                <ellipse cx="48" cy="66" rx="34" ry="5" fill="#E7D6BD" opacity=".6"/>
+                <ellipse cx="48" cy="66" rx="34" ry="5" fill="#C9AE8C" opacity=".5"/>
                 <rect x="5" y="16" width="86" height="46" rx="9" fill="#101E2E"/>
                 <rect x="30" y="8" width="28" height="12" rx="4" fill="#101E2E"/>
+                <rect x="16" y="24" width="14" height="7" rx="3.5" fill="#475569"/>
                 <circle cx="48" cy="39" r="16" fill="#FFF9F0"/>
+                <circle cx="48" cy="39" r="13" fill="#E8A87C" opacity=".35"/>
                 <circle cx="48" cy="39" r="9" fill="#334155"/>
                 <circle cx="44" cy="35" r="3" fill="#EAF3FC"/>
                 <circle cx="78" cy="25" r="3.4" fill="#E8A87C"/>
               </svg>
             </div>
 
-            <!-- 4. Sticky note -->
+            <!-- ===== 4. Sticky note ===== -->
             <div class="desk-item" data-item="sticky" tabindex="0" role="button" aria-label="Geser catatan tempel"
-                 style="left:4.6%;bottom:6.5%;width:20%">
+                 style="left:3.5%;bottom:7%;width:17.5%">
               <div style="transform:rotate(-5deg);width:100%">
-                <div class="bg-[#FFF3B8] shadow-[0_8px_18px_rgba(16,30,46,.14)] px-3 pt-3 pb-5 relative" style="border-radius:3px 3px 2px 12px;width:100%">
+                <div class="bg-[#FFF3B8] shadow-[0_10px_20px_rgba(16,30,46,.16)] px-3 pt-3 pb-5 relative" style="border-radius:3px 3px 2px 12px;width:100%">
                   <p class="script leading-[1.05] text-ink/80" style="font-size:clamp(11px,1.5vw,19px)">selalu ada<br>cara yang<br>lebih rapi ✦</p>
                 </div>
               </div>
             </div>
+
+            <!-- dudukan pulpen (statis) -->
+            <svg class="absolute" style="left:30%;bottom:1.5%;width:13%" viewBox="0 0 84 40" aria-hidden="true">
+              <ellipse cx="42" cy="34" rx="30" ry="6" fill="#C9AE8C" opacity=".45"/>
+              <rect x="10" y="26" width="64" height="9" rx="4.5" fill="#101E2E"/>
+              <path d="M20 26 L64 12" stroke="#E8A87C" stroke-width="7" stroke-linecap="round"/>
+              <path d="M64 12 l8 -3" stroke="#101E2E" stroke-width="5" stroke-linecap="round"/>
+            </svg>
 
             <!-- petunjuk + tombol reset -->
             <span class="desk-hint" id="desk-hint">Coba geser objeknya!</span>
@@ -484,8 +628,8 @@ tailwind.config = {
   <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-[32px] shadow-card border border-black/5 p-6 sm:p-10 lg:p-12 relative overflow-hidden gsap-fade-up">
       <!-- ornamen kertas buku -->
-      <div class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-peachd/45 to-transparent pointer-events-none"></div>
-      <p class="script text-[22px] text-ink/25 absolute top-5 right-7 pointer-events-none">hlm. 02</p>
+      <div class="page-edge" aria-hidden="true"></div>
+      <p class="script page-mark text-[20px] text-ink/25 absolute top-5 right-7 pointer-events-none">— 02 —</p>
       <div class="grid lg:grid-cols-12 gap-10 items-center">
 
         <!-- photo -->
@@ -509,7 +653,13 @@ tailwind.config = {
           <p id="about-desc" class="mt-6 text-[15.5px] text-ink2/85 drop-cap bookish">
             Saya <strong class="text-ink">Syaifuddin Sholeh Ts</strong>, ASN Penelaah Teknis Kebijakan di Pengadilan Agama Amuntai, Mahkamah Agung RI. Berlatar belakang Sosiologi UIN Sunan Kalijaga, saya memadukan strategi, desain, dan teknologi untuk membantu instansi tumbuh dan memberikan dampak nyata bagi pelayanan publik.
           </p>
-          <div class="mt-7 flex flex-wrap items-center gap-4">
+          <div class="mt-6 flex items-center gap-3 text-ink/20" aria-hidden="true">
+            <span class="h-px flex-1 bg-current"></span>
+            <span class="script text-[15px] tracking-[.35em] text-peachd/80">✦ ✦ ✦</span>
+            <span class="h-px flex-1 bg-current"></span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
             <a id="about-button" href="mailto:syaifuddinsholehtsani@gmail.com" data-magnetic class="btn-dark magnetic inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full">
               <i class="fa-solid fa-download text-xs"></i> Unduh Resume
             </a>
@@ -665,7 +815,10 @@ tailwind.config = {
       <div class="lg:col-span-7 bg-white rounded-[28px] border border-black/5 shadow-card p-6 sm:p-8 gsap-fade-up">
         <h3 class="font-extrabold text-xl text-ink mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-peach flex items-center justify-center text-sm"><i class="fa-solid fa-briefcase"></i></span> Jejak Karir</h3>
         <div class="journey relative" id="journey-wrap">
-          <div class="journey-track"><div class="journey-fill" id="journey-fill"></div></div>
+          <div class="journey-track">
+            <div class="journey-fill" id="journey-fill"></div>
+            <span class="journey-year" id="journey-year">sekarang</span>
+          </div>
           <span class="journey-badge hidden lg:inline-flex items-center gap-1.5" id="journey-badge">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="#fff" stroke-width="1.6"/><circle cx="5" cy="5" r="1.6" fill="#E8A87C"/></svg>
             perjalanan
@@ -857,7 +1010,7 @@ tailwind.config = {
         <a href="#about" class="hover:text-ink">Profil</a>
         <a href="#services" class="hover:text-ink">Keahlian</a>
         <a href="#work" class="hover:text-ink">Pengalaman</a>
-        <a href="#notes" class="hover:text-ink">Catatan</a>
+        <a href="#notes" data-nav-notes class="hover:text-ink">Catatan</a>
         <a href="#testimonials" class="hover:text-ink">Testimoni</a>
         <a href="#contact" class="hover:text-ink">Kontak</a>
       </nav>
@@ -882,11 +1035,11 @@ tailwind.config = {
   <div class="cmdk-box">
     <div class="flex items-center gap-3 px-5 py-4 border-b border-black/5">
       <i class="fa-solid fa-magnifying-glass text-ink/40 text-sm"></i>
-      <input id="cmdk-input" type="text" placeholder="Mau ke mana? (Profil, Keahlian, Catatan…)"
+      <input id="cmdk-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" placeholder="Mau ke mana? (Profil, Keahlian, Catatan…)"
              class="flex-1 outline-none text-[15px] bg-transparent placeholder:text-ink/35" autocomplete="off">
       <button id="cmdk-close" class="kbd" aria-label="Tutup">esc</button>
     </div>
-    <ul id="cmdk-list" class="max-h-[320px] overflow-auto py-2 text-[14px]"></ul>
+    <ul id="cmdk-list" role="listbox" aria-label="Tujuan navigasi" class="max-h-[320px] overflow-auto py-2 text-[14px]"></ul>
     <div class="px-5 py-3 border-t border-black/5 flex items-center justify-between text-[11px] text-ink/45 font-semibold">
       <span><span class="kbd">↑</span> <span class="kbd">↓</span> pilih &nbsp; <span class="kbd">↵</span> buka</span>
       <span><span class="kbd">Ctrl</span> + <span class="kbd">K</span></span>
@@ -928,6 +1081,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => {
     let current = 'home';
     sections.forEach(id => {
+      if(id === 'notes' && window.__notesHidden) return;
       const el = document.getElementById(id);
       if (el && window.scrollY >= el.offsetTop - 160) current = id;
     });
@@ -982,16 +1136,40 @@ document.addEventListener('DOMContentLoaded', () => {
   applyFeatureFlags({features:{}});
 
   /* ---------- 1. Efek nama: pecah jadi huruf + stabilo ---------- */
+  /* Kata pertama paragraf buku -> small caps */
+  function markOpening(){
+    const p = document.getElementById('about-desc');
+    if(!p || p.querySelector('.opening')) return;
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+    const first = walker.nextNode();
+    if(!first || !first.nodeValue.trim()) return;
+    const m = /^(\s*)([^\s]+)([\s\S]*)$/.exec(first.nodeValue);
+    if(!m) return;
+    const span = document.createElement('span');
+    span.className = 'opening';
+    span.textContent = m[2];
+    const rest = document.createTextNode(m[3]);
+    first.nodeValue = m[1];
+    first.parentNode.insertBefore(span, first.nextSibling);
+    span.parentNode.insertBefore(rest, span.nextSibling);
+  }
+  window.__markOpening = markOpening;
+  markOpening();
+
   function initName(){
     const h1 = document.getElementById('hero-name');
     if(!h1) return;
+    let idx = 0;
     const split = el => {
       if(!el) return;
-      const raw = el.dataset.raw || el.textContent;
+      const raw = el.dataset.raw || el.textContent.trim();
       el.dataset.raw = raw;
-      el.innerHTML = [...raw].map(ch =>
-        ch === ' ' ? '<span class="nl">&nbsp;</span>' : `<span class="nl">${ch}</span>`
-      ).join('');
+      el.innerHTML = [...raw].map(ch => {
+        const i = idx++;
+        return ch === ' '
+          ? `<span class="nl" style="--i:${i}">&nbsp;</span>`
+          : `<span class="nl" style="--i:${i}">${ch}</span>`;
+      }).join('');
     };
     // dipakai ulang setelah konten dinamis memuat nama baru
     window.__splitHeroName = function(){
@@ -999,6 +1177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const l2 = h1.querySelector('.nl-line2');
       if(l1) delete l1.dataset.raw;
       if(l2) delete l2.dataset.raw;
+      idx = 0;
       split(l1); split(l2);
     };
     window.__splitHeroName();
@@ -1006,11 +1185,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if(hl && !reduce){
       setTimeout(()=>hl.classList.add('on'), 900);
     } else if(hl){ hl.classList.add('on'); }
-    // klik = main sebentar (senang di HP)
+    // klik = huruf melompat bergiliran (senang dipakai di HP, tanpa hover)
     h1.addEventListener('click', () => {
       if(reduce) return;
+      h1.classList.remove('name-boost');
+      void h1.offsetWidth;            // paksa reflow agar animasi bisa diputar ulang
       h1.classList.add('name-boost');
-      setTimeout(()=>h1.classList.remove('name-boost'), 700);
+      clearTimeout(h1._boostT);
+      h1._boostT = setTimeout(()=>h1.classList.remove('name-boost'), 1150);
     });
   }
   initName();
@@ -1025,12 +1207,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const STORE = 'syaifuddin_desk_positions';
     let drag = null;
 
-    const toXY = (el) => {
-      const r = el.getBoundingClientRect();
-      const d = desk.getBoundingClientRect();
-      return { x: r.left - d.left, y: r.top - d.top };
-    };
-
     function applyPositions(map, animate){
       items.forEach(el => {
         const p = map?.[el.dataset.item];
@@ -1041,11 +1217,32 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    const PACK = {}; // posisi default (px) tiap objek, untuk reset & snap
+
+    function currentXY(el){
+      const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
+      return m ? { x:+m[1], y:+m[2], r:+m[3] } : { x:0, y:0, r:0 };
+    }
+
+    // Batasi supaya objek tidak keluar meja
+    function clampToDesk(el, x, y){
+      const d = desk.getBoundingClientRect();
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const base = PACK[el.dataset.item] || {x:0, y:0};
+      const baseLeft = el.offsetLeft + base.x, baseTop = el.offsetTop + base.y;
+      const minX = -baseLeft, maxX = d.width - baseLeft - w;
+      const minY = -baseTop, maxY = d.height - baseTop - h;
+      return {
+        x: Math.min(Math.max(x, minX), Math.max(minX, maxX)),
+        y: Math.min(Math.max(y, minY), Math.max(minY, maxY))
+      };
+    }
+
     function savePositions(){
-      const map = {};
+      const map = { version: 2, items: {} };
       items.forEach(el => {
-        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
-        if(m) map[el.dataset.item] = { x:+m[1], y:+m[2], r:+m[3] };
+        const p = currentXY(el);
+        map.items[el.dataset.item] = { x:+p.x.toFixed(1), y:+p.y.toFixed(1), r:+p.r.toFixed(1) };
       });
       try{ localStorage.setItem(STORE, JSON.stringify(map)); }catch(e){}
     }
@@ -1053,10 +1250,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadPositions(){
       try{
         const raw = localStorage.getItem(STORE);
-        if(raw){ applyPositions(JSON.parse(raw)); return true; }
-      }catch(e){}
-      return false;
+        if(!raw) return false;
+        const parsed = JSON.parse(raw);
+        // format lama (tanpa .items) tetap didukung
+        const itemsMap = parsed.items || parsed;
+        applyPositions(itemsMap);
+        return true;
+      }catch(e){ return false; }
     }
+
+    // catat posisi awal tiap objek (untuk clamp & reset)
+    items.forEach(el => { PACK[el.dataset.item] = currentXY(el); });
 
     // hint sekali per sesi
     function showHint(){
@@ -1072,8 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const onDown = (e) => {
         if(e.button !== undefined && e.button !== 0) return;
         const ev = e.touches ? e.touches[0] : e;
-        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
-        base = m ? { x:+m[1], y:+m[2], r:+m[3] } : (()=>{ const p = toXY(el); return {x:0,y:0,r:0}; })();
+        base = currentXY(el);
         start = { px: ev.clientX, py: ev.clientY };
         moved = false;
         el.classList.add('dragging');
@@ -1089,20 +1292,30 @@ document.addEventListener('DOMContentLoaded', () => {
         const dx = ev.clientX - start.px, dy = ev.clientY - start.py;
         if(Math.abs(dx) + Math.abs(dy) > 3) moved = true;
         if(moved && e.cancelable) e.preventDefault();
-        el.style.transform = `translate(${base.x + dx}px, ${base.y + dy}px) rotate(${base.r}deg)`;
+        const c = clampToDesk(el, base.x + dx, base.y + dy);
+        el.style.transform = `translate(${c.x}px, ${c.y}px) rotate(${base.r}deg)`;
       };
 
       const onUp = () => {
         if(!start) return;
         start = null;
         el.classList.remove('dragging');
-        el.style.transition = 'transform .4s cubic-bezier(.22,1,.36,1)';
-        // sedikit "snap" rotasi acak halus supaya terasa main-main
-        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform || '');
-        if(m && moved){
-          const r = (Math.random() * 8 - 4).toFixed(1);
-          el.style.transform = `translate(${m[1]}px, ${m[2]}px) rotate(${r}deg)`;
+        el.style.transition = 'transform .32s cubic-bezier(.22,1,.36,1)';
+        if(moved){
+          const p = currentXY(el);
+          const snap = 12; // grid halus, bukan magnet berlebihan
+          const sx = Math.round(p.x / snap) * snap;
+          const sy = Math.round(p.y / snap) * snap;
+          const c = clampToDesk(el, sx, sy);
+          const r = Math.max(-6, Math.min(6, p.r + (Math.random() * 4 - 2))).toFixed(1);
+          el.style.transform = `translate(${c.x}px, ${c.y}px) rotate(${r}deg)`;
           savePositions();
+          // "alun" kecil sebagai umpan balik
+          el.animate?.([
+            { transform: el.style.transform + ' scale(1)' },
+            { transform: el.style.transform + ' scale(1.045)' },
+            { transform: el.style.transform + ' scale(1)' }
+          ], {duration: 320, easing:'cubic-bezier(.22,1,.36,1)'});
         }
         setTimeout(()=>{ el.style.transition = ''; }, 450);
         if(reset) reset.style.opacity = '';
@@ -1125,8 +1338,9 @@ document.addEventListener('DOMContentLoaded', () => {
         else handled = false;
         if(handled){
           e.preventDefault();
+          const c = clampToDesk(el, cur.x, cur.y);
           el.style.transition = 'transform .18s ease-out';
-          el.style.transform = `translate(${cur.x}px, ${cur.y}px) rotate(${cur.r}deg)`;
+          el.style.transform = `translate(${c.x}px, ${c.y}px) rotate(${cur.r}deg)`;
           savePositions();
           setTimeout(()=>{ el.style.transition = ''; }, 200);
         }
@@ -1148,50 +1362,132 @@ document.addEventListener('DOMContentLoaded', () => {
     loadPositions();
   })();
 
-  /* ---------- 3. Tombol magnetik ---------- */
-  if(!reduce && !isTouch){
-    document.querySelectorAll('[data-magnetic]').forEach(btn => {
-      const strength = 0.32;
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width/2);
-        const dy = e.clientY - (r.top + r.height/2);
-        btn.classList.add('is-pulling');
-        btn.style.transform = `translate(${dx*strength}px, ${dy*strength}px)`;
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.classList.remove('is-pulling');
-        btn.style.transform = '';
-      });
-    });
-  }
+  /* ---------- 3. Tombol magnetik + ripple ---------- */
+  if(window.__bindMagnetic) window.__bindMagnetic(document);
+
 
   /* ---------- 4. Timeline perjalanan ---------- */
   (function initJourney(){
     const list = document.getElementById('timeline-list');
     const fill = document.getElementById('journey-fill');
+    const yearEl = document.getElementById('journey-year');
     if(!list || !fill) return;
-    const stops = [...list.querySelectorAll('.journey-stop')];
+    let stops = [...list.querySelectorAll('.journey-stop')];
+    let ticking = false;
+
+    // ambil tahun mulai dari teks periode (mis. "Juni 2025 — Sekarang")
+    function yearOf(stop){
+      const txt = (stop.textContent || '');
+      const years = txt.match(/(19|20)\d{2}/g) || [];
+      return years.length ? years[years.length - 1] : '';
+    }
+    const stopYears = () => stops.map(yearOf);
 
     function update(){
       const box = list.getBoundingClientRect();
       const anchor = window.innerHeight * 0.62;
-      const progress = Math.min(1, Math.max(0, (anchor - box.top) / box.height));
-      fill.style.height = (progress * 100).toFixed(1) + '%';
-      stops.forEach((s, i) => {
+
+      // posisi setiap titik relatif terhadap list
+      const positions = stops.map(s => {
         const r = s.getBoundingClientRect();
-        s.classList.toggle('is-reached', r.top < anchor);
+        return (r.top + r.height * 0.35) - box.top;
       });
+      const total = Math.max(1, box.height);
+      const target = anchor - box.top;
+
+      // progres mengikuti titik terdekat: lebih terasa "stasiun"
+      let reachedPx = 0;
+      stops.forEach((s, i) => {
+        const hit = positions[i] <= target + 6;
+        s.classList.toggle('is-reached', hit);
+        if(hit) reachedPx = Math.max(reachedPx, positions[i]);
+      });
+      const pct = Math.min(100, Math.max(0, (Math.min(reachedPx, target) / total) * 100));
+      fill.style.height = pct.toFixed(1) + '%';
+
+      // chip tahun mengikuti ujung garis
+      if(yearEl){
+        const reachedCount = stops.filter(s => s.classList.contains('is-reached')).length;
+        const y = reachedCount ? stopYears()[reachedCount - 1] : '';
+        yearEl.textContent = y || 'mulai';
+        yearEl.style.top = pct.toFixed(1) + '%';
+        yearEl.style.opacity = pct > 1 ? '1' : '0';
+      }
+    }
+
+    function onScroll(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(()=>{ update(); ticking = false; });
     }
     update();
-    window.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
     window.__refreshJourney = function(){
-      const fresh = [...list.querySelectorAll('.journey-stop')];
-      stops.length = 0; stops.push(...fresh);
+      stops = [...list.querySelectorAll('.journey-stop')];
       update();
     };
   })();
+
+  window.__bindMagnetic = function(root){
+    const scope = root || document;
+    scope.querySelectorAll('[data-magnetic]').forEach(btn => {
+      if(btn.dataset.magBound === '1') return;
+      btn.dataset.magBound = '1';
+      btn.querySelectorAll(':scope > span, :scope > i').forEach(c => c.style.willChange = 'transform');
+      if(!reduce && !isTouch){
+        const strength = 0.3, labelStrength = 0.42;
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width/2);
+          const dy = e.clientY - (r.top + r.height/2);
+          btn.classList.add('is-pulling');
+          btn.style.transform = `translate(${dx*strength}px, ${dy*strength}px)`;
+          btn.querySelectorAll(':scope > span, :scope > i').forEach(c => {
+            c.style.transform = `translate(${dx*(labelStrength-strength)}px, ${dy*(labelStrength-strength)}px)`;
+          });
+        });
+        const reset = () => {
+          btn.classList.remove('is-pulling');
+          btn.style.transform = '';
+          btn.querySelectorAll(':scope > span, :scope > i').forEach(c => c.style.transform = '');
+        };
+        btn.addEventListener('pointerleave', reset);
+        btn.addEventListener('blur', reset);
+      }
+      btn.addEventListener('pointerdown', (e) => {
+        if(reduce) return;
+        const r = btn.getBoundingClientRect();
+        const size = Math.max(r.width, r.height) * 2.1;
+        const span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.width = span.style.height = size + 'px';
+        span.style.left = (e.clientX - r.left - size/2) + 'px';
+        span.style.top = (e.clientY - r.top - size/2) + 'px';
+        btn.appendChild(span);
+        setTimeout(()=>span.remove(), 650);
+      });
+    });
+  };
+
+  /* ---------- Toast kecil ---------- */
+  window.__toast = function(msg){
+    let box = document.getElementById('mini-toast');
+    if(!box){
+      box = document.createElement('div');
+      box.id = 'mini-toast';
+      box.setAttribute('role','status');
+      box.setAttribute('aria-live','polite');
+      box.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:10000;'
+        + 'background:#101E2E;color:#fff;font:700 13px/1 "Plus Jakarta Sans",sans-serif;padding:12px 18px;'
+        + 'border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;transition:opacity .25s, transform .25s;pointer-events:none';
+      document.body.appendChild(box);
+    }
+    box.textContent = msg;
+    requestAnimationFrame(()=>{ box.style.opacity='1'; box.style.transform='translate(-50%,0)'; });
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(()=>{ box.style.opacity='0'; box.style.transform='translate(-50%,14px)'; }, 2200);
+  };
 
   /* ---------- 5. Command palette (aksesibilitas + playful) ---------- */
   (function initPalette(){
@@ -1201,58 +1497,115 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!overlay || !input) return;
 
     const items = [
-      {label:'Home / Beranda', hint:'Mulai dari atas', href:'#home', icon:'fa-house'},
-      {label:'Profil & Tentang Saya', hint:'Siapa saya', href:'#about', icon:'fa-user'},
-      {label:'Keahlian & Layanan', hint:'Yang saya kerjakan', href:'#services', icon:'fa-layer-group'},
-      {label:'Pengalaman & Jejak Karir', hint:'Perjalanan profesional', href:'#work', icon:'fa-briefcase'},
-      {label:'Catatan & Tulisan', hint:'Tulisan pendek', href:'#notes', icon:'fa-pen-nib'},
-      {label:'Testimoni', hint:'Kata mereka', href:'#testimonials', icon:'fa-quote-left'},
-      {label:'Kontak / Hubungi Saya', hint:'Mari bicara', href:'#contact', icon:'fa-paper-plane'},
-      {label:'Unduh / Email', hint:'Buka email', href:'mailto:syaifuddinsholehtsani@gmail.com', icon:'fa-envelope'},
-      {label:'LinkedIn', hint:'Profil profesional', href:'https://linkedin.com/in/syaifuddin-sholeh-ts-850647193', icon:'fa-linkedin-in', external:true},
-      {label:'Admin Dashboard', hint:'Kelola konten', href:'admin.html', icon:'fa-gauge-high'},
-      {label:'Rapikan Meja', hint:'Kembalikan objek hero', action:'reset-desk', icon:'fa-rotate-left'},
-      {label:'Halaman Referensi Desain', hint:'8 inspirasi playful', href:'referensi/index.html', icon:'fa-lightbulb'}
+      {label:'Beranda', hint:'Mulai dari atas', href:'#home', icon:'fa-house', group:'Halaman'},
+      {label:'Profil & Tentang Saya', hint:'Siapa saya', href:'#about', icon:'fa-user', group:'Halaman', keys:'about bio diri'},
+      {label:'Keahlian & Layanan', hint:'Yang saya kerjakan', href:'#services', icon:'fa-layer-group', group:'Halaman', keys:'skill layanan jasa'},
+      {label:'Pengalaman & Jejak Karir', hint:'Perjalanan profesional', href:'#work', icon:'fa-briefcase', group:'Halaman', keys:'karier kerja pengalaman'},
+      {label:'Catatan & Tulisan', hint:'Tulisan pendek', href:'#notes', icon:'fa-pen-nib', group:'Halaman', keys:'blog tulisan catatan'},
+      {label:'Testimoni', hint:'Kata mereka', href:'#testimonials', icon:'fa-quote-left', group:'Halaman', keys:'testimoni rekomendasi'},
+      {label:'Kontak / Hubungi Saya', hint:'Mari bicara', href:'#contact', icon:'fa-paper-plane', group:'Halaman', keys:'kontak hubungi email'},
+      {label:'Kirim Email', hint:'Buka aplikasi email', href:'mailto:syaifuddinsholehtsani@gmail.com', icon:'fa-envelope', group:'Tautan', keys:'email mail'},
+      {label:'LinkedIn', hint:'Profil profesional', href:'https://linkedin.com/in/syaifuddin-sholeh-ts-850647193', icon:'fa-linkedin-in', external:true, group:'Tautan', keys:'linkedin kerja'},
+      {label:'Admin Dashboard', hint:'Kelola konten website', href:'admin.html', icon:'fa-gauge-high', group:'Alat', keys:'admin edit kelola'},
+      {label:'Rapikan Meja', hint:'Kembalikan objek di hero', action:'reset-desk', icon:'fa-rotate-left', group:'Alat', keys:'reset meja rapikan'},
+      {label:'Halaman Referensi Desain', hint:'8 inspirasi playful', href:'referensi/index.html', icon:'fa-lightbulb', group:'Alat', keys:'referensi inspirasi desain'},
+      {label:'Salin Alamat Email', hint:'syaifuddinsholehtsani@gmail.com', action:'copy-email', icon:'fa-copy', group:'Alat', keys:'salin copy email'}
     ];
 
     let active = 0, filtered = items;
+    const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+    // pencarian toleran typo: cocokkan awalan kata + substring + selisih 1 huruf
+    function score(item, q){
+      if(!q) return 1;
+      const hay = norm(item.label + ' ' + item.hint + ' ' + (item.keys||'') + ' ' + (item.group||''));
+      if(hay.includes(q)) return 100 - hay.indexOf(q);
+      const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+      if(words.some(w => w.startsWith(q))) return 70;
+      // selisih satu karakter (mis. "profl" -> "profil")
+      if(q.length >= 3 && words.some(w => {
+        if(Math.abs(w.length - q.length) > 1) return false;
+        let i=0,j=0,diff=0;
+        while(i<w.length && j<q.length){
+          if(w[i]===q[j]){ i++; j++; }
+          else { diff++; if(w.length>q.length) i++; else if(q.length>w.length) j++; else { i++; j++; } }
+          if(diff>1) return false;
+        }
+        return diff + (w.length-i) + (q.length-j) <= 1;
+      })) return 45;
+      return 0;
+    }
+
+    const runAction = (it) => {
+      close();
+      if(!it) return;
+      if(it.action === 'reset-desk') document.getElementById('desk-reset')?.click();
+      else if(it.action === 'copy-email'){
+        const email = 'syaifuddinsholehtsani@gmail.com';
+        if(navigator.clipboard) navigator.clipboard.writeText(email).catch(()=>{});
+        else {
+          const ta = document.createElement('textarea');
+          ta.value = email; document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); }catch(e){}
+          ta.remove();
+        }
+        if(window.__toast) window.__toast('Email disalin');
+      }
+      else if(it.external) window.open(it.href, '_blank', 'noopener');
+      else window.location.href = it.href;
+    };
 
     const render = () => {
-      listEl.innerHTML = filtered.map((it, i) => `
-        <li role="option" class="cmdk-item" aria-selected="${i===active}">
-          <a href="${it.href || '#'}" data-idx="${i}" class="flex items-center gap-3 px-5 py-3 ${it.external?'':'js-internal'}">
+      if(!filtered.length){
+        listEl.innerHTML = `<li class="px-5 py-8 text-center text-[13px] text-ink/45">
+          Tidak ada hasil. Coba kata lain, atau tekan <span class="kbd">esc</span>.</li>`;
+        return;
+      }
+      let lastGroup = null;
+      listEl.innerHTML = filtered.map((it, i) => {
+        const head = it.group && it.group !== lastGroup
+          ? `<li class="px-5 pt-3 pb-1 text-[10px] font-extrabold tracking-[.14em] uppercase text-ink/30">${it.group}</li>` : '';
+        lastGroup = it.group || lastGroup;
+        return head + `
+        <li role="option" id="cmdk-opt-${i}" class="cmdk-item" aria-selected="${i===active}">
+          <a href="${it.href || '#'}" data-idx="${i}" tabindex="-1" class="flex items-center gap-3 px-5 py-2.5">
             <span class="w-8 h-8 rounded-full bg-cream2 flex items-center justify-center text-[12px] text-ink/70 shrink-0"><i class="fa-solid ${it.icon}"></i></span>
             <span class="flex-1 min-w-0">
               <span class="block font-bold text-[13.5px] text-ink truncate">${it.label}</span>
-              <span class="block text-[11.5px] text-ink/45">${it.hint}</span>
+              <span class="block text-[11.5px] text-ink/45 truncate">${it.hint}</span>
             </span>
             ${it.action ? '<span class="kbd">↵</span>' : '<i class="fa-solid fa-arrow-right text-[10px] text-ink/25"></i>'}
           </a>
-        </li>`).join('');
+        </li>`;
+      }).join('');
       listEl.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', (e) => {
-          const it = filtered[+a.dataset.idx];
-          close();
-          if(it?.action === 'reset-desk'){
-            e.preventDefault();
-            document.getElementById('desk-reset')?.click();
-          }
+          e.preventDefault();
+          runAction(filtered[+a.dataset.idx]);
         });
       });
+      // jaga item aktif tetap terlihat & dikabarkan ke screen reader
+      const sel = listEl.querySelector('[aria-selected="true"] a');
+      if(sel && typeof sel.scrollIntoView === 'function') sel.scrollIntoView({block:'nearest'});
+      input.setAttribute('aria-activedescendant', 'cmdk-opt-' + active);
     };
 
+    const visibleItems = () => items.filter(it => !(it.href === '#notes' && window.__notesHidden));
     const open = () => {
       overlay.classList.add('open');
       input.value = '';
-      filtered = items; active = 0; render();
+      filtered = visibleItems(); active = 0; render();
       setTimeout(()=>input.focus(), 30);
     };
     const close = () => overlay.classList.remove('open');
     const toggle = () => overlay.classList.contains('open') ? close() : open();
 
     input.addEventListener('input', () => {
-      const q = input.value.toLowerCase().trim();
-      filtered = q ? items.filter(it => (it.label + ' ' + it.hint).toLowerCase().includes(q)) : items;
+      const q = norm(input.value.trim());
+      const pool = visibleItems();
+      filtered = q
+        ? pool.map(it => ({it, s: score(it, q)})).filter(x => x.s > 0).sort((a,b) => b.s - a.s).map(x => x.it)
+        : pool;
       active = 0; render();
     });
 
@@ -1267,10 +1620,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const it = filtered[active];
         if(!it) return;
         e.preventDefault();
-        close();
-        if(it.action === 'reset-desk') document.getElementById('desk-reset')?.click();
-        else if(it.external) window.open(it.href, '_blank', 'noopener');
-        else window.location.href = it.href;
+        runAction(it);
       }
     });
 
@@ -1325,7 +1675,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if($('hero-title') && h.titleLine1) $('hero-title').innerHTML = esc(h.titleLine1) + '<br>' + esc(h.titleBefore||'') + ' <span class="script font-bold text-peachd text-[30px] sm:text-[38px] leading-none">' + esc(h.titleScript||'') + '</span><br>' + esc(h.titleAfter||'');
       setText('hero-desc', h.description);
-      if($('hero-primary-btn') && h.primaryButton){ $('hero-primary-btn').href = h.primaryLink||'#work'; $('hero-primary-btn').innerHTML = esc(h.primaryButton) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; }
+      if($('hero-primary-btn') && h.primaryButton){ $('hero-primary-btn').href = h.primaryLink||'#work'; $('hero-primary-btn').innerHTML = esc(h.primaryButton) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; window.__bindMagnetic?.($('hero-primary-btn')); }
       if($('hero-secondary-btn') && h.secondaryButton){ $('hero-secondary-btn').href = h.secondaryLink||'#about'; $('hero-secondary-btn').innerHTML = '<span class="w-11 h-11 rounded-full bg-white border border-black/10 shadow-card flex items-center justify-center group-hover:scale-105 transition"><i class="fa-solid fa-play text-[11px] ml-0.5"></i></span> ' + esc(h.secondaryButton); }
       setText('hero-availability', h.availability);
       setHTML('hero-note', h.note);
@@ -1348,8 +1698,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const a = c.about || {};
       if($('about-image') && a.image) $('about-image').src = a.image;
       setHTML('about-title', a.title);
-      if($('about-desc') && a.description) $('about-desc').innerHTML = esc(a.description);
-      if($('about-button') && a.button){ $('about-button').href = a.buttonLink||'#'; $('about-button').innerHTML = '<i class="fa-solid fa-download text-xs"></i> ' + esc(a.button); }
+      if($('about-desc') && a.description){ $('about-desc').innerHTML = esc(a.description); }
+      if(window.__markOpening) window.__markOpening();
+      if($('about-button') && a.button){ $('about-button').href = a.buttonLink||'#'; $('about-button').innerHTML = '<i class="fa-solid fa-download text-xs"></i> ' + esc(a.button); window.__bindMagnetic?.($('about-button')); }
       if($('about-note') && a.note) $('about-note').innerHTML = esc(a.note) + ' <span class="text-peachd">↗</span>';
       if($('about-stats') && Array.isArray(a.stats)){
         $('about-stats').innerHTML = a.stats.map((s,i)=>`
@@ -1436,7 +1787,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ct = c.cta || {};
       setHTML('cta-title', ct.title);
       setText('cta-desc', ct.description);
-      if($('cta-button') && ct.button){ $('cta-button').href = ct.buttonLink||'#'; $('cta-button').innerHTML = esc(ct.button) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; }
+      if($('cta-button') && ct.button){ $('cta-button').href = ct.buttonLink||'#'; $('cta-button').innerHTML = esc(ct.button) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; window.__bindMagnetic?.($('cta-button')); }
       setHTML('cta-note', ct.note);
       setText('cta-email', ct.email);
       setText('cta-location', ct.location);
@@ -1447,8 +1798,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const notesSection = $('notes');
       if(c.features && c.features.notesEnabled === false && notesSection){
         notesSection.style.display = 'none';
+        document.querySelectorAll('[data-nav-notes]').forEach(a => a.style.display = 'none');
+        window.__notesHidden = true;
       } else if(notesGrid && Array.isArray(nt.items)){
         if(notesSection) notesSection.style.display = '';
+        document.querySelectorAll('[data-nav-notes]').forEach(a => a.style.display = '');
+        window.__notesHidden = false;
         setText('notes-label', nt.label);
         setText('notes-title', nt.title);
         setText('notes-desc', nt.description);
