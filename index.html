@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
@@ -73,6 +73,162 @@ tailwind.config = {
   @keyframes marquee{ to{transform:translateX(-50%)} }
   .timeline-dot{ width:14px; height:14px; border-radius:50%; background:#101E2E; border:3px solid #FFFBF3; box-shadow:0 0 0 2px #E8A87C; flex-shrink:0; margin-top:6px; }
   .no-scrollbar::-webkit-scrollbar{display:none}
+
+  /* ================= PLAYFUL LAYER ================= */
+  /* 1. Tekstur kertas (ala Lynn Fisher) */
+  body.paper-on{
+    background-color:#FFFBF3;
+    background-image:
+      radial-gradient(rgba(120,90,50,.05) .6px, transparent .7px),
+      radial-gradient(rgba(255,255,255,.6) .8px, transparent .9px);
+    background-size:7px 7px, 13px 13px;
+    background-position:0 0, 3px 5px;
+  }
+  body.paper-on .bg-cream{ background-image:
+      radial-gradient(rgba(120,90,50,.045) .6px, transparent .7px);
+    background-size:7px 7px; }
+
+  /* 2. Drop cap + paragraf buku (About) */
+  .drop-cap::first-letter{
+    float:left; font-size:4.05em; line-height:.82; padding:.06em .12em 0 0;
+    font-weight:800; color:#101E2E; font-family:'Plus Jakarta Sans',sans-serif;
+  }
+  .bookish{ line-height:1.85; }
+  .bookish::after{
+    content:''; display:block; clear:both;
+  }
+  .col-rule{ position:relative; }
+  @media (min-width:1024px){
+    .col-rule::before{
+      content:''; position:absolute; left:-26px; top:4px; bottom:4px; width:1px;
+      background:linear-gradient(to bottom, transparent, rgba(16,30,46,.13) 12%, rgba(16,30,46,.13) 88%, transparent);
+    }
+  }
+
+  /* 3. Efek nama di hero */
+  .name-play{ display:inline-block; }
+  .name-play .nl{ display:inline-block; transition: transform .45s cubic-bezier(.22,1,.36,1), color .3s; will-change:transform; }
+  .name-play:hover .nl{ color:#101E2E; }
+  .name-play:hover .nl:nth-child(odd){ transform:translateY(-7px) rotate(-2.5deg); }
+  .name-play:hover .nl:nth-child(even){ transform:translateY(5px) rotate(2deg); }
+  .name-play .nl:nth-child(3n){ transition-delay:.04s; }
+  .name-play .nl:nth-child(4n){ transition-delay:.08s; }
+  .name-play .nl:nth-child(5n){ transition-delay:.12s; }
+  .marker{ position:relative; display:inline-block; z-index:0; }
+  .marker::after{
+    content:''; position:absolute; left:-.12em; right:-.12em; bottom:.06em; height:.42em; z-index:-1;
+    background:#F6CFA9; border-radius:2px 8px 4px 10px;
+    transform:scaleX(0); transform-origin:left center;
+    transition:transform .55s cubic-bezier(.22,1,.36,1);
+  }
+  .marker.on::after{ transform:scaleX(1); }
+  .marker::before{
+    content:''; position:absolute; left:-.2em; right:-.2em; bottom:.02em; height:.52em; z-index:-1;
+    background:rgba(246,207,169,.35); border-radius:60% 40% 55% 45%;
+    opacity:0; transition:opacity .5s .1s;
+  }
+  .marker.on::before{ opacity:1; }
+
+  /* 4. Tombol magnetik */
+  .magnetic{ transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .25s, background-color .25s; }
+  .magnetic.is-pulling{ transition: transform .06s linear; }
+  .magnetic .m-label{ display:inline-block; transition:transform .2s; }
+
+  /* 5. Meja kerja (hero) */
+  .desk{ position:relative; touch-action:pan-y; }
+  .desk-item{ position:absolute; cursor:grab; transition: filter .25s; will-change:transform; user-select:none; }
+  .desk-item:active{ cursor:grabbing; }
+  .desk-item.dragging{ filter:drop-shadow(0 16px 18px rgba(16,30,46,.22)); z-index:30; }
+  .desk-item:hover{ filter:drop-shadow(0 8px 10px rgba(16,30,46,.14)); }
+  .desk-item .wiggle-hint{ animation: wiggle 2.6s ease-in-out infinite; transform-origin:center bottom; }
+  @keyframes wiggle{ 0%,100%{transform:rotate(-1.6deg)} 50%{transform:rotate(1.6deg)} }
+  .desk-hint{
+    position:absolute; z-index:40; left:50%; transform:translateX(-50%);
+    background:#101E2E; color:#fff; font-size:11.5px; font-weight:700;
+    padding:7px 13px; border-radius:999px; white-space:nowrap; pointer-events:none;
+    opacity:0; transition:opacity .4s;
+  }
+  .desk-hint.show{ opacity:1; }
+  .desk-hint::after{
+    content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%) rotate(45deg);
+    width:8px; height:8px; background:#101E2E;
+  }
+  .desk-reset{
+    position:absolute; z-index:35; right:-6px; bottom:-6px;
+    background:#fff; border:1px solid rgba(16,30,46,.12); color:#101E2E;
+    font-size:11px; font-weight:800; padding:7px 11px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(16,30,46,.12);
+    opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+  }
+  .desk:hover .desk-reset, .desk-reset:focus-visible{ opacity:1; pointer-events:auto; }
+
+  /* 6. Timeline perjalanan */
+  .journey{ position:relative; }
+  .journey-track{
+    position:absolute; left:13px; top:10px; bottom:10px; width:3px; border-radius:3px;
+    background:rgba(16,30,46,.09); overflow:hidden;
+  }
+  .journey-fill{
+    position:absolute; left:0; right:0; top:0; height:0%;
+    background:linear-gradient(#E8A87C,#101E2E); border-radius:3px;
+    transition:height .12s linear;
+  }
+  .journey-stop .station{
+    width:15px; height:15px; border-radius:50%; background:#FFFBF3; border:3px solid #E8A87C;
+    transition:all .35s cubic-bezier(.22,1,.36,1); flex-shrink:0; margin-top:5px;
+  }
+  .journey-stop.is-reached .station{
+    background:#101E2E; border-color:#101E2E; box-shadow:0 0 0 5px rgba(232,168,124,.28);
+  }
+  .journey-stop .stop-body{ transition: opacity .35s, transform .35s; opacity:.55; transform:translateY(3px); }
+  .journey-stop.is-reached .stop-body{ opacity:1; transform:none; }
+  .journey-off .journey-track, .journey-off .journey-badge{ display:none !important; }
+  .journey-off .journey-stop .station{ display:none !important; }
+  .journey-off .journey-stop .stop-body{ opacity:1 !important; transform:none !important; }
+  .journey-off .journey-stop{ padding-left:0 !important; }
+  .journey-badge{
+    position:absolute; left:50%; transform:translateX(-50%); top:-34px;
+    background:#101E2E; color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.04em;
+    padding:5px 10px; border-radius:999px; white-space:nowrap;
+  }
+  .journey-badge::after{
+    content:''; position:absolute; bottom:-3px; left:50%; transform:translateX(-50%) rotate(45deg);
+    width:7px; height:7px; background:#101E2E;
+  }
+
+  /* 7. Catatan / Tulisan */
+  .note-card{ position:relative; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+  .note-card:hover{ transform: translateY(-5px) rotate(-.5deg); box-shadow:0 18px 40px rgba(16,30,46,.13); }
+  .note-tape{
+    position:absolute; top:-11px; left:50%; transform:translateX(-50%) rotate(-2.5deg);
+    width:74px; height:22px; background:rgba(232,168,124,.42);
+    border-left:1px dashed rgba(255,255,255,.5); border-right:1px dashed rgba(255,255,255,.5);
+    z-index:2;
+  }
+  .note-card:nth-child(2n) .note-tape{ transform:translateX(-50%) rotate(2deg); background:rgba(123,160,91,.35); }
+  @supports not ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))){
+    .cmdk-overlay{ background:rgba(16,30,46,.72); }
+  }
+
+  /* 8. Tombol pintas keyboard */
+  .kbd{
+    display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px;
+    padding:0 5px; font-size:10.5px; font-weight:800; font-family:ui-monospace,monospace;
+    background:#fff; border:1px solid rgba(16,30,46,.18); border-bottom-width:2px; border-radius:6px; color:#101E2E;
+  }
+  .cmdk-overlay{ position:fixed; inset:0; z-index:9999; background:rgba(16,30,46,.42); backdrop-filter:blur(3px); display:none; align-items:flex-start; justify-content:center; padding:14vh 16px 16px; }
+  .cmdk-overlay.open{ display:flex; }
+  .cmdk-box{ background:#fff; border-radius:20px; width:100%; max-width:520px; box-shadow:0 30px 80px rgba(16,30,46,.3); overflow:hidden; animation:cmdkIn .22s cubic-bezier(.22,1,.36,1); }
+  @keyframes cmdkIn{ from{opacity:0; transform:translateY(-10px) scale(.98)} to{opacity:1; transform:none} }
+  .cmdk-item[aria-selected="true"]{ background:#FDF0E2; }
+  .cmdk-item:hover{ background:#FFF6E9; }
+
+  /* 9. Hormati preferensi gerak minimal */
+  @media (prefers-reduced-motion: reduce){
+    .name-play .nl, .card-hover, .note-card, .magnetic{ transition:none !important; }
+    .float-slow, .float-slower, .spin-slow, .desk-item .wiggle-hint{ animation:none !important; }
+    .journey-stop .stop-body{ opacity:1; transform:none; }
+  }
 </style>
 </head>
 
@@ -93,12 +249,13 @@ tailwind.config = {
         <a href="#about" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Profil</a>
         <a href="#services" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Keahlian</a>
         <a href="#work" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Pengalaman</a>
+        <a href="#notes" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Catatan</a>
         <a href="#testimonials" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Testimoni</a>
         <a href="#contact" class="nav-link px-4 py-1.5 text-[13.5px] font-medium text-ink2 hover:text-ink rounded-full">Kontak</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="#contact" class="btn-dark hidden sm:inline-flex items-center gap-2 bg-ink text-white text-[13.5px] font-semibold pl-5 pr-4 py-2.5 rounded-full">
+        <a href="#contact" data-magnetic class="btn-dark magnetic hidden sm:inline-flex items-center gap-2 bg-ink text-white text-[13.5px] font-semibold pl-5 pr-4 py-2.5 rounded-full">
           <i class="fa-regular fa-paper-plane text-[12px]"></i> Let's Talk
         </a>
         <button id="mobile-menu-button" class="lg:hidden w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-ink" aria-label="Menu">
@@ -113,6 +270,7 @@ tailwind.config = {
     <a href="#about" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Profil</a>
     <a href="#services" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Keahlian</a>
     <a href="#work" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Pengalaman</a>
+    <a href="#notes" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Catatan</a>
     <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-2xl font-medium text-ink2 hover:bg-cream">Testimoni</a>
     <a href="#contact" class="mobile-link mt-2 flex items-center justify-center gap-2 bg-ink text-white font-semibold px-4 py-3.5 rounded-full"><i class="fa-regular fa-paper-plane"></i> Let's Talk</a>
   </div>
@@ -136,11 +294,13 @@ tailwind.config = {
           <span id="hero-badge" class="text-[11px] font-bold tracking-[0.22em] text-ink/70 uppercase hidden sm:inline">ASN & Profesional Kebijakan</span>
         </div>
 
-        <h1 id="hero-name" class="text-[52px] leading-[0.95] sm:text-[72px] lg:text-[84px] font-extrabold tracking-tight text-ink">
-          Syaifuddin<br>
-          <span class="relative inline-block">Sholeh Ts
+        <h1 id="hero-name" class="name-play text-[52px] leading-[0.95] sm:text-[72px] lg:text-[84px] font-extrabold tracking-tight text-ink"
+            data-line1="Syaifuddin" data-line2="Sholeh Ts" title="Hover aku ✦">
+          <span class="nl-line1" aria-hidden="true">Syaifuddin</span><br>
+          <span class="relative inline-block marker" id="hero-name-highlight"><span class="nl-line2" aria-hidden="true">Sholeh Ts</span>
             <svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 220 10" fill="none"><path d="M3 7 Q 30 2, 60 6 T 120 6 T 180 6 T 217 5" stroke="#E8A87C" stroke-width="3" stroke-linecap="round"/></svg>
           </span>
+          <span class="sr-only">Syaifuddin Sholeh Ts</span>
         </h1>
 
         <p id="hero-title" class="mt-7 text-[22px] sm:text-[28px] leading-[1.25] font-bold text-ink max-w-[520px]">
@@ -154,7 +314,7 @@ tailwind.config = {
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-4">
-          <a id="hero-primary-btn" href="#work" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
+          <a id="hero-primary-btn" href="#work" data-magnetic class="btn-dark magnetic inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
             Lihat Karya Saya <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <a id="hero-secondary-btn" href="#about" class="group inline-flex items-center gap-3 font-semibold text-sm text-ink">
@@ -184,23 +344,116 @@ tailwind.config = {
         </div>
       </div>
 
-      <!-- Right : portrait -->
+      <!-- Right : meja kerja (drag & play) -->
       <div class="lg:col-span-6 relative gsap-hero-element">
-        <div class="relative max-w-[520px] mx-auto">
-          <!-- arch frame -->
-          <div class="relative arch overflow-hidden bg-peach shadow-soft aspect-[4/4.6] sm:aspect-[4/4.2]">
-            <img id="hero-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent"></div>
-          </div>
+        <div class="relative max-w-[560px] mx-auto">
 
-          <!-- rotating badge -->
-          <div class="absolute -left-4 sm:-left-8 top-6 w-[92px] h-[92px] hidden sm:flex items-center justify-center">
-            <svg class="spin-slow absolute inset-0 w-full h-full" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text class="fill-ink" style="font-size:10.5px;font-weight:700;letter-spacing:2.5px"><textPath href="#circ">OPEN TO WORK • OPEN TO WORK • </textPath></text></svg>
-            <span class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center text-sm"><i class="fa-solid fa-arrow-down"></i></span>
+          <!-- Kartu meja -->
+          <div id="desk" class="desk rounded-[30px] bg-white border border-black/5 shadow-soft overflow-hidden select-none"
+               style="aspect-ratio:4/4.15">
+
+            <!-- Latar: dinding + permukaan meja -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 560 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="560" height="580" fill="#FFF9F0"/>
+              <!-- cahaya jendela -->
+              <path d="M340 0 L560 0 L560 250 Z" fill="#FDF0E2" opacity=".85"/>
+              <!-- poster di dinding -->
+              <g transform="translate(56 54) rotate(-3)">
+                <rect width="126" height="160" rx="4" fill="#fff" stroke="#E7DCCC"/>
+                <rect x="9" y="10" width="108" height="86" rx="2" fill="#EAF3FC"/>
+                <circle cx="42" cy="46" r="17" fill="#E8A87C" opacity=".85"/>
+                <path d="M9 96 L48 66 L80 88 L117 62 L117 96 Z" fill="#DDEBD3"/>
+                <rect x="9" y="106" width="70" height="6" rx="3" fill="#E7DCCC"/>
+                <rect x="9" y="120" width="46" height="6" rx="3" fill="#EFE7DA"/>
+                <rect x="9" y="134" width="88" height="6" rx="3" fill="#EFE7DA"/>
+              </g>
+              <!-- jam dinding -->
+              <g transform="translate(452 96)">
+                <circle r="34" fill="#fff" stroke="#E7DCCC" stroke-width="3"/>
+                <circle cx="0" cy="0" r="2.5" fill="#101E2E"/>
+                <path d="M0 0 L0 -20" stroke="#101E2E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M0 0 L14 6" stroke="#E8A87C" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <!-- permukaan meja -->
+              <rect y="352" width="560" height="228" fill="#F6E7D2"/>
+              <rect y="352" width="560" height="7" fill="#EAD6BC"/>
+              <path d="M0 380 H560 M0 420 H560 M0 470 H560 M0 520 H560" stroke="#EEDFC7" stroke-width="1.4"/>
+            </svg>
+
+            <!-- Foto potret -->
+            <div class="absolute" style="left:50%;bottom:16.5%;transform:translateX(-50%);width:35.4%">
+              <div class="relative rounded-[16px] bg-white p-2 shadow-[0_10px_26px_rgba(16,30,46,.16)]" style="transform:rotate(-2deg)">
+                <div class="rounded-[11px] overflow-hidden bg-cream2" style="aspect-ratio:4/4.6">
+                  <img id="hero-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
+                       alt="Syaifuddin Sholeh Ts" class="w-full h-full object-cover object-top">
+                </div>
+                <p class="script text-center leading-none text-ink/70 pt-1.5 pb-0.5" style="font-size:clamp(12px,1.6vw,20px)">Syaifuddin ♡</p>
+              </div>
+            </div>
+
+            <!-- ==== OBJEK BISA DIGESER ==== -->
+            <!-- 1. Mug kopi -->
+            <div class="desk-item" data-item="mug" tabindex="0" role="button" aria-label="Geser mug kopi"
+                 style="left:13.9%;bottom:25.8%;width:18.6%">
+              <div class="wiggle-hint">
+                <svg viewBox="0 0 104 100" style="width:100%;height:auto;display:block" aria-hidden="true">
+                  <ellipse cx="46" cy="93" rx="34" ry="6" fill="#E7D6BD" opacity=".65"/>
+                  <path d="M18 40 h56 v22 a26 26 0 0 1 -26 26 h-4 a26 26 0 0 1 -26 -26 z" fill="#fff" stroke="#101E2E" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M74 46 h7 a11 11 0 0 1 0 22 h-7" fill="none" stroke="#101E2E" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="18" y="40" width="56" height="9" rx="4.5" fill="#E8A87C" opacity=".7"/>
+                  <path d="M35 30 c 6 -7, -4 -12, 2 -19 M50 30 c 6 -7, -4 -12, 2 -19 M65 30 c 6 -7, -4 -12, 2 -19"
+                        fill="none" stroke="#C9B8A4" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 2. Map dokumen -->
+            <div class="desk-item" data-item="folder" tabindex="0" role="button" aria-label="Geser map dokumen"
+                 style="left:53.6%;bottom:22%;width:33.9%">
+              <svg viewBox="0 0 190 118" style="width:100%;height:auto;display:block" aria-hidden="true">
+                <ellipse cx="96" cy="110" rx="72" ry="7" fill="#E7D6BD" opacity=".6"/>
+                <g transform="rotate(-4 96 60)">
+                  <rect x="10" y="18" width="170" height="86" rx="8" fill="#FBEEEA" stroke="#101E2E" stroke-width="2.3"/>
+                  <rect x="10" y="18" width="170" height="18" rx="8" fill="#F3DCD4"/>
+                  <path d="M24 46 h96 M24 58 h120 M24 70 h80 M24 82 h108" stroke="#D9C3BB" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="126" y="52" width="40" height="26" rx="5" fill="#E8A87C" opacity=".55"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 3. Kamera -->
+            <div class="desk-item" data-item="camera" tabindex="0" role="button" aria-label="Geser kamera"
+                 style="left:72.1%;bottom:33.7%;width:17.1%">
+              <svg viewBox="0 0 96 72" style="width:100%;height:auto;display:block" aria-hidden="true">
+                <ellipse cx="48" cy="66" rx="34" ry="5" fill="#E7D6BD" opacity=".6"/>
+                <rect x="5" y="16" width="86" height="46" rx="9" fill="#101E2E"/>
+                <rect x="30" y="8" width="28" height="12" rx="4" fill="#101E2E"/>
+                <circle cx="48" cy="39" r="16" fill="#FFF9F0"/>
+                <circle cx="48" cy="39" r="9" fill="#334155"/>
+                <circle cx="44" cy="35" r="3" fill="#EAF3FC"/>
+                <circle cx="78" cy="25" r="3.4" fill="#E8A87C"/>
+              </svg>
+            </div>
+
+            <!-- 4. Sticky note -->
+            <div class="desk-item" data-item="sticky" tabindex="0" role="button" aria-label="Geser catatan tempel"
+                 style="left:4.6%;bottom:6.5%;width:20%">
+              <div style="transform:rotate(-5deg);width:100%">
+                <div class="bg-[#FFF3B8] shadow-[0_8px_18px_rgba(16,30,46,.14)] px-3 pt-3 pb-5 relative" style="border-radius:3px 3px 2px 12px;width:100%">
+                  <p class="script leading-[1.05] text-ink/80" style="font-size:clamp(11px,1.5vw,19px)">selalu ada<br>cara yang<br>lebih rapi ✦</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- petunjuk + tombol reset -->
+            <span class="desk-hint" id="desk-hint">Coba geser objeknya!</span>
+            <button id="desk-reset" class="desk-reset" type="button" aria-label="Kembalikan posisi objek meja">
+              <i class="fa-solid fa-rotate-left text-[10px]"></i> Rapikan meja
+            </button>
           </div>
 
           <!-- badge 100+ -->
-          <div class="float-slow absolute -right-2 sm:-right-6 top-10 bg-white rounded-2xl shadow-soft px-5 py-4 flex items-center gap-3">
+          <div class="float-slow absolute -right-2 sm:-right-6 top-8 bg-white rounded-2xl shadow-soft px-5 py-4 flex items-center gap-3">
             <div>
               <p id="hero-badge1-value" class="text-[22px] font-extrabold leading-none text-ink">100+</p>
               <p id="hero-badge1-label" class="text-[11px] text-ink2/70 mt-1 leading-tight">Proyek & Dokumen<br>Selesai</p>
@@ -209,19 +462,17 @@ tailwind.config = {
           </div>
 
           <!-- badge 5+ -->
-          <div class="float-slower absolute left-2 sm:-left-6 bottom-10 bg-white rounded-2xl shadow-soft px-5 py-4">
+          <div class="float-slower absolute left-2 sm:-left-6 -bottom-6 bg-white rounded-2xl shadow-soft px-5 py-4">
             <p id="hero-badge2-value" class="text-[22px] font-extrabold leading-none text-ink">5+ <span class="text-peachd">Tahun</span></p>
             <p id="hero-badge2-label" class="text-[11px] text-ink2/70 mt-1">Pengalaman Profesional</p>
           </div>
 
           <!-- vertical handwritten -->
-          <div class="hidden lg:block absolute -right-10 bottom-24 rotate-3 pointer-events-none">
+          <div class="hidden lg:block absolute -right-9 bottom-28 rotate-3 pointer-events-none">
             <p id="hero-vertical-note" class="script text-[24px] leading-[0.9] text-ink/80 text-right">Ideas<br>Design<br>Create<br>Repeat ♡</p>
           </div>
 
-          <!-- sparkles -->
           <span class="absolute -top-3 right-16 text-peachd text-xl">✦</span>
-          <span class="absolute top-1/2 -left-3 text-ink/30 text-sm">✦</span>
         </div>
       </div>
     </div>
@@ -232,6 +483,9 @@ tailwind.config = {
 <section id="about" class="relative py-8 lg:py-12">
   <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-white rounded-[32px] shadow-card border border-black/5 p-6 sm:p-10 lg:p-12 relative overflow-hidden gsap-fade-up">
+      <!-- ornamen kertas buku -->
+      <div class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-peachd/45 to-transparent pointer-events-none"></div>
+      <p class="script text-[22px] text-ink/25 absolute top-5 right-7 pointer-events-none">hlm. 02</p>
       <div class="grid lg:grid-cols-12 gap-10 items-center">
 
         <!-- photo -->
@@ -252,11 +506,11 @@ tailwind.config = {
           <h2 id="about-title" class="text-[30px] sm:text-[38px] leading-[1.1] font-extrabold text-ink">
             Mengubah Ide Menjadi<br><span class="squiggle">Pengalaman yang Bermakna</span>
           </h2>
-          <p id="about-desc" class="mt-5 text-[15px] leading-relaxed text-ink2/80">
+          <p id="about-desc" class="mt-6 text-[15.5px] text-ink2/85 drop-cap bookish">
             Saya <strong class="text-ink">Syaifuddin Sholeh Ts</strong>, ASN Penelaah Teknis Kebijakan di Pengadilan Agama Amuntai, Mahkamah Agung RI. Berlatar belakang Sosiologi UIN Sunan Kalijaga, saya memadukan strategi, desain, dan teknologi untuk membantu instansi tumbuh dan memberikan dampak nyata bagi pelayanan publik.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-4">
-            <a id="about-button" href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full">
+            <a id="about-button" href="mailto:syaifuddinsholehtsani@gmail.com" data-magnetic class="btn-dark magnetic inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full">
               <i class="fa-solid fa-download text-xs"></i> Unduh Resume
             </a>
             <span id="about-note" class="script text-[26px] text-ink/70 rotate-[-3deg]">Design A Better You <span class="text-peachd">↗</span></span>
@@ -410,12 +664,19 @@ tailwind.config = {
     <div id="experience" class="mt-14 grid lg:grid-cols-12 gap-8">
       <div class="lg:col-span-7 bg-white rounded-[28px] border border-black/5 shadow-card p-6 sm:p-8 gsap-fade-up">
         <h3 class="font-extrabold text-xl text-ink mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-peach flex items-center justify-center text-sm"><i class="fa-solid fa-briefcase"></i></span> Jejak Karir</h3>
-        <div id="timeline-list" class="space-y-7">
-          <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Penelaah Teknis Kebijakan</h4><span class="text-[11px] font-bold bg-peach px-3 py-1 rounded-full">Juni 2025 — Sekarang</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai, MA RI — Hulu Sungai Utara, Kalsel</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Dukungan teknis perencanaan strategis, monev & evaluasi capaian instansi.</li><li>Sistem otomasi tugas repetitif yang memangkas waktu operasional.</li><li>Tools AI untuk analisis kebijakan & laporan dengan keamanan data terjaga.</li></ul></div></div>
-          <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Analis Perencanaan, Evaluasi & Pelaporan</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Apr 2022 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai Kelas 1 B</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Analisis kinerja berbasis IKU & sasaran strategis.</li><li>Penyusunan LAKIP & dokumen perencanaan tahunan.</li><li>Koordinasi verifikasi data dengan eselon I Mahkamah Agung.</li></ul></div></div>
-          <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Graphic Designer (Freelance)</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Mei 2016 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Fiverr — Remote</p><p class="mt-2 text-[13.5px] text-ink2/80">Identitas visual & konten multimedia untuk klien internasional, end-to-end dari brief hingga delivery.</p></div></div>
-          <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Staff Koperasi Mahasiswa</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">2018 — 2022</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">UIN Sunan Kalijaga Yogyakarta</p><p class="mt-2 text-[13.5px] text-ink2/80">Administrasi harian, pencatatan keuangan dasar, dan fasilitasi komunikasi antar anggota.</p></div></div>
-          <div class="flex gap-4"><span class="timeline-dot"></span><div><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Video Editor</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Agt — Okt 2015</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">iNewsTV Makassar</p><p class="mt-2 text-[13.5px] text-ink2/80">Editing materi berita televisi & fitur siaran dengan software multimedia profesional.</p></div></div>
+        <div class="journey relative" id="journey-wrap">
+          <div class="journey-track"><div class="journey-fill" id="journey-fill"></div></div>
+          <span class="journey-badge hidden lg:inline-flex items-center gap-1.5" id="journey-badge">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="#fff" stroke-width="1.6"/><circle cx="5" cy="5" r="1.6" fill="#E8A87C"/></svg>
+            perjalanan
+          </span>
+          <div id="timeline-list" class="space-y-7">
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1"><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Penelaah Teknis Kebijakan</h4><span class="text-[11px] font-bold bg-peach px-3 py-1 rounded-full">Juni 2025 — Sekarang</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai, MA RI — Hulu Sungai Utara, Kalsel</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Dukungan teknis perencanaan strategis, monev & evaluasi capaian instansi.</li><li>Sistem otomasi tugas repetitif yang memangkas waktu operasional.</li><li>Tools AI untuk analisis kebijakan & laporan dengan keamanan data terjaga.</li></ul></div></div>
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1"><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Analis Perencanaan, Evaluasi & Pelaporan</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Apr 2022 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Pengadilan Agama Amuntai Kelas 1 B</p><ul class="mt-2 text-[13.5px] text-ink2/80 list-disc ml-4 space-y-1"><li>Analisis kinerja berbasis IKU & sasaran strategis.</li><li>Penyusunan LAKIP & dokumen perencanaan tahunan.</li><li>Koordinasi verifikasi data dengan eselon I Mahkamah Agung.</li></ul></div></div>
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1"><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Graphic Designer (Freelance)</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Mei 2016 — Jun 2025</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">Fiverr — Remote</p><p class="mt-2 text-[13.5px] text-ink2/80">Identitas visual & konten multimedia untuk klien internasional, end-to-end dari brief hingga delivery.</p></div></div>
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1"><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Staff Koperasi Mahasiswa</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">2018 — 2022</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">UIN Sunan Kalijaga Yogyakarta</p><p class="mt-2 text-[13.5px] text-ink2/80">Administrasi harian, pencatatan keuangan dasar, dan fasilitasi komunikasi antar anggota.</p></div></div>
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1"><div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">Video Editor</h4><span class="text-[11px] font-bold bg-cream2 px-3 py-1 rounded-full">Agt — Okt 2015</span></div><p class="text-[13px] text-peachd font-semibold mt-0.5">iNewsTV Makassar</p><p class="mt-2 text-[13.5px] text-ink2/80">Editing materi berita televisi & fitur siaran dengan software multimedia profesional.</p></div></div>
+        </div>
         </div>
       </div>
 
@@ -444,6 +705,63 @@ tailwind.config = {
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ CATATAN / TULISAN ============ -->
+<section id="notes" class="py-14 lg:py-20">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-3 gsap-fade-up">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span id="notes-label" class="text-[11px] font-bold tracking-[0.22em] uppercase text-ink/60">Catatan</span>
+          <span class="h-px w-10 bg-ink/20"></span>
+        </div>
+        <h2 id="notes-title" class="text-[30px] sm:text-[40px] leading-[1.08] font-extrabold tracking-tight text-ink">
+          Catatan &amp; Pemikiran
+        </h2>
+        <p id="notes-desc" class="mt-3 text-[15px] leading-relaxed text-ink2/80 max-w-[520px]">
+          Tulisan pendek soal transformasi digital, kebijakan, dan hal-hal kecil yang saya pelajari di jalan.
+        </p>
+      </div>
+      <p class="script text-[26px] text-peachd leading-none rotate-[-2deg] hidden sm:block">dari buku catatan ✎</p>
+    </div>
+
+    <div id="notes-grid" class="grid md:grid-cols-3 gap-5 mt-8">
+      <article class="note-card card-hover bg-white rounded-[22px] border border-black/5 shadow-card p-6 pt-7 gsap-fade-up">
+        <span class="note-tape"></span>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10.5px] font-extrabold tracking-wide uppercase bg-peach text-ink/70 px-2.5 py-1 rounded-full">Transformasi Digital</span>
+          <span class="text-[11px] text-ink2/50 font-semibold">Nov 2025</span>
+        </div>
+        <h3 class="font-extrabold text-[16px] leading-snug text-ink">Otomasi kecil, dampak besar: merapikan laporan bulanan</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-ink2/75">Satu spreadsheet dan dua rumus sederhana memangkas waktu rekap dari tiga jam menjadi dua puluh menit.</p>
+        <span class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink/70">Baca catatan <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+      </article>
+
+      <article class="note-card card-hover bg-white rounded-[22px] border border-black/5 shadow-card p-6 pt-7 gsap-fade-up">
+        <span class="note-tape"></span>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10.5px] font-extrabold tracking-wide uppercase bg-sky2 text-ink/70 px-2.5 py-1 rounded-full">Kebijakan</span>
+          <span class="text-[11px] text-ink2/50 font-semibold">Okt 2025</span>
+        </div>
+        <h3 class="font-extrabold text-[16px] leading-snug text-ink">Kenapa dokumen kebijakan yang baik terasa seperti desain</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-ink2/75">Struktur jelas, hierarki jujur, kalimat yang tidak bertele-tele — pelayanan publik yang paling murah.</p>
+        <span class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink/70">Baca catatan <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+      </article>
+
+      <article class="note-card card-hover bg-white rounded-[22px] border border-black/5 shadow-card p-6 pt-7 gsap-fade-up">
+        <span class="note-tape"></span>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10.5px] font-extrabold tracking-wide uppercase bg-mint text-ink/70 px-2.5 py-1 rounded-full">Refleksi</span>
+          <span class="text-[11px] text-ink2/50 font-semibold">Sep 2025</span>
+        </div>
+        <h3 class="font-extrabold text-[16px] leading-snug text-ink">Sosiologi di ruang kerja pemerintahan</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-ink2/75">Organisasi adalah jaringan manusia, bukan bagan kotak. Banyak masalah teknis ternyata masalah komunikasi.</p>
+        <span class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink/70">Baca catatan <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+      </article>
     </div>
   </div>
 </section>
@@ -509,7 +827,7 @@ tailwind.config = {
         <p id="cta-desc" class="mt-4 text-[15px] leading-relaxed text-ink2/80 max-w-lg">Mari ciptakan sesuatu yang luar biasa bersama. Saya selalu terbuka untuk mendiskusikan ide baru, peluang, dan proyek kreatif — dari transformasi birokrasi hingga desain digital.</p>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a id="cta-button" href="mailto:syaifuddinsholehtsani@gmail.com" class="btn-dark inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
+          <a id="cta-button" href="mailto:syaifuddinsholehtsani@gmail.com" data-magnetic class="btn-dark magnetic inline-flex items-center gap-3 bg-ink text-white font-semibold text-sm pl-6 pr-5 py-3.5 rounded-full">
             Hubungi Saya <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <a href="https://linkedin.com/in/syaifuddin-sholeh-ts-850647193" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-black/10 font-semibold text-sm px-6 py-3.5 rounded-full text-ink hover:bg-white transition">
@@ -539,6 +857,7 @@ tailwind.config = {
         <a href="#about" class="hover:text-ink">Profil</a>
         <a href="#services" class="hover:text-ink">Keahlian</a>
         <a href="#work" class="hover:text-ink">Pengalaman</a>
+        <a href="#notes" class="hover:text-ink">Catatan</a>
         <a href="#testimonials" class="hover:text-ink">Testimoni</a>
         <a href="#contact" class="hover:text-ink">Kontak</a>
       </nav>
@@ -556,6 +875,24 @@ tailwind.config = {
     </div>
   </div>
 </footer>
+
+
+<!-- ============ COMMAND PALETTE (Ctrl/⌘ + K) ============ -->
+<div id="cmdk" class="cmdk-overlay" role="dialog" aria-modal="true" aria-label="Navigasi cepat">
+  <div class="cmdk-box">
+    <div class="flex items-center gap-3 px-5 py-4 border-b border-black/5">
+      <i class="fa-solid fa-magnifying-glass text-ink/40 text-sm"></i>
+      <input id="cmdk-input" type="text" placeholder="Mau ke mana? (Profil, Keahlian, Catatan…)"
+             class="flex-1 outline-none text-[15px] bg-transparent placeholder:text-ink/35" autocomplete="off">
+      <button id="cmdk-close" class="kbd" aria-label="Tutup">esc</button>
+    </div>
+    <ul id="cmdk-list" class="max-h-[320px] overflow-auto py-2 text-[14px]"></ul>
+    <div class="px-5 py-3 border-t border-black/5 flex items-center justify-between text-[11px] text-ink/45 font-semibold">
+      <span><span class="kbd">↑</span> <span class="kbd">↓</span> pilih &nbsp; <span class="kbd">↵</span> buka</span>
+      <span><span class="kbd">Ctrl</span> + <span class="kbd">K</span></span>
+    </div>
+  </div>
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -586,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Active nav link on scroll
-  const sections = ['home','about','services','work','testimonials','contact'];
+  const sections = ['home','about','services','work','notes','testimonials','contact'];
   const navLinks = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {
     let current = 'home';
@@ -609,6 +946,350 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+/* ==================== PLAYFUL FEATURES ==================== */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none)').matches;
+
+  /* ---------- 0. Terapkan preferensi fitur dari content.json ---------- */
+  function applyFeatureFlags(c){
+    const f = (c && c.features) || {};
+    if(f.paperTexture !== false) document.body.classList.add('paper-on');
+    else document.body.classList.remove('paper-on');
+
+    const desk = document.getElementById('desk');
+    if(desk) desk.style.display = (f.deskEnabled === false) ? 'none' : '';
+
+    const nameH1 = document.getElementById('hero-name');
+    if(nameH1 && f.nameHover === false){
+      nameH1.classList.remove('name-play','name-boost');
+      nameH1.style.pointerEvents = 'none';
+    }
+
+    const wrap = document.getElementById('journey-wrap');
+    if(wrap) wrap.classList.toggle('journey-off', f.timelineJourney === false);
+
+    if(f.magneticButtons === false){
+      document.querySelectorAll('[data-magnetic]').forEach(b => {
+        b.removeAttribute('data-magnetic');
+        b.style.transform = '';
+        b.classList.remove('magnetic','is-pulling');
+      });
+    }
+  }
+  window.__applyFeatureFlags = applyFeatureFlags;
+  applyFeatureFlags({features:{}});
+
+  /* ---------- 1. Efek nama: pecah jadi huruf + stabilo ---------- */
+  function initName(){
+    const h1 = document.getElementById('hero-name');
+    if(!h1) return;
+    const split = el => {
+      if(!el) return;
+      const raw = el.dataset.raw || el.textContent;
+      el.dataset.raw = raw;
+      el.innerHTML = [...raw].map(ch =>
+        ch === ' ' ? '<span class="nl">&nbsp;</span>' : `<span class="nl">${ch}</span>`
+      ).join('');
+    };
+    // dipakai ulang setelah konten dinamis memuat nama baru
+    window.__splitHeroName = function(){
+      const l1 = h1.querySelector('.nl-line1');
+      const l2 = h1.querySelector('.nl-line2');
+      if(l1) delete l1.dataset.raw;
+      if(l2) delete l2.dataset.raw;
+      split(l1); split(l2);
+    };
+    window.__splitHeroName();
+    const hl = document.getElementById('hero-name-highlight');
+    if(hl && !reduce){
+      setTimeout(()=>hl.classList.add('on'), 900);
+    } else if(hl){ hl.classList.add('on'); }
+    // klik = main sebentar (senang di HP)
+    h1.addEventListener('click', () => {
+      if(reduce) return;
+      h1.classList.add('name-boost');
+      setTimeout(()=>h1.classList.remove('name-boost'), 700);
+    });
+  }
+  initName();
+
+  /* ---------- 2. Meja kerja: geser objek ---------- */
+  (function initDesk(){
+    const desk = document.getElementById('desk');
+    if(!desk) return;
+    const items = [...desk.querySelectorAll('.desk-item')];
+    const hint = document.getElementById('desk-hint');
+    const reset = document.getElementById('desk-reset');
+    const STORE = 'syaifuddin_desk_positions';
+    let drag = null;
+
+    const toXY = (el) => {
+      const r = el.getBoundingClientRect();
+      const d = desk.getBoundingClientRect();
+      return { x: r.left - d.left, y: r.top - d.top };
+    };
+
+    function applyPositions(map, animate){
+      items.forEach(el => {
+        const p = map?.[el.dataset.item];
+        if(!p) return;
+        if(animate){ el.style.transition = 'transform .45s cubic-bezier(.22,1,.36,1)'; }
+        el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r || 0}deg)`;
+        setTimeout(()=>{ el.style.transition = ''; }, 500);
+      });
+    }
+
+    function savePositions(){
+      const map = {};
+      items.forEach(el => {
+        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
+        if(m) map[el.dataset.item] = { x:+m[1], y:+m[2], r:+m[3] };
+      });
+      try{ localStorage.setItem(STORE, JSON.stringify(map)); }catch(e){}
+    }
+
+    function loadPositions(){
+      try{
+        const raw = localStorage.getItem(STORE);
+        if(raw){ applyPositions(JSON.parse(raw)); return true; }
+      }catch(e){}
+      return false;
+    }
+
+    // hint sekali per sesi
+    function showHint(){
+      if(!hint || sessionStorage.getItem('desk_hint_seen')) return;
+      hint.classList.add('show');
+      setTimeout(()=>{ hint.classList.remove('show'); sessionStorage.setItem('desk_hint_seen','1'); }, 4200);
+    }
+    setTimeout(showHint, 2200);
+
+    items.forEach(el => {
+      let start = null, base = {x:0,y:0,r:0}, moved = false;
+
+      const onDown = (e) => {
+        if(e.button !== undefined && e.button !== 0) return;
+        const ev = e.touches ? e.touches[0] : e;
+        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
+        base = m ? { x:+m[1], y:+m[2], r:+m[3] } : (()=>{ const p = toXY(el); return {x:0,y:0,r:0}; })();
+        start = { px: ev.clientX, py: ev.clientY };
+        moved = false;
+        el.classList.add('dragging');
+        el.style.transition = 'none';
+        el.setPointerCapture?.(e.pointerId);
+        // tampilkan hint saat mulai main
+        if(hint) hint.classList.remove('show');
+      };
+
+      const onMove = (e) => {
+        if(!start) return;
+        const ev = e.touches ? e.touches[0] : e;
+        const dx = ev.clientX - start.px, dy = ev.clientY - start.py;
+        if(Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        if(moved && e.cancelable) e.preventDefault();
+        el.style.transform = `translate(${base.x + dx}px, ${base.y + dy}px) rotate(${base.r}deg)`;
+      };
+
+      const onUp = () => {
+        if(!start) return;
+        start = null;
+        el.classList.remove('dragging');
+        el.style.transition = 'transform .4s cubic-bezier(.22,1,.36,1)';
+        // sedikit "snap" rotasi acak halus supaya terasa main-main
+        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform || '');
+        if(m && moved){
+          const r = (Math.random() * 8 - 4).toFixed(1);
+          el.style.transform = `translate(${m[1]}px, ${m[2]}px) rotate(${r}deg)`;
+          savePositions();
+        }
+        setTimeout(()=>{ el.style.transition = ''; }, 450);
+        if(reset) reset.style.opacity = '';
+      };
+
+      el.addEventListener('pointerdown', onDown);
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onUp);
+      el.addEventListener('pointercancel', onUp);
+      // keyboard: geser pakai panah
+      el.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 18 : 8;
+        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
+        const cur = m ? { x:+m[1], y:+m[2], r:+m[3] } : { x:0, y:0, r:0 };
+        let handled = true;
+        if(e.key === 'ArrowLeft') cur.x -= step;
+        else if(e.key === 'ArrowRight') cur.x += step;
+        else if(e.key === 'ArrowUp') cur.y -= step;
+        else if(e.key === 'ArrowDown') cur.y += step;
+        else handled = false;
+        if(handled){
+          e.preventDefault();
+          el.style.transition = 'transform .18s ease-out';
+          el.style.transform = `translate(${cur.x}px, ${cur.y}px) rotate(${cur.r}deg)`;
+          savePositions();
+          setTimeout(()=>{ el.style.transition = ''; }, 200);
+        }
+      });
+    });
+
+    if(reset){
+      reset.addEventListener('click', () => {
+        items.forEach(el => {
+          el.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1)';
+          el.style.transform = '';
+        });
+        try{ localStorage.removeItem(STORE); }catch(e){}
+        setTimeout(()=>{ items.forEach(el => el.style.transition = ''); }, 550);
+      });
+    }
+
+    // pulihkan posisi terakhir (kalau ada)
+    loadPositions();
+  })();
+
+  /* ---------- 3. Tombol magnetik ---------- */
+  if(!reduce && !isTouch){
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      const strength = 0.32;
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width/2);
+        const dy = e.clientY - (r.top + r.height/2);
+        btn.classList.add('is-pulling');
+        btn.style.transform = `translate(${dx*strength}px, ${dy*strength}px)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.classList.remove('is-pulling');
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- 4. Timeline perjalanan ---------- */
+  (function initJourney(){
+    const list = document.getElementById('timeline-list');
+    const fill = document.getElementById('journey-fill');
+    if(!list || !fill) return;
+    const stops = [...list.querySelectorAll('.journey-stop')];
+
+    function update(){
+      const box = list.getBoundingClientRect();
+      const anchor = window.innerHeight * 0.62;
+      const progress = Math.min(1, Math.max(0, (anchor - box.top) / box.height));
+      fill.style.height = (progress * 100).toFixed(1) + '%';
+      stops.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        s.classList.toggle('is-reached', r.top < anchor);
+      });
+    }
+    update();
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    window.__refreshJourney = function(){
+      const fresh = [...list.querySelectorAll('.journey-stop')];
+      stops.length = 0; stops.push(...fresh);
+      update();
+    };
+  })();
+
+  /* ---------- 5. Command palette (aksesibilitas + playful) ---------- */
+  (function initPalette(){
+    const overlay = document.getElementById('cmdk');
+    const input = document.getElementById('cmdk-input');
+    const listEl = document.getElementById('cmdk-list');
+    if(!overlay || !input) return;
+
+    const items = [
+      {label:'Home / Beranda', hint:'Mulai dari atas', href:'#home', icon:'fa-house'},
+      {label:'Profil & Tentang Saya', hint:'Siapa saya', href:'#about', icon:'fa-user'},
+      {label:'Keahlian & Layanan', hint:'Yang saya kerjakan', href:'#services', icon:'fa-layer-group'},
+      {label:'Pengalaman & Jejak Karir', hint:'Perjalanan profesional', href:'#work', icon:'fa-briefcase'},
+      {label:'Catatan & Tulisan', hint:'Tulisan pendek', href:'#notes', icon:'fa-pen-nib'},
+      {label:'Testimoni', hint:'Kata mereka', href:'#testimonials', icon:'fa-quote-left'},
+      {label:'Kontak / Hubungi Saya', hint:'Mari bicara', href:'#contact', icon:'fa-paper-plane'},
+      {label:'Unduh / Email', hint:'Buka email', href:'mailto:syaifuddinsholehtsani@gmail.com', icon:'fa-envelope'},
+      {label:'LinkedIn', hint:'Profil profesional', href:'https://linkedin.com/in/syaifuddin-sholeh-ts-850647193', icon:'fa-linkedin-in', external:true},
+      {label:'Admin Dashboard', hint:'Kelola konten', href:'admin.html', icon:'fa-gauge-high'},
+      {label:'Rapikan Meja', hint:'Kembalikan objek hero', action:'reset-desk', icon:'fa-rotate-left'},
+      {label:'Halaman Referensi Desain', hint:'8 inspirasi playful', href:'referensi/index.html', icon:'fa-lightbulb'}
+    ];
+
+    let active = 0, filtered = items;
+
+    const render = () => {
+      listEl.innerHTML = filtered.map((it, i) => `
+        <li role="option" class="cmdk-item" aria-selected="${i===active}">
+          <a href="${it.href || '#'}" data-idx="${i}" class="flex items-center gap-3 px-5 py-3 ${it.external?'':'js-internal'}">
+            <span class="w-8 h-8 rounded-full bg-cream2 flex items-center justify-center text-[12px] text-ink/70 shrink-0"><i class="fa-solid ${it.icon}"></i></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-[13.5px] text-ink truncate">${it.label}</span>
+              <span class="block text-[11.5px] text-ink/45">${it.hint}</span>
+            </span>
+            ${it.action ? '<span class="kbd">↵</span>' : '<i class="fa-solid fa-arrow-right text-[10px] text-ink/25"></i>'}
+          </a>
+        </li>`).join('');
+      listEl.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const it = filtered[+a.dataset.idx];
+          close();
+          if(it?.action === 'reset-desk'){
+            e.preventDefault();
+            document.getElementById('desk-reset')?.click();
+          }
+        });
+      });
+    };
+
+    const open = () => {
+      overlay.classList.add('open');
+      input.value = '';
+      filtered = items; active = 0; render();
+      setTimeout(()=>input.focus(), 30);
+    };
+    const close = () => overlay.classList.remove('open');
+    const toggle = () => overlay.classList.contains('open') ? close() : open();
+
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim();
+      filtered = q ? items.filter(it => (it.label + ' ' + it.hint).toLowerCase().includes(q)) : items;
+      active = 0; render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      if(isCmdK){ e.preventDefault(); toggle(); return; }
+      if(e.key === 'Escape' && overlay.classList.contains('open')){ e.preventDefault(); close(); return; }
+      if(!overlay.classList.contains('open')) return;
+      if(e.key === 'ArrowDown'){ e.preventDefault(); active = Math.min(active+1, filtered.length-1); render(); }
+      if(e.key === 'ArrowUp'){ e.preventDefault(); active = Math.max(active-1, 0); render(); }
+      if(e.key === 'Enter'){
+        const it = filtered[active];
+        if(!it) return;
+        e.preventDefault();
+        close();
+        if(it.action === 'reset-desk') document.getElementById('desk-reset')?.click();
+        else if(it.external) window.open(it.href, '_blank', 'noopener');
+        else window.location.href = it.href;
+      }
+    });
+
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) close(); });
+    document.getElementById('cmdk-close')?.addEventListener('click', close);
+
+    // tombol pintasan kecil di navbar (muncul di desktop)
+    const nav = document.querySelector('#navbar nav');
+    if(nav){
+      const pill = document.createElement('button');
+      pill.id = 'cmdk-trigger';
+      pill.type = 'button';
+      pill.className = 'hidden lg:inline-flex items-center gap-1.5 ml-1 pl-2.5 pr-2 py-1.5 rounded-full text-[11.5px] font-bold text-ink2/70 hover:text-ink hover:bg-cream transition';
+      pill.innerHTML = '<i class="fa-solid fa-magnifying-glass text-[10px]"></i> cari <span class="kbd ml-0.5">⌘K</span>';
+      pill.addEventListener('click', open);
+      nav.appendChild(pill);
+    }
+  })();
+})();
 </script>
 
 <!-- ============ DYNAMIC CONTENT (dari content.json / draft admin) ============ -->
@@ -633,7 +1314,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const h = c.hero || {};
       setText('hero-greeting', h.greeting);
       setText('hero-badge', h.badge);
-      if($('hero-name') && h.nameLine1) $('hero-name').innerHTML = esc(h.nameLine1) + '<br><span class="relative inline-block">' + esc(h.nameLine2||'') + '<svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 220 10" fill="none"><path d="M3 7 Q 30 2, 60 6 T 120 6 T 180 6 T 217 5" stroke="#E8A87C" stroke-width="3" stroke-linecap="round"/></svg></span>';
+      if($('hero-name') && (h.nameLine1 || h.nameLine2)){
+        const l1 = $('hero-name').querySelector('.nl-line1');
+        const l2 = $('hero-name').querySelector('.nl-line2');
+        if(l1 && h.nameLine1) l1.textContent = h.nameLine1;
+        if(l2 && h.nameLine2) l2.textContent = h.nameLine2;
+        const sr = $('hero-name').querySelector('.sr-only');
+        if(sr) sr.textContent = (h.nameLine1||'') + ' ' + (h.nameLine2||'');
+        if(window.__splitHeroName) window.__splitHeroName();
+      }
       if($('hero-title') && h.titleLine1) $('hero-title').innerHTML = esc(h.titleLine1) + '<br>' + esc(h.titleBefore||'') + ' <span class="script font-bold text-peachd text-[30px] sm:text-[38px] leading-none">' + esc(h.titleScript||'') + '</span><br>' + esc(h.titleAfter||'');
       setText('hero-desc', h.description);
       if($('hero-primary-btn') && h.primaryButton){ $('hero-primary-btn').href = h.primaryLink||'#work'; $('hero-primary-btn').innerHTML = esc(h.primaryButton) + ' <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]"><i class="fa-solid fa-arrow-right"></i></span>'; }
@@ -707,7 +1396,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Timeline
       if($('timeline-list') && Array.isArray(c.experiences)){
         $('timeline-list').innerHTML = c.experiences.map(e=>`
-          <div class="flex gap-4"><span class="timeline-dot"></span><div class="flex-1">
+          <div class="journey-stop flex gap-4"><span class="station"></span><div class="stop-body flex-1">
             <div class="flex flex-wrap justify-between gap-2"><h4 class="font-bold text-ink">${esc(e.title)}</h4><span class="text-[11px] font-bold bg-peach px-3 py-1 rounded-full">${esc(e.period)}</span></div>
             <p class="text-[13px] text-peachd font-semibold mt-0.5">${esc(e.org)}</p>
             ${e.location?`<p class="text-[12px] text-ink2/60 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${esc(e.location)}</p>`:''}
@@ -752,6 +1441,38 @@ document.addEventListener('DOMContentLoaded', () => {
       setText('cta-email', ct.email);
       setText('cta-location', ct.location);
 
+      // Catatan / Tulisan
+      const nt = c.notes || {};
+      const notesGrid = $('notes-grid');
+      const notesSection = $('notes');
+      if(c.features && c.features.notesEnabled === false && notesSection){
+        notesSection.style.display = 'none';
+      } else if(notesGrid && Array.isArray(nt.items)){
+        if(notesSection) notesSection.style.display = '';
+        setText('notes-label', nt.label);
+        setText('notes-title', nt.title);
+        setText('notes-desc', nt.description);
+        const tones = ['bg-peach','bg-sky2','bg-mint','bg-rose'];
+        const dateId = d => {
+          if(!d) return '';
+          const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+          const m = /^(\d{4})-(\d{2})$/.exec(String(d));
+          if(m) return months[+m[2]-1] + ' ' + m[1];
+          return String(d);
+        };
+        notesGrid.innerHTML = nt.items.map((n, i) => `
+          <article class="note-card card-hover bg-white rounded-[22px] border border-black/5 shadow-card p-6 pt-7 gsap-fade-up">
+            <span class="note-tape"></span>
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+              <span class="text-[10.5px] font-extrabold tracking-wide uppercase ${tones[i % tones.length]} text-ink/70 px-2.5 py-1 rounded-full">${esc(n.tag||'Catatan')}</span>
+              <span class="text-[11px] text-ink2/50 font-semibold">${esc(dateId(n.date))}</span>
+            </div>
+            <h3 class="font-extrabold text-[16px] leading-snug text-ink">${esc(n.title||'')}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-ink2/75">${esc(n.excerpt||'')}</p>
+            ${n.link && n.link !== '#' ? `<a href="${esc(n.link)}" class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink/70 hover:text-ink transition">Baca catatan <i class="fa-solid fa-arrow-right text-[10px]"></i></a>` : `<span class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink/40">Segera terbit <i class="fa-regular fa-clock text-[10px]"></i></span>`}
+          </article>`).join('');
+      }
+
       // Contact links (footer socials)
       const contact = c.contact || {};
       document.querySelectorAll('footer a[href*="linkedin"]').forEach(el=>{ if(contact.linkedin) el.href=contact.linkedin; });
@@ -771,7 +1492,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if(draft){
     try{
-      applyContent(JSON.parse(draft));
+      const dc = JSON.parse(draft);
+      applyContent(dc);
+      if(window.__applyFeatureFlags) window.__applyFeatureFlags(dc);
       console.info('[Content] Mode pratinjau: memakai draft dari Admin Dashboard.');
       const bar = document.createElement('div');
       bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;background:#101E2E;color:#fff;font:600 13px/1 "Plus Jakarta Sans",sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px';
@@ -781,6 +1504,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     fetch('content.json?t=' + Date.now(), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(c=>{
       applyContent(c);
+      if(window.__applyFeatureFlags) window.__applyFeatureFlags(c);
       window.__SITE_CONTENT__ = c;
     }).catch(()=>{ /* offline / file:// — tetap pakai HTML statis */ });
   }

@@ -3,7 +3,10 @@
     "logo": "Syaifuddin",
     "tagline": "Designing a Better Digital Tomorrow.",
     "copyrightName": "Syaifuddin Sholeh Ts",
-    "footerNote": "ASN Mahkamah Agung RI (LHKASN terdaftar) • Amuntai, Kalimantan Selatan"
+    "footerNote": "ASN Mahkamah Agung RI (LHKASN terdaftar) • Amuntai, Kalimantan Selatan",
+    "paperTexture": true,
+    "nameHover": true,
+    "magneticButtons": true
   },
   "hero": {
     "greeting": "Hello, I'm",
@@ -29,7 +32,14 @@
     "badge2Label": "Tahun Pengalaman Profesional",
     "linkedin": "https://linkedin.com/in/syaifuddin-sholeh-ts-850647193",
     "instagram": "https://instagram.com",
-    "email": "syaifuddinsholehtsani@gmail.com"
+    "email": "syaifuddinsholehtsani@gmail.com",
+    "deskItems": [
+      "mug",
+      "folder",
+      "camera",
+      "sticky"
+    ],
+    "deskHint": "Coba geser objeknya!"
   },
   "about": {
     "label": "About Me",
@@ -40,33 +50,155 @@
     "note": "Design A Better You",
     "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80",
     "stats": [
-      { "icon": "fa-regular fa-folder-open", "color": "bg-mint text-emerald-600", "value": "100+", "label": "Dokumen & Proyek Selesai" },
-      { "icon": "fa-regular fa-heart", "color": "bg-peach text-amber-600", "value": "50+", "label": "Rekan & Klien Terbantu" },
-      { "icon": "fa-solid fa-pen-nib", "color": "bg-rose text-rose-500", "value": "5+ Tahun", "label": "Pengalaman Desain & Kebijakan" }
+      {
+        "icon": "fa-regular fa-folder-open",
+        "color": "bg-mint text-emerald-600",
+        "value": "100+",
+        "label": "Dokumen & Proyek Selesai"
+      },
+      {
+        "icon": "fa-regular fa-heart",
+        "color": "bg-peach text-amber-600",
+        "value": "50+",
+        "label": "Rekan & Klien Terbantu"
+      },
+      {
+        "icon": "fa-solid fa-pen-nib",
+        "color": "bg-rose text-rose-500",
+        "value": "5+ Tahun",
+        "label": "Pengalaman Desain & Kebijakan"
+      }
     ]
   },
   "skills": [
-    { "icon": "fa-solid fa-pen-nib", "bg": "bg-peach", "title": "Perencanaan & Evaluasi", "description": "Perencanaan strategis, RKAKL, monev kinerja, dan penyusunan LAKIP berbasis data yang akuntabel." },
-    { "icon": "fa-solid fa-display", "bg": "bg-sky2", "title": "Teknologi & Transformasi", "description": "Otomasi workflow, pemanfaatan AI secara etis, dan data-driven planning untuk efisiensi birokrasi." },
-    { "icon": "fa-solid fa-palette", "bg": "bg-mint", "title": "Analisis Kebijakan", "description": "Analisis sosiologis kebijakan publik, komunikasi kebijakan, dan kolaborasi lintas unit kerja." },
-    { "icon": "fa-solid fa-bullhorn", "bg": "bg-rose", "title": "Multimedia & Desain", "description": "Desain grafis profesional, video editing, dan komunikasi visual dengan Canva & Adobe Suite." }
+    {
+      "icon": "fa-solid fa-pen-nib",
+      "bg": "bg-peach",
+      "title": "Perencanaan & Evaluasi",
+      "description": "Perencanaan strategis, RKAKL, monev kinerja, dan penyusunan LAKIP berbasis data yang akuntabel."
+    },
+    {
+      "icon": "fa-solid fa-display",
+      "bg": "bg-sky2",
+      "title": "Teknologi & Transformasi",
+      "description": "Otomasi workflow, pemanfaatan AI secara etis, dan data-driven planning untuk efisiensi birokrasi."
+    },
+    {
+      "icon": "fa-solid fa-palette",
+      "bg": "bg-mint",
+      "title": "Analisis Kebijakan",
+      "description": "Analisis sosiologis kebijakan publik, komunikasi kebijakan, dan kolaborasi lintas unit kerja."
+    },
+    {
+      "icon": "fa-solid fa-bullhorn",
+      "bg": "bg-rose",
+      "title": "Multimedia & Desain",
+      "description": "Desain grafis profesional, video editing, dan komunikasi visual dengan Canva & Adobe Suite."
+    }
   ],
   "skillDetails": [
-    { "color": "bg-peachd", "title": "Perencanaan", "items": ["Perencanaan Strategis Instansi", "Penyusunan RKAKL", "Monitoring & Evaluasi Kinerja", "Laporan LAKIP / LKPJ"] },
-    { "color": "bg-sky-400", "title": "Digital", "items": ["Otomasi Workflow Administratif", "AI untuk Analisis Kebijakan", "Data-Driven Planning", "Implementasi AI Etis & Aman"] },
-    { "color": "bg-emerald-500", "title": "Kreatif", "items": ["Desain Grafis & Identitas Visual", "Video Editing Profesional", "Komunikasi Visual", "Tools: Canva, Adobe Suite"] }
+    {
+      "color": "bg-peachd",
+      "title": "Perencanaan",
+      "items": [
+        "Perencanaan Strategis Instansi",
+        "Penyusunan RKAKL",
+        "Monitoring & Evaluasi Kinerja",
+        "Laporan LAKIP / LKPJ"
+      ]
+    },
+    {
+      "color": "bg-sky-400",
+      "title": "Digital",
+      "items": [
+        "Otomasi Workflow Administratif",
+        "AI untuk Analisis Kebijakan",
+        "Data-Driven Planning",
+        "Implementasi AI Etis & Aman"
+      ]
+    },
+    {
+      "color": "bg-emerald-500",
+      "title": "Kreatif",
+      "items": [
+        "Desain Grafis & Identitas Visual",
+        "Video Editing Profesional",
+        "Komunikasi Visual",
+        "Tools: Canva, Adobe Suite"
+      ]
+    }
   ],
   "featured": [
-    { "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", "period": "2025 — Sekarang", "title": "Penelaah Teknis Kebijakan", "subtitle": "PA Amuntai, Mahkamah Agung RI" },
-    { "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", "period": "2022 — 2025", "title": "Analis Perencanaan & Pelaporan", "subtitle": "PA Amuntai Kelas 1 B" },
-    { "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80", "period": "2016 — 2025", "title": "Graphic Designer Freelance", "subtitle": "Fiverr — Klien Internasional" }
+    {
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+      "period": "2025 — Sekarang",
+      "title": "Penelaah Teknis Kebijakan",
+      "subtitle": "PA Amuntai, Mahkamah Agung RI"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      "period": "2022 — 2025",
+      "title": "Analis Perencanaan & Pelaporan",
+      "subtitle": "PA Amuntai Kelas 1 B"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80",
+      "period": "2016 — 2025",
+      "title": "Graphic Designer Freelance",
+      "subtitle": "Fiverr — Klien Internasional"
+    }
   ],
   "experiences": [
-    { "title": "Penelaah Teknis Kebijakan", "org": "Pengadilan Agama Amuntai, Mahkamah Agung RI", "period": "Juni 2025 — Sekarang", "location": "Kab. Hulu Sungai Utara, Kalimantan Selatan", "points": ["Dukungan teknis perencanaan strategis, monev & evaluasi capaian instansi.", "Sistem otomasi tugas repetitif yang memangkas waktu operasional.", "Tools AI untuk analisis kebijakan & laporan dengan keamanan data terjaga."] },
-    { "title": "Analis Perencanaan, Evaluasi & Pelaporan", "org": "Pengadilan Agama Amuntai Kelas 1 B", "period": "Apr 2022 — Jun 2025", "location": "", "points": ["Analisis kinerja berbasis IKU & sasaran strategis.", "Penyusunan LAKIP & dokumen perencanaan tahunan.", "Koordinasi verifikasi data dengan eselon I Mahkamah Agung."] },
-    { "title": "Graphic Designer (Freelance)", "org": "Fiverr (Buyer & Seller)", "period": "Mei 2016 — Jun 2025", "location": "Remote", "points": ["Identitas visual & konten multimedia untuk klien internasional.", "Manajemen proyek desain end-to-end, dari brief hingga delivery."] },
-    { "title": "Staff Koperasi Mahasiswa", "org": "UIN Sunan Kalijaga Yogyakarta", "period": "Jan 2018 — Jun 2022", "location": "", "points": ["Administrasi harian, pencatatan keuangan dasar, dan fasilitasi komunikasi antar anggota."] },
-    { "title": "Video Editor", "org": "iNewsTV Makassar", "period": "Agt — Okt 2015", "location": "", "points": ["Editing materi berita televisi & fitur siaran dengan software multimedia profesional."] }
+    {
+      "title": "Penelaah Teknis Kebijakan",
+      "org": "Pengadilan Agama Amuntai, Mahkamah Agung RI",
+      "period": "Juni 2025 — Sekarang",
+      "location": "Kab. Hulu Sungai Utara, Kalimantan Selatan",
+      "points": [
+        "Dukungan teknis perencanaan strategis, monev & evaluasi capaian instansi.",
+        "Sistem otomasi tugas repetitif yang memangkas waktu operasional.",
+        "Tools AI untuk analisis kebijakan & laporan dengan keamanan data terjaga."
+      ]
+    },
+    {
+      "title": "Analis Perencanaan, Evaluasi & Pelaporan",
+      "org": "Pengadilan Agama Amuntai Kelas 1 B",
+      "period": "Apr 2022 — Jun 2025",
+      "location": "",
+      "points": [
+        "Analisis kinerja berbasis IKU & sasaran strategis.",
+        "Penyusunan LAKIP & dokumen perencanaan tahunan.",
+        "Koordinasi verifikasi data dengan eselon I Mahkamah Agung."
+      ]
+    },
+    {
+      "title": "Graphic Designer (Freelance)",
+      "org": "Fiverr (Buyer & Seller)",
+      "period": "Mei 2016 — Jun 2025",
+      "location": "Remote",
+      "points": [
+        "Identitas visual & konten multimedia untuk klien internasional.",
+        "Manajemen proyek desain end-to-end, dari brief hingga delivery."
+      ]
+    },
+    {
+      "title": "Staff Koperasi Mahasiswa",
+      "org": "UIN Sunan Kalijaga Yogyakarta",
+      "period": "Jan 2018 — Jun 2022",
+      "location": "",
+      "points": [
+        "Administrasi harian, pencatatan keuangan dasar, dan fasilitasi komunikasi antar anggota."
+      ]
+    },
+    {
+      "title": "Video Editor",
+      "org": "iNewsTV Makassar",
+      "period": "Agt — Okt 2015",
+      "location": "",
+      "points": [
+        "Editing materi berita televisi & fitur siaran dengan software multimedia profesional."
+      ]
+    }
   ],
   "education": {
     "degree": "S1 Sosiologi",
@@ -76,15 +208,50 @@
     "thesisDesc": "Teori skizoanalisis Deleuze & Guattari — pergeseran sharing economy ke kapitalisme eksploitatif."
   },
   "achievements": [
-    { "icon": "fa-solid fa-medal", "color": "bg-amber-50 text-amber-600", "title": "Juara 2 Business Model Canvas", "desc": "Mewakili UIN Sunan Kalijaga bersama FEBI (2019)" },
-    { "icon": "fa-solid fa-award", "color": "bg-amber-50 text-amber-600", "title": "Juara I Debat DIY & Jateng", "desc": "Kompetisi debat antar universitas (2019)" },
-    { "icon": "fa-solid fa-microphone", "color": "bg-sky2 text-sky-600", "title": "Best Speaker Debat Jawa", "desc": "Penghargaan pembicara terbaik (2018)" },
-    { "icon": "fa-solid fa-dove", "color": "bg-mint text-emerald-600", "title": "Student Interfaith Peace Camp", "desc": "Kegiatan lintas iman untuk perdamaian (2017)" }
+    {
+      "icon": "fa-solid fa-medal",
+      "color": "bg-amber-50 text-amber-600",
+      "title": "Juara 2 Business Model Canvas",
+      "desc": "Mewakili UIN Sunan Kalijaga bersama FEBI (2019)"
+    },
+    {
+      "icon": "fa-solid fa-award",
+      "color": "bg-amber-50 text-amber-600",
+      "title": "Juara I Debat DIY & Jateng",
+      "desc": "Kompetisi debat antar universitas (2019)"
+    },
+    {
+      "icon": "fa-solid fa-microphone",
+      "color": "bg-sky2 text-sky-600",
+      "title": "Best Speaker Debat Jawa",
+      "desc": "Penghargaan pembicara terbaik (2018)"
+    },
+    {
+      "icon": "fa-solid fa-dove",
+      "color": "bg-mint text-emerald-600",
+      "title": "Student Interfaith Peace Camp",
+      "desc": "Kegiatan lintas iman untuk perdamaian (2017)"
+    }
   ],
   "testimonials": [
-    { "quote": "Syaifuddin adalah analis yang teliti dan kreatif. Ia memahami kebutuhan unit kami dengan sempurna dan selalu melampaui ekspektasi dalam setiap laporan.", "name": "Atasan Langsung", "role": "PA Amuntai", "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80" },
-    { "quote": "Profesional, kreatif, dan dapat diandalkan. Proses kolaborasi berjalan mulus dan hasilnya selalu outstanding — terutama otomasi workflow-nya.", "name": "Rekan Unit Kerja", "role": "Perencanaan & Evaluasi", "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" },
-    { "quote": "Pekerjaan luar biasa dan komunikasi yang hebat. Sangat direkomendasikan untuk siapa pun yang mencari kualitas desain dan ketelitian analisis.", "name": "Klien Freelance", "role": "Fiverr International", "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" }
+    {
+      "quote": "Syaifuddin adalah analis yang teliti dan kreatif. Ia memahami kebutuhan unit kami dengan sempurna dan selalu melampaui ekspektasi dalam setiap laporan.",
+      "name": "Atasan Langsung",
+      "role": "PA Amuntai",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      "quote": "Profesional, kreatif, dan dapat diandalkan. Proses kolaborasi berjalan mulus dan hasilnya selalu outstanding — terutama otomasi workflow-nya.",
+      "name": "Rekan Unit Kerja",
+      "role": "Perencanaan & Evaluasi",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      "quote": "Pekerjaan luar biasa dan komunikasi yang hebat. Sangat direkomendasikan untuk siapa pun yang mencari kualitas desain dan ketelitian analisis.",
+      "name": "Klien Freelance",
+      "role": "Fiverr International",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+    }
   ],
   "cta": {
     "label": "Let's Work Together",
@@ -100,5 +267,41 @@
     "email": "syaifuddinsholehtsani@gmail.com",
     "linkedin": "https://linkedin.com/in/syaifuddin-sholeh-ts-850647193",
     "instagram": "https://instagram.com"
+  },
+  "notes": {
+    "label": "Catatan",
+    "title": "Catatan & Pemikiran",
+    "description": "Tulisan pendek soal transformasi digital, kebijakan, dan hal-hal kecil yang saya pelajari di jalan.",
+    "items": [
+      {
+        "date": "2025-11",
+        "tag": "Transformasi Digital",
+        "title": "Otomasi kecil, dampak besar: merapikan laporan bulanan",
+        "excerpt": "Satu spreadsheet dan dua rumus sederhana memangkas waktu rekap dari tiga jam menjadi dua puluh menit. Bukan soal teknologi canggih — soal melihat pekerjaan berulang sebagai peluang.",
+        "link": "#"
+      },
+      {
+        "date": "2025-10",
+        "tag": "Kebijakan",
+        "title": "Kenapa dokumen kebijakan yang baik terasa seperti desain",
+        "excerpt": "Struktur yang jelas, hierarki yang jujur, dan kalimat yang tidak bertele-tele. Kebijakan yang mudah dibaca adalah bentuk pelayanan publik yang paling murah.",
+        "link": "#"
+      },
+      {
+        "date": "2025-09",
+        "tag": "Refleksi",
+        "title": "Sosiologi di ruang kerja pemerintahan",
+        "excerpt": "Latar belakang sosiologi membuat saya melihat organisasi sebagai jaringan manusia, bukan bagan kotak. Banyak masalah teknis ternyata masalah komunikasi.",
+        "link": "#"
+      }
+    ]
+  },
+  "features": {
+    "notesEnabled": true,
+    "deskEnabled": true,
+    "nameHover": true,
+    "paperTexture": true,
+    "magneticButtons": true,
+    "timelineJourney": true
   }
 }
