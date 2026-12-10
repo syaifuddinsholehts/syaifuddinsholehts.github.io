@@ -324,85 +324,42 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .gsec,.quest{display:none}
 }
 
-/* ===== CAROUSEL DELEGASI & SEMINAR ===== */
-.carousel{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px 16px}
-.car-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.car-head .mini{margin:0}
-.car-nav{display:flex;gap:6px;flex:none}
-.car-btn{width:30px;height:30px;border-radius:50%;background:#FBFBF7;border:1px solid var(--line);
+/* ===== CAROUSEL REKAM JEJAK (di dalam panel) ===== */
+.track-panel{padding:18px 18px 15px}
+.carousel{min-width:0}
+.car-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.car-head-txt{min-width:0}
+.car-head h3.mini{display:block;margin:0;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.car-sub{margin:5px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.car-nav{display:flex;gap:6px;flex:none;margin-top:-2px}
+.car-btn{width:29px;height:29px;border-radius:50%;background:#FBFBF7;border:1px solid var(--line);
   display:grid;place-items:center;cursor:pointer;color:var(--forest);padding:0;transition:background .15s,border-color .15s}
 .car-btn svg{width:15px;height:15px}
 .car-btn:hover{background:var(--lime);border-color:rgba(32,60,53,.3)}
 .car-btn:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 .car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-  padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+  padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-ms-overflow-style:none}
 .car-track::-webkit-scrollbar{display:none}
 .car-track:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:12px}
-.car-slide{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start;background:#FBFBF7;
-  border:1px solid var(--line);border-radius:15px;padding:15px 16px;display:flex;flex-direction:column;gap:6px}
+.car-slide{flex:0 0 calc((100% - 12px)/2);scroll-snap-align:start;background:#FBFBF7;
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:6px}
 .cs-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cs-year{font-size:12.5px;font-weight:700;color:var(--forest);letter-spacing:-.01em}
-.cs-badge{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  border-radius:999px;padding:3px 8px}
+.cs-year{font-size:12px;font-weight:700;color:var(--forest);letter-spacing:-.01em}
+.cs-badge{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:3px 7px}
 .b-deleg{background:var(--lilac);color:var(--forest)}
 .b-sem{background:rgba(214,235,120,.75);color:var(--forest)}
 .b-train{background:rgba(32,60,53,.12);color:var(--forest)}
-.car-slide h4{margin:0;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
-.car-slide p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
-.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.car-slide h4{margin:0;font-size:13px;font-weight:600;line-height:1.38;color:var(--ink)}
+.car-slide p{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .car-dots{display:flex;gap:5px;flex-wrap:wrap}
-.car-dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;cursor:pointer;
+.car-dots button{width:6px;height:6px;border-radius:50%;border:none;padding:0;cursor:pointer;
   background:rgba(32,60,53,.22);transition:background .18s,width .18s}
-.car-dots button[aria-current="true"]{background:var(--forest);width:20px;border-radius:99px}
+.car-dots button[aria-current="true"]{background:var(--forest);width:18px;border-radius:99px}
 .car-dots button:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
-.car-status{margin:0;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-@media (max-width:860px){.car-slide{flex-basis:calc((100% - 12px)/2)}}
-@media (max-width:560px){.car-slide{flex-basis:86%}}
-
-/* ===== PONSEL ===== */
-@media (max-width:720px){
-  .wrap{padding:0 18px}
-  .nav-in{padding:9px 18px;gap:10px}
-  .nav .wm{height:22px}
-  .nav-links{gap:0}
-  .nav-links a{font-size:12px;padding:6px 8px}
-  .hero{padding:34px 0 34px}
-  .hero-grid{gap:22px}
-  .hero h1{font-size:clamp(34px,10vw,46px)}
-  .eyebrow{font-size:10px;letter-spacing:.14em}
-  .hero .nick{font-size:14px}
-  .role{font-size:15px}
-  .tagline{font-size:19px;margin-bottom:16px}
-  .contact-row{gap:7px;margin-bottom:20px}
-  .chip{font-size:11.5px;padding:7px 11px;max-width:100%}
-  .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .btn{font-size:12.5px;padding:9px 15px}
-  .playcard{height:auto;padding:44px 12px 12px}
-  .pc-stage{min-height:0;overflow:visible;padding-right:0}
-  .pc-kicker{font-size:9.5px}
-  .gm-mem{gap:5px}
-  .gm-mc{border-radius:9px}
-  .gm-mc-b svg{width:17px;height:17px}
-  .gm-fact{font-size:10px;min-height:0}
-  .gm-words{gap:4px}
-  .gm-w{font-size:9px;min-height:36px;padding:7px 2px}
-  .gsec{padding:22px 0 2px;scroll-margin-top:64px}
-  .gcard{padding:42px 14px 14px;border-radius:18px;gap:12px}
-  .gc-intro h3{font-size:17px}
-  .gc-intro > p{font-size:12.5px}
-  .gc-why{font-size:11px}
-  .gc-stage{min-height:0}
-  .gm-btn{font-size:11px;padding:8px 12px}
-  .gm-opt{font-size:10.5px;padding:9px 10px}
-  .carousel{display:block;padding:16px 14px 13px;margin-top:14px}
-  .car-track{display:flex;gap:10px;overflow-x:auto}
-  .car-slide{display:flex;flex-direction:column;flex:0 0 86%}
-  .car-head{margin-bottom:10px}
-  .car-dots,.car-status{display:flex}
-  .car-dots{gap:4px}
-  .car-status{display:block;margin-left:auto}
-  .car-slide{padding:13px 14px}
-  .car-slide h4{font-size:13px}
+.car-status{margin:0;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:560px){
   .quest{padding:13px 14px}
   .quest-lead{font-size:11.5px}
   .quest-links span{font-size:10px;padding:4px 9px}
@@ -511,6 +468,21 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .sec-head{break-after:avoid}
   h3,h4,h5{break-after:avoid}
   a{text-decoration:none}
+}
+/* kartu: 2-up di panel, 3-up saat panel melebar, 1-up di ponsel */
+@media (max-width:560px){
+  .car-slide{flex-basis:86%;padding:12px 13px}
+  .car-head{flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .car-nav{margin-left:auto}
+  .car-head h3.mini{font-size:9.5px}
+  .car-sub{font-size:10px}
+  .car-btn{width:26px;height:26px}
+  .car-btn svg{width:13px;height:13px}
+}
+@media print{
+  .car-track{overflow:visible;flex-wrap:wrap;scroll-snap-type:none}
+  .car-slide{flex:0 0 calc((100% - 12px)/2);break-inside:avoid}
+  .car-nav,.car-foot{display:none}
 }
 </style>
 </head>
@@ -674,34 +646,25 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
       <h3 class="mini">Pendidikan formal · Formal education</h3>
       <ul class="tl"><li class="tl-item"><span class="tl-dot"></span><div class="tl-period">2017 — 2021</div><div class="tl-body"><h4>Sarjana (S1) Sosiologi — S.Sos.</h4><p>Universitas Islam Negeri Sunan Kalijaga, Yogyakarta</p></div></li><li class="tl-item"><span class="tl-dot"></span><div class="tl-period">2013 — 2016</div><div class="tl-body"><h4>Multimedia (SMK)</h4><p>SMKN 1 Rangas, Mamuju</p></div></li></ul>
     </div>
-    <div class="panel">
-      <h3 class="mini">Rekam jejak · Track record</h3>
-      <ul class="orgs">
-        <li><strong>4 delegasi</strong><span>2013 – 2019</span></li>
-        <li><strong>3 seminar &amp; pelatihan</strong><span>2015 – 2018</span></li>
-      </ul>
-      <p class="footnote">Rincian tiap kegiatan ada di kartu bergeser pada bagian berikutnya.</p>
-    </div>
-  </div>
+    <div class="panel track-panel">
+      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Rekam jejak: delegasi, seminar, dan pelatihan">
+        <div class="car-head">
+          <div class="car-head-txt">
+            <h3 class="mini">Rekam jejak · Track record</h3>
+            <p class="car-sub">4 delegasi · 3 seminar &amp; pelatihan · 2013–2019</p>
+          </div>
+          <div class="car-nav">
+            <button type="button" class="car-btn js-prev" aria-label="Kegiatan sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="car-btn js-next" aria-label="Kegiatan berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
 
-  <div class="sec-head" style="margin-top:30px"><span class="no">03a</span><h2 style="font-size:clamp(20px,2.4vw,25px)">Delegasi, Seminar &amp; Pelatihan</h2><span class="en">Track record</span>
-    <p>Empat delegasi dan tiga seminar/pelatihan pilihan — kartu bergeser sendiri, bisa juga digeser manual.</p></div>
-
-  <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Delegasi dan seminar serta pelatihan">
-    <div class="car-head">
-      <h3 class="mini">Delegasi &amp; seminar · Delegations &amp; seminars</h3>
-      <div class="car-nav">
-        <button type="button" class="car-btn js-prev" aria-label="Kegiatan sebelumnya">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
-        </button>
-        <button type="button" class="car-btn js-next" aria-label="Kegiatan berikutnya">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="car-track" data-track tabindex="0" aria-label="Daftar kegiatan, gunakan panah kiri dan kanan">
-      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="1 dari 7">
+        <div class="car-track" data-track tabindex="0" aria-label="Daftar kegiatan, gunakan panah kiri dan kanan">
+        <article class="car-slide" role="group" aria-roledescription="slide" aria-label="1 dari 7">
         <div class="cs-top"><span class="cs-year">2019</span><span class="cs-badge b-deleg">Delegasi</span></div>
         <h4>PIONIR IX PTKIN Nasional</h4>
         <p>Malang · Delegasi UIN Sunan Kalijaga</p>
@@ -713,13 +676,13 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
       </article>
       <article class="car-slide" role="group" aria-roledescription="slide" aria-label="3 dari 7">
         <div class="cs-top"><span class="cs-year">2014</span><span class="cs-badge b-deleg">Delegasi</span></div>
-        <h4>Pelatihan Pemantapan Kader Pemimpin Muda Berkarakter</h4>
+        <h4>Pemantapan Kader Pemimpin Muda Berkarakter</h4>
         <p>Delegasi Provinsi Sulawesi Barat</p>
       </article>
       <article class="car-slide" role="group" aria-roledescription="slide" aria-label="4 dari 7">
         <div class="cs-top"><span class="cs-year">2013</span><span class="cs-badge b-deleg">Delegasi</span></div>
-        <h4>Lomba Debat Bahasa Indonesia SMK Tingkat Nasional</h4>
-        <p>Delegasi Provinsi Sulawesi Barat</p>
+        <h4>Lomba Debat Bahasa Indonesia SMK</h4>
+        <p>Tingkat nasional · Delegasi Sulawesi Barat</p>
       </article>
       <article class="car-slide" role="group" aria-roledescription="slide" aria-label="5 dari 7">
         <div class="cs-top"><span class="cs-year">2018</span><span class="cs-badge b-sem">Seminar</span></div>
@@ -736,13 +699,16 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         <h4>Asean Goes to School (AGtS)</h4>
         <p>Kementerian Luar Negeri RI</p>
       </article>
-    </div>
+        </div>
 
-    <div class="car-foot">
-      <div class="car-dots" data-dots aria-label="Pilih kartu kegiatan"></div>
-      <p class="car-status" data-status aria-live="polite">1 / 7</p>
+        <div class="car-foot">
+          <div class="car-dots" data-dots aria-label="Pilih kartu kegiatan"></div>
+          <p class="car-status" data-status aria-live="polite">1 / 7</p>
+        </div>
+      </div>
     </div>
   </div>
+
 </section>
 
 <section id="keahlian">
