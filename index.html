@@ -53,7 +53,7 @@ h1,h2,h3,h4{color:var(--forest)}
 
 /* hero */
 .hero{padding:64px 0 46px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:34px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:34px;align-items:center}
 @media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
 .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hero h1{font-size:clamp(40px,6.4vw,66px);line-height:1.04;font-weight:600;letter-spacing:-.025em;margin:12px 0 6px}
@@ -196,8 +196,10 @@ footer p{margin:0 0 7px;max-width:86ch}
 footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 
 /* ===== KARTU MINI GAME (pengganti kartu identitas) ===== */
+.hero-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero-side + .stats,.hero .stats{grid-column:1/-1}
 .playcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;
-  padding:44px 14px 10px;display:flex;flex-direction:column;gap:9px;height:462px}
+  padding:44px 14px 10px;display:flex;flex-direction:column;gap:9px;height:404px}
 .pc-play{position:absolute;top:-1px;left:-1px;display:flex;align-items:center;gap:7px;font-size:9.5px;
   font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);background:var(--lime);
   border-radius:23px 0 16px 0;padding:9px 16px 9px 14px;line-height:1;
@@ -207,9 +209,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   border:1.5px solid var(--forest);opacity:.45;animation:pcPing 2.4s ease-out infinite}
 @keyframes pcPing{0%{transform:scale(.55);opacity:.5}70%,100%{transform:scale(1.75);opacity:0}}
 @media (prefers-reduced-motion: reduce){.pc-play .pd::after{animation:none}}
-.pc-menu-label{display:flex;align-items:center;gap:7px;margin:0 2px 7px;font-size:9px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.pc-menu-label::after{content:"";flex:1;height:1px;background:var(--line)}
 .pc-head{display:flex;align-items:center;gap:8px;padding:0 3px}
 .pc-kicker{font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 .pc-score{position:absolute;top:12px;right:14px;font-size:11px;font-weight:700;color:var(--forest);
@@ -218,14 +217,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   scrollbar-width:thin;scrollbar-color:rgba(32,60,53,.22) transparent}
 .pc-stage::-webkit-scrollbar{width:4px}
 .pc-stage::-webkit-scrollbar-thumb{background:rgba(32,60,53,.22);border-radius:99px}
-.pc-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-top:1px solid var(--line);padding-top:9px}
-.pc-menu button{display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;
-  border:1px solid transparent;border-radius:10px;padding:6px 1px 5px;font-family:inherit;font-size:9px;
-  font-weight:700;letter-spacing:.01em;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
-.pc-menu button svg{width:16px;height:16px}
-.pc-menu button:hover{background:rgba(32,60,53,.06);color:var(--forest)}
-.pc-menu button[aria-selected="true"]{background:var(--forest);color:var(--paper)}
-.pc-menu button:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 
 /* --- shared --- */
 .gm-btn{background:var(--forest);color:var(--paper);border:none;border-radius:9px;padding:8px 13px;
@@ -301,11 +292,58 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .hero{padding-top:44px}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
+/* ===== NARASI TANTANGAN ===== */
+.quest{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px 12px}
+.quest-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px;
+  font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.quest-head [data-quest-count]{background:var(--forest);color:var(--paper);border-radius:999px;
+  padding:2px 8px;font-size:9.5px;letter-spacing:.04em}
+.quest-lead{margin:0 0 11px;font-size:12px;line-height:1.55;color:var(--ink)}
+.quest-lead b{color:var(--forest)}
+.quest-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dashed rgba(32,60,53,.2);
+  text-decoration:none;color:inherit;transition:opacity .15s}
+.quest-row:hover .ql b{text-decoration:underline}
+.quest-row .qn{flex:none;width:19px;height:19px;border-radius:50%;background:var(--lilac);color:var(--forest);
+  display:grid;place-items:center;font-size:10px;font-weight:700}
+.quest-row .ql{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.quest-row .ql b{font-size:12px;color:var(--forest);line-height:1.3}
+.quest-row .ql small{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.quest-row .qs{flex:none;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);background:#FBFBF7;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.quest-row.done .qn{background:var(--lime)}
+.quest-row.done .qs{background:var(--lime);color:var(--forest);border-color:rgba(32,60,53,.25)}
+.quest-row.done .qs::before{content:"✓ "}
+.quest-row:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:8px}
+
+/* ===== KARTU GAME DI DALAM ALUR CV ===== */
+.gsec{padding:30px 0 4px;scroll-margin-top:78px}
+.gcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:40px 22px 18px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.gc-badge{position:absolute;top:-1px;left:-1px;display:flex;align-items:center;gap:7px;font-size:9.5px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);background:var(--lilac);
+  border-radius:23px 0 16px 0;padding:9px 16px 9px 14px;line-height:1}
+.gc-badge .pd{width:6px;height:6px;border-radius:50%;background:var(--forest);flex:none}
+.gc-score{position:absolute;top:11px;right:14px;font-size:11px;font-weight:700;color:var(--forest);
+  background:#FBFBF7;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.gc-intro h3{margin:0 0 7px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--forest)}
+.gc-intro > p{margin:0 0 9px;font-size:13px;line-height:1.6;color:var(--ink)}
+.gc-why{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted);border-left:2px solid var(--lime);padding-left:9px}
+.gc-stage{min-height:236px;display:flex;flex-direction:column;justify-content:center}
+.gc-stage .gm-mem{grid-template-columns:repeat(4,1fr);gap:6px}
+.gc-stage .gm-q{margin-top:4px}
+@media (max-width:820px){
+  .gcard{grid-template-columns:1fr;gap:14px;padding:40px 16px 16px}
+  .gc-stage{min-height:0}
+}
+@media print{
+  .gsec,.quest{display:none}
+}
+
 @media print{
   @page{size:A4;margin:10mm 9mm}
   body{background:#fff;font-size:10.2px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wrap{max-width:none;padding:0}
-  .nav,.pc-menu{display:none}
+  .nav{display:none}
   .playcard{display:none}
   .hero{padding:8px 0 12px;border-bottom:1px solid #bbb}
   .hero-grid{grid-template-columns:1fr;gap:8px}
@@ -407,324 +445,40 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         </div>
         <a class="btn ghost" href="#profil">Lihat profil lengkap ↓</a>
       </div>
-      <aside class="playcard" id="playcard" aria-label="Mini game dari CV Syaifuddin">
-  <div class="pc-play"><span class="pd" aria-hidden="true"></span>Bisa dimainkan</div>
+      <div class="hero-side">
+        <aside class="playcard" id="playcard" aria-label="Mini game kartu ingatan">
+          <div class="pc-play"><span class="pd" aria-hidden="true"></span>Bisa dimainkan</div>
+          <div class="pc-head">
+            <span class="pc-kicker">Game 1 · Kartu Ingatan</span>
+            <span class="pc-score" data-score>0 / 6</span>
+          </div>
+          <div class="pc-stage" data-stage></div>
+        </aside>
 
-  <div class="pc-head">
-    <span class="pc-kicker" data-kicker>Kartu Ingatan</span>
-    <span class="pc-score" data-score>0 / 6</span>
-  </div>
+        <div class="quest">
+          <p class="quest-head">Tantangan <span data-quest-count>0 / 3</span></p>
+          <p class="quest-lead" data-quest-lead>Selesaikan kartu di atas, lalu temukan <b>tiga game lain</b> yang tersebar di sepanjang CV ini.</p>
+          <a class="quest-row" href="#gc-juri" data-jump="#gc-juri" data-quest="juri">
+            <span class="qn">2</span>
+            <span class="ql"><b>Juri Debat</b><small>sebelum Pengalaman</small></span>
+            <span class="qs" data-quest-state>Belum</span>
+          </a>
+          <a class="quest-row" href="#gc-tebak" data-jump="#gc-tebak" data-quest="tebak">
+            <span class="qn">3</span>
+            <span class="ql"><b>Tebak Skor</b><small>sebelum Pendidikan</small></span>
+            <span class="qs" data-quest-state>Belum</span>
+          </a>
+          <a class="quest-row" href="#gc-beda" data-jump="#gc-beda" data-quest="beda">
+            <span class="qn">4</span>
+            <span class="ql"><b>Cari yang Beda</b><small>setelah Karya &amp; Organisasi</small></span>
+            <span class="qs" data-quest-state>Belum</span>
+          </a>
+        </div>
+      </div>
 
-  <div class="pc-stage" data-stage></div>
 
-  <p class="pc-menu-label">Pilih game</p>
-  <div class="pc-menu" role="tablist" aria-label="Pilih mini game">
-    <button type="button" role="tab" aria-selected="true" aria-controls="playcard" data-game="mem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.6"/></svg>
-      Ingatan
-    </button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="playcard" data-game="juri">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>
-      Debat
-    </button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="playcard" data-game="beda">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 21 20H3L12 3.5Z"/><path d="M12 10v4.5M12 17.2v.3" stroke-linecap="round"/></svg>
-      Penyusup
-    </button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="playcard" data-game="tebak">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 16.5h16"/><path d="M12 16.5V7"/><path d="m8.5 10.5 3.5-3.5 3.5 3.5"/></svg>
-      Tebak
-    </button>
-  </div>
-</aside>
-
-<script>
-(function(){
-  'use strict';
-  var card = document.getElementById('playcard');
-  if(!card) return;
-  var $ = function(s, r){ return (r||card).querySelector(s); };
-  var stage = $('[data-stage]');
-  var kicker = $('[data-kicker]');
-  var scoreEl = $('[data-score]');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var ICON = {
-    mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/></svg>',
-    pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 3.2-1 9.6-9.6-2.2-2.2L5 16.8 4 20Z"/><path d="m14.6 5.2 4.2 4.2"/></svg>',
-    users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.2"/><path d="M15.6 19.4A4.6 4.6 0 0 1 20.5 15"/></svg>',
-    trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5.2v1.6A3.2 3.2 0 0 0 8 9.8"/><path d="M16 5h2.8v1.6A3.2 3.2 0 0 1 16 9.8"/><path d="M12 12.5V16"/><path d="M9 20h6"/></svg>',
-    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h8.5A3.5 3.5 0 0 1 17 7v13H8.5A3.5 3.5 0 0 1 5 16.5v-13Z"/><path d="M17 20a3 3 0 0 0-3-3H5"/><path d="M9 8h4.5"/></svg>',
-    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>'
-  };
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-
-  /* ---------- 1. KARTU INGATAN ---------- */
-  var mem = (function(){
-    var PAIRS = [
-      {s:'mic', l:'debat',      f:'Best Speaker Lomba Debat Mahasiswa Nasional 2019 — UIN Sunan Ampel.'},
-      {s:'pen', l:'desain',     f:'Graphic Designer di PT TBK Group, 2020–2021.'},
-      {s:'users', l:'sosiologi',f:'Sarjana Sosiologi UIN Sunan Kalijaga, lulus 2021.'},
-      {s:'trophy', l:'prestasi',f:'28 capaian lomba dan penghargaan sepanjang 2010–2024.'},
-      {s:'book', l:'publikasi', f:'3 tulisan terbit, salah satunya di Jurnal Sosiologi Reflektif.'},
-      {s:'doc', l:'layanan',    f:'Penelaah Teknis Kebijakan, Mahkamah Agung RI, sejak 2023.'}
-    ];
-    var first=null, lock=false, found=0, moves=0, timers=[];
-    function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
-    function build(){
-      clearTimers();
-      first=null; lock=false; found=0; moves=0;
-      scoreEl.textContent = '0 / 6';
-      stage.innerHTML = '<div class="gm-mem"></div><p class="gm-fact" aria-live="polite"><b>Ini game — coba main.</b> Ketuk dua kartu untuk mencari pasangan.</p>';
-      var grid = $('.gm-mem');
-      var deck = shuffle(
-        PAIRS.map(function(p,i){ return {i:i,p:p}; })
-             .concat(PAIRS.map(function(p,i){ return {i:i,p:p}; }))
-      );
-      deck.forEach(function(c){
-        var b = document.createElement('button');
-        b.type='button'; b.className='gm-mc'; b.setAttribute('aria-label','Kartu tertutup');
-        b.innerHTML = '<span class="gm-mc-f"></span><span class="gm-mc-b">'+ICON[c.p.s]+'<em>'+c.p.l+'</em></span>';
-        b.addEventListener('click', function(){ pick(b,c); });
-        grid.appendChild(b);
-      });
-    }
-    function pick(b,c){
-      if(lock || b.classList.contains('on') || b.classList.contains('done')) return;
-      b.classList.add('on'); b.setAttribute('aria-label','Kartu '+c.p.l);
-      if(!first){ first = {b:b,c:c}; return; }
-      if(first.b === b) return;
-      moves++;
-      var face = $('.gm-fact');
-      if(first.c.i === c.i){
-        b.classList.add('done'); first.b.classList.add('done');
-        found++; face.textContent = c.p.f;
-        scoreEl.textContent = found + ' / 6';
-        first = null;
-        if(found === 6){
-          face.innerHTML = '<b>Selesai!</b> ' + moves + ' langkah.<button class="gm-btn gm-inline" data-again>Main lagi</button>';
-          $('[data-again]', face).addEventListener('click', build);
-        }
-      } else {
-        lock = true;
-        var a = first; first = null;
-        timers.push(setTimeout(function(){
-          a.b.classList.remove('on'); b.classList.remove('on'); lock = false;
-        }, reduce ? 260 : 620));
-      }
-    }
-    return { mount: build, reset: function(){ clearTimers(); } };
-  })();
-
-  /* ---------- 2. JURI DEBAT ---------- */
-  var juri = (function(){
-    var R = [
-      {t:'Media sosial & remaja',
-       a:{x:'Media sosial merusak remaja. Titik. Semua orang sudah tahu itu.', ok:false},
-       b:{x:'Remaja butuh literasi digital, bukan pelarangan — riset UNESCO 2023 menunjukkan edukasi lebih efektif.', ok:true},
-       w:'B memakai bukti dan menawarkan jalan keluar. “Semua orang tahu” adalah klaim tanpa dasar.'},
-      {t:'Anggaran & prioritas',
-       a:{x:'Perpustakaan desa layak ditambah anggaran karena kegiatan itu bagus dan bermanfaat.', ok:false},
-       b:{x:'Dari 1.200 pemuda hanya 40 memakai perpustakaan per bulan — perlu data pemakaian sebelum menambah anggaran.', ok:true},
-       w:'B mengangkat angka konkret. “Bagus dan bermanfaat” tidak bisa diuji.'},
-      {t:'Debat & etika',
-       a:{x:'Penanya tidak paham teknologi, jadi seluruh argumennya salah.', ok:false},
-       b:{x:'Argumen itu keliru karena datanya hanya dari satu kota — sampelnya perlu diperluas.', ok:true},
-       w:'Menyerang isi, bukan orang. Itu bedanya kritik dengan serangan pribadi.'},
-      {t:'Menilai kebijakan',
-       a:{x:'Kebijakan dianggap baik kalau pembuatnya ramah dan sering turun ke lapangan.', ok:false},
-       b:{x:'Kebijakan dinilai dari dampak terukur: capaian, biaya, dan siapa yang tertinggal.', ok:true},
-       w:'Ramah itu sifat orang. Yang bisa dinilai adalah hasil dan siapa yang tertinggal.'},
-      {t:'Menyanggah',
-       a:{x:'Saya tidak setuju dengan pendapat Anda.', ok:false},
-       b:{x:'Saya setuju sebagian, tetapi data Anda hanya dari satu kota — sampelnya perlu diperluas.', ok:true},
-       w:'Sanggahan yang baik mengakui bagian yang benar, lalu menunjuk celahnya.'}
-    ];
-    var i=0, hit=0;
-    function render(){
-      scoreEl.textContent = hit + ' / 5';
-      var r = R[i];
-      stage.innerHTML = '<span class="gm-tag">Babak '+(i+1)+' / 5 · '+r.t+'</span>'
-        + '<div class="gm-skill" style="margin-top:4px">Mana argumen yang lebih kuat?</div>'
-        + '<button class="gm-opt" data-k="a"><b>A</b><span>'+r.a.x+'</span></button>'
-        + '<button class="gm-opt" data-k="b"><b>B</b><span>'+r.b.x+'</span></button>'
-        + '<p class="gm-why" aria-live="polite"></p><div data-next></div>';
-      var opts = stage.querySelectorAll('.gm-opt');
-      Array.prototype.forEach.call(opts, function(btn){
-        btn.addEventListener('click', function(){
-          var ok = r[btn.getAttribute('data-k')].ok;
-          Array.prototype.forEach.call(opts, function(o){
-            o.disabled = true;
-            if(r[o.getAttribute('data-k')].ok) o.classList.add('ok');
-            else if(o === btn) o.classList.add('no');
-          });
-          $('.gm-why').textContent = (ok ? 'Tepat. ' : 'Belum tepat. ') + r.w;
-          if(ok){ hit++; scoreEl.textContent = hit + ' / 5'; }
-          var b2 = document.createElement('button');
-          b2.className = 'gm-btn wide';
-          if(i < 4){ b2.textContent = 'Babak berikutnya →'; b2.addEventListener('click', function(){ i++; render(); }); }
-          else { b2.textContent = 'Lihat hasil'; b2.addEventListener('click', end); }
-          $('[data-next]').appendChild(b2);
-        }, {once:true});
-      });
-    }
-    function end(){
-      var jul = hit===5 ? 'Ketua Juri' : hit>=3 ? 'Juri Senior' : 'Juri Pemula';
-      var msg = hit===5 ? 'Semua putusan tepat.' : hit>=3 ? 'Sebagian besar putusan tepat.' : 'Gampang menilai, sulit menimbang.';
-      scoreEl.textContent = hit + ' / 5';
-      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Hasil</span>'
-        + '<div class="gm-num">'+hit+'<small>/5</small></div>'
-        + '<div class="gm-skill" style="margin-top:5px">'+jul+'</div>'
-        + '<p class="gm-note">'+msg+'</p>'
-        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
-      $('[data-again]').addEventListener('click', function(){ i=0; hit=0; render(); });
-    }
-    function mount(){ i=0; hit=0; render(); }
-    return { mount: mount, reset: function(){} };
-  })();
-
-  /* ---------- 3. CARI YANG BEDA ---------- */
-  var beda = (function(){
-    var IN  = ['Debat','Sosiologi','Desain','Kopma','Skripsi','Juri','Webinar','Latsar','Pidato','Moderator','Riset','Kebijakan','Prestasi','Editor','Musyawarah','Narasumber'];
-    var OUT = ['Kripto','Motor','Kucing','Sepak bola','Kopi susu','Drone','Memancing','Balap','Tanaman','Karaoke','Panjat tebing','Futsal'];
-    var score=0, left=30, timer=null, playing=false, gen=0;
-    function stopTimers(){ clearInterval(timer); }
-    function tick(){
-      left -= 0.1;
-      if(left <= 0){ left = 0; playing = false; stopTimers(); scoreEl.textContent = score; end(); return; }
-      var bar = $('.gm-timer i'); if(bar) bar.style.width = (left/30*100) + '%';
-      var lab = $('[data-clock]'); if(lab) lab.textContent = left.toFixed(1)+'s';
-    }
-    function intro(){
-      clearInterval(timer); playing = false; scoreEl.textContent = '0';
-      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Siap?</span>'
-        + '<p class="gm-note" style="margin:8px 0 4px">Delapan kata dari CV, satu penyusup. Anda punya 30 detik.</p>'
-        + '<button class="gm-btn wide" data-start>Mulai</button></div>';
-      $('[data-start]').addEventListener('click', start);
-    }
-    function start(){
-      score = 0; left = 30; playing = true; gen = 0;
-      scoreEl.textContent = '0';
-      round();
-      clearInterval(timer);
-      timer = setInterval(tick, 100);
-    }
-    function end(){
-      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Waktu habis</span>'
-        + '<div class="gm-num">'+score+'</div>'
-        + '<p class="gm-note">penyusup ditemukan</p>'
-        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
-      $('[data-again]').addEventListener('click', intro);
-    }
-    function round(){
-      gen++;
-      var picks = shuffle(IN.slice()).slice(0,8);
-      var odd = OUT[Math.floor(Math.random()*OUT.length)];
-      var all = shuffle(picks.concat([odd]));
-      var html = '<div class="gm-timer"><i style="width:'+(left/30*100)+'%"></i></div>'
-        + '<div class="gm-meta"><span>Waktu <b data-clock>'+left.toFixed(1)+'s</b></span><span>Skor <b>'+score+'</b></span></div>'
-        + '<div class="gm-words">';
-      all.forEach(function(w){ html += '<button class="gm-w" type="button">'+w+'</button>'; });
-      html += '</div><p class="gm-flash" aria-live="polite">Mana yang bukan dari CV?</p>';
-      stage.innerHTML = html;
-      Array.prototype.forEach.call(stage.querySelectorAll('.gm-w'), function(b, n){
-        var w = all[n];
-        b.addEventListener('click', function(){
-          if(!playing || b.disabled) return;
-          if(w === odd){
-            b.classList.add('good'); score++;
-            scoreEl.textContent = score;
-            $('.gm-flash').textContent = 'Tepat! ' + odd + ' tidak ada di CV.';
-            var my = gen;
-            setTimeout(function(){ if(playing && my === gen) round(); }, reduce ? 200 : 420);
-          } else {
-            b.classList.add('bad'); score = Math.max(0, score - 1);
-            scoreEl.textContent = score;
-            $('.gm-flash').textContent = 'Itu ada di CV. Coba lagi.';
-          }
-        }, {once:true});
-      });
-    }
-    return { mount: intro, reset: function(){ playing = false; stopTimers(); } };
-  })();
-
-  /* ---------- 4. TEBAK SKOR ---------- */
-  var tebak = (function(){
-    var SK = [
-      {n:'Public Speaking & Debate', v:88},
-      {n:'2D Graphic & Animations', v:80},
-      {n:'Analytical Thinking', v:75},
-      {n:'Image Manipulation', v:55}
-    ];
-    var i=0, pts=0;
-    function render(){
-      scoreEl.textContent = pts + ' / 400';
-      var s = SK[i];
-      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Keahlian '+(i+1)+' / 4</span>'
-        + '<div class="gm-skill" style="margin-top:5px">'+s.n+'</div>'
-        + '<p class="gm-sub">Menurut Anda, berapa skornya di CV?</p>'
-        + '<div class="gm-num"><span data-out>50</span><small>%</small></div></div>'
-        + '<input class="gm-range" type="range" min="0" max="100" value="50" aria-label="Tebakan skor untuk '+s.n+'">'
-        + '<button class="gm-btn wide" data-lock>Buka jawaban</button>'
-        + '<div data-rev></div>';
-      var out = $('[data-out]'), rng = $('.gm-range');
-      rng.addEventListener('input', function(){ out.textContent = rng.value; });
-      $('[data-lock]').addEventListener('click', function(){
-        var g = +rng.value, d = Math.abs(g - s.v), got = Math.max(0, 100 - d*3);
-        pts += got; scoreEl.textContent = pts + ' / 400';
-        rng.disabled = true; this.disabled = true; this.textContent = 'Lanjut →';
-        $('[data-rev]').innerHTML = '<div class="gm-rev">'
-          + '<div><span>Tebak</span><b>'+g+'%</b></div>'
-          + '<div><span>Di CV</span><b>'+s.v+'%</b></div>'
-          + '<div><span>Poin</span><b>'+got+'</b></div></div>'
-          + '<p class="gm-note">'+(d===0 ? 'Persis!' : d<=5 ? 'Nyaris — selisih '+d+' poin.' : 'Selisih '+d+' poin.')+'</p>';
-        this.addEventListener('click', function(){
-          i++;
-          if(i < SK.length) render(); else end();
-        }, {once:true});
-      }, {once:true});
-    }
-    function end(){
-      var v = pts>=340 ? 'Pembaca CV' : pts>=220 ? 'Pengamat Tajam' : 'Penebak Berani';
-      scoreEl.textContent = pts + ' / 400';
-      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Hasil</span>'
-        + '<div class="gm-num">'+pts+'<small>/400</small></div>'
-        + '<div class="gm-skill" style="margin-top:5px">'+v+'</div>'
-        + '<p class="gm-note">Skor keahlian di CV adalah penilaian dokumen, bukan sertifikasi.</p>'
-        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
-      $('[data-again]').addEventListener('click', function(){ i=0; pts=0; render(); });
-    }
-    function mount(){ i=0; pts=0; render(); }
-    return { mount: mount, reset: function(){} };
-  })();
-
-  /* ---------- PEMILIH GAME ---------- */
-  var GAMES = {
-    mem:  {label:'Kartu Ingatan', g:mem},
-    juri: {label:'Juri Debat',    g:juri},
-    beda: {label:'Cari yang Beda',g:beda},
-    tebak:{label:'Tebak Skor',    g:tebak}
-  };
-  var current = null;
-  function open(key){
-    if(current && GAMES[current].g.reset) GAMES[current].g.reset();
-    current = key;
-    kicker.textContent = GAMES[key].label;
-    Array.prototype.forEach.call(card.querySelectorAll('.pc-menu button'), function(b){
-      b.setAttribute('aria-selected', b.getAttribute('data-game') === key ? 'true' : 'false');
-    });
-    stage.scrollTop = 0;
-    GAMES[key].g.mount();
-  }
-  Array.prototype.forEach.call(card.querySelectorAll('.pc-menu button'), function(b){
-    b.addEventListener('click', function(){ open(b.getAttribute('data-game')); });
-  });
-
-  open('mem');
-})();
-</script>
     </div>
-    <div class="stats"><div class="stat"><b>22</b><span>Capaian debat &amp; pidato</span></div><div class="stat"><b>6</b><span>Forum sebagai pembicara</span></div><div class="stat"><b>3</b><span>Publikasi ilmiah</span></div><div class="stat"><b>2023</b><span>Penelaah Teknis Kebijakan</span></div></div>
+    <div class="stats" style="grid-column:1/-1"><div class="stat"><b>22</b><span>Capaian debat &amp; pidato</span></div><div class="stat"><b>6</b><span>Forum sebagai pembicara</span></div><div class="stat"><b>3</b><span>Publikasi ilmiah</span></div><div class="stat"><b>2023</b><span>Penelaah Teknis Kebijakan</span></div></div>
   </div>
 </header>
 
@@ -773,6 +527,19 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   </div>
 </section>
 
+<section class="gsec" id="gc-juri" aria-labelledby="gc-juri-t">
+  <div class="gcard">
+    <div class="gc-badge"><span class="pd" aria-hidden="true"></span>Game 2</div>
+    <div class="gc-score" data-score>0 / 5</div>
+    <div class="gc-intro">
+      <h3 id="gc-juri-t">Juri Debat</h3>
+      <p>Kamu jadi juri. Pilih argumen yang lebih kuat, lalu baca alasannya. Lima babak.</p>
+      <p class="gc-why">Debat bukan sekadar menang-menangan — ia melatih membaca argumen, menimbang bukti, dan menyanggah tanpa menyerang orang. Syaifuddin menekuni ini sejak 2015 dan menjadi best speaker nasional pada 2019.</p>
+    </div>
+    <div class="gc-stage" data-stage></div>
+  </div>
+</section>
+
 <section id="pengalaman">
   <div class="sec-head"><span class="no">02</span><h2>Pengalaman</h2><span class="en">Experience</span>
     <p>Jabatan, instansi, dan periode ditampilkan sebagaimana tertulis dalam daftar riwayat hidup.</p></div>
@@ -799,6 +566,19 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
           <div class="tl-body"><h4>Dialektika Laris</h4><p>Anggota</p></div></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="gsec" id="gc-tebak" aria-labelledby="gc-tebak-t">
+  <div class="gcard">
+    <div class="gc-badge"><span class="pd" aria-hidden="true"></span>Game 3</div>
+    <div class="gc-score" data-score>0 / 400</div>
+    <div class="gc-intro">
+      <h3 id="gc-tebak-t">Tebak Skor</h3>
+      <p>Seberapa jago menurut CV? Geser tebakanmu, lalu buka angka aslinya.</p>
+      <p class="gc-why">Skor di bawah adalah penilaian yang tertulis dalam daftar riwayat hidup — bukan sertifikasi atau hasil uji independen. Uji instingmu dulu sebelum membaca.</p>
+    </div>
+    <div class="gc-stage" data-stage></div>
   </div>
 </section>
 
@@ -905,6 +685,19 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   </div>
 </section>
 
+<section class="gsec" id="gc-beda" aria-labelledby="gc-beda-t">
+  <div class="gcard">
+    <div class="gc-badge"><span class="pd" aria-hidden="true"></span>Game 4</div>
+    <div class="gc-score" data-score>0</div>
+    <div class="gc-intro">
+      <h3 id="gc-beda-t">Cari yang Beda</h3>
+      <p>Delapan kata berasal dari CV, satu tidak. Temukan penyusupnya sebelum waktu habis.</p>
+      <p class="gc-why">Semua yang tertulis di halaman ini bisa dikenali dari isi CV: organisasi, publikasi, forum, dan peran. Satu kata sisipan hanya untuk menguji seberapa teliti kamu membaca.</p>
+    </div>
+    <div class="gc-stage" data-stage></div>
+  </div>
+</section>
+
 <section id="kontak">
   <div class="cta">
     <h2>Berpikir jernih. <em>Bergerak berarti.</em></h2>
@@ -940,5 +733,319 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   </div>
 </footer>
 
+<script>
+(function(){
+  'use strict';
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ICON = {
+    mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/></svg>',
+    pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 3.2-1 9.6-9.6-2.2-2.2L5 16.8 4 20Z"/><path d="m14.6 5.2 4.2 4.2"/></svg>',
+    users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.2"/><path d="M15.6 19.4A4.6 4.6 0 0 1 20.5 15"/></svg>',
+    trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5.2v1.6A3.2 3.2 0 0 0 8 9.8"/><path d="M16 5h2.8v1.6A3.2 3.2 0 0 1 16 9.8"/><path d="M12 12.5V16"/><path d="M9 20h6"/></svg>',
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h8.5A3.5 3.5 0 0 1 17 7v13H8.5A3.5 3.5 0 0 1 5 16.5v-13Z"/><path d="M17 20a3 3 0 0 0-3-3H5"/><path d="M9 8h4.5"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>'
+  };
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  /* ============ 1. KARTU INGATAN (hero) ============ */
+  var mem = (function(){
+    var card = document.getElementById('playcard');
+    if(!card) return null;
+    var stage = card.querySelector('[data-stage]'), scoreEl = card.querySelector('[data-score]');
+    var PAIRS = [
+      {s:'mic', l:'debat',      f:'Best Speaker Lomba Debat Mahasiswa Nasional 2019 — UIN Sunan Ampel.'},
+      {s:'pen', l:'desain',     f:'Graphic Designer di PT TBK Group, 2020–2021.'},
+      {s:'users', l:'sosiologi',f:'Sarjana Sosiologi UIN Sunan Kalijaga, lulus 2021.'},
+      {s:'trophy', l:'prestasi',f:'28 capaian lomba dan penghargaan sepanjang 2010–2024.'},
+      {s:'book', l:'publikasi', f:'3 tulisan terbit, salah satunya di Jurnal Sosiologi Reflektif.'},
+      {s:'doc', l:'layanan',    f:'Penelaah Teknis Kebijakan, Mahkamah Agung RI, sejak 2023.'}
+    ];
+    var first=null, lock=false, found=0, moves=0, timers=[];
+    function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+    function build(){
+      clearTimers();
+      first=null; lock=false; found=0; moves=0;
+      scoreEl.textContent = '0 / 6';
+      stage.innerHTML = '<div class="gm-mem"></div><p class="gm-fact" aria-live="polite"><b>Ini game — coba main.</b> Ketuk dua kartu untuk mencari pasangan.</p>';
+      var grid = stage.querySelector('.gm-mem');
+      var deck = shuffle(
+        PAIRS.map(function(p,i){ return {i:i,p:p}; })
+             .concat(PAIRS.map(function(p,i){ return {i:i,p:p}; }))
+      );
+      deck.forEach(function(c){
+        var b = document.createElement('button');
+        b.type='button'; b.className='gm-mc'; b.setAttribute('aria-label','Kartu tertutup');
+        b.innerHTML = '<span class="gm-mc-f"></span><span class="gm-mc-b">'+ICON[c.p.s]+'<em>'+c.p.l+'</em></span>';
+        b.addEventListener('click', function(){ pick(b,c); });
+        grid.appendChild(b);
+      });
+    }
+    function pick(b,c){
+      if(lock || b.classList.contains('on') || b.classList.contains('done')) return;
+      b.classList.add('on'); b.setAttribute('aria-label','Kartu '+c.p.l);
+      if(!first){ first = {b:b,c:c}; return; }
+      if(first.b === b) return;
+      moves++;
+      var face = stage.querySelector('.gm-fact');
+      if(first.c.i === c.i){
+        b.classList.add('done'); first.b.classList.add('done');
+        found++; face.textContent = c.p.f;
+        scoreEl.textContent = found + ' / 6';
+        first = null;
+        if(found === 6){
+          face.innerHTML = '<b>Selesai!</b> ' + moves + ' langkah. Sekarang cari tiga game lain di halaman ini.<button class="gm-btn gm-inline" data-again>Main lagi</button>';
+          face.querySelector('[data-again]').addEventListener('click', build);
+          markQuest('mem');
+        }
+      } else {
+        lock = true;
+        var a = first; first = null;
+        timers.push(setTimeout(function(){
+          a.b.classList.remove('on'); b.classList.remove('on'); lock = false;
+        }, reduce ? 260 : 620));
+      }
+    }
+    build();
+    return { reset: clearTimers };
+  })();
+
+  /* ============ 2. JURI DEBAT (sebelum Pengalaman) ============ */
+  var juri = (function(){
+    var card = document.getElementById('gc-juri');
+    if(!card) return null;
+    var stage = card.querySelector('[data-stage]'), scoreEl = card.querySelector('[data-score]');
+    var R = [
+      {t:'Media sosial & remaja',
+       a:{x:'Media sosial merusak remaja. Titik. Semua orang sudah tahu itu.', ok:false},
+       b:{x:'Remaja butuh literasi digital, bukan pelarangan — riset UNESCO 2023 menunjukkan edukasi lebih efektif.', ok:true},
+       w:'B memakai bukti dan menawarkan jalan keluar. “Semua orang tahu” adalah klaim tanpa dasar.'},
+      {t:'Anggaran & prioritas',
+       a:{x:'Perpustakaan desa layak ditambah anggaran karena kegiatan itu bagus dan bermanfaat.', ok:false},
+       b:{x:'Dari 1.200 pemuda hanya 40 memakai perpustakaan per bulan — perlu data pemakaian sebelum menambah anggaran.', ok:true},
+       w:'B mengangkat angka konkret. “Bagus dan bermanfaat” tidak bisa diuji.'},
+      {t:'Debat & etika',
+       a:{x:'Penanya tidak paham teknologi, jadi seluruh argumennya salah.', ok:false},
+       b:{x:'Argumen itu keliru karena datanya hanya dari satu kota — sampelnya perlu diperluas.', ok:true},
+       w:'Menyerang isi, bukan orang. Itu bedanya kritik dengan serangan pribadi.'},
+      {t:'Menilai kebijakan',
+       a:{x:'Kebijakan dianggap baik kalau pembuatnya ramah dan sering turun ke lapangan.', ok:false},
+       b:{x:'Kebijakan dinilai dari dampak terukur: capaian, biaya, dan siapa yang tertinggal.', ok:true},
+       w:'Ramah itu sifat orang. Yang bisa dinilai adalah hasil dan siapa yang tertinggal.'},
+      {t:'Menyanggah',
+       a:{x:'Saya tidak setuju dengan pendapat Anda.', ok:false},
+       b:{x:'Saya setuju sebagian, tetapi data Anda hanya dari satu kota — sampelnya perlu diperluas.', ok:true},
+       w:'Sanggahan yang baik mengakui bagian yang benar, lalu menunjuk celahnya.'}
+    ];
+    var i=0, hit=0;
+    function render(){
+      scoreEl.textContent = hit + ' / 5';
+      var r = R[i];
+      stage.innerHTML = '<span class="gm-tag">Babak '+(i+1)+' / 5 · '+r.t+'</span>'
+        + '<div class="gm-skill gm-q">Mana argumen yang lebih kuat?</div>'
+        + '<button class="gm-opt" data-k="a"><b>A</b><span>'+r.a.x+'</span></button>'
+        + '<button class="gm-opt" data-k="b"><b>B</b><span>'+r.b.x+'</span></button>'
+        + '<p class="gm-why" aria-live="polite"></p><div data-next></div>';
+      $$('.gm-opt', stage).forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var ok = r[btn.getAttribute('data-k')].ok;
+          $$('.gm-opt', stage).forEach(function(o){
+            o.disabled = true;
+            if(r[o.getAttribute('data-k')].ok) o.classList.add('ok');
+            else if(o === btn) o.classList.add('no');
+          });
+          stage.querySelector('.gm-why').textContent = (ok ? 'Tepat. ' : 'Belum tepat. ') + r.w;
+          if(ok){ hit++; scoreEl.textContent = hit + ' / 5'; }
+          var b2 = document.createElement('button');
+          b2.className = 'gm-btn wide';
+          if(i < 4){ b2.textContent = 'Babak berikutnya →'; b2.addEventListener('click', function(){ i++; render(); }); }
+          else { b2.textContent = 'Lihat hasil'; b2.addEventListener('click', end); }
+          stage.querySelector('[data-next]').appendChild(b2);
+        }, {once:true});
+      });
+    }
+    function end(){
+      var jul = hit===5 ? 'Ketua Juri' : hit>=3 ? 'Juri Senior' : 'Juri Pemula';
+      var msg = hit===5 ? 'Semua putusan tepat.' : hit>=3 ? 'Sebagian besar putusan tepat.' : 'Gampang menilai, sulit menimbang.';
+      scoreEl.textContent = hit + ' / 5';
+      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Hasil</span>'
+        + '<div class="gm-num">'+hit+'<small>/5</small></div>'
+        + '<div class="gm-skill" style="margin-top:5px">'+jul+'</div>'
+        + '<p class="gm-note">'+msg+'</p>'
+        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
+      stage.querySelector('[data-again]').addEventListener('click', function(){ i=0; hit=0; render(); });
+      markQuest('juri');
+    }
+    render();
+    return { reset: function(){} };
+  })();
+
+  /* ============ 3. TEBAK SKOR (sebelum Pendidikan) ============ */
+  var tebak = (function(){
+    var card = document.getElementById('gc-tebak');
+    if(!card) return null;
+    var stage = card.querySelector('[data-stage]'), scoreEl = card.querySelector('[data-score]');
+    var SK = [
+      {n:'Public Speaking & Debate', v:88},
+      {n:'2D Graphic & Animations', v:80},
+      {n:'Analytical Thinking', v:75},
+      {n:'Image Manipulation', v:55}
+    ];
+    var i=0, pts=0;
+    function render(){
+      scoreEl.textContent = pts + ' / 400';
+      var s = SK[i];
+      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Keahlian '+(i+1)+' / 4</span>'
+        + '<div class="gm-skill">'+s.n+'</div>'
+        + '<p class="gm-sub">Menurut Anda, berapa skornya di CV?</p>'
+        + '<div class="gm-num"><span data-out>50</span><small>%</small></div></div>'
+        + '<input class="gm-range" type="range" min="0" max="100" value="50" aria-label="Tebakan skor untuk '+s.n+'">'
+        + '<button class="gm-btn wide" data-lock>Buka jawaban</button>'
+        + '<div data-rev></div>';
+      var out = stage.querySelector('[data-out]'), rng = stage.querySelector('.gm-range');
+      rng.addEventListener('input', function(){ out.textContent = rng.value; });
+      stage.querySelector('[data-lock]').addEventListener('click', function(){
+        var g = +rng.value, d = Math.abs(g - s.v), got = Math.max(0, 100 - d*3);
+        pts += got; scoreEl.textContent = pts + ' / 400';
+        rng.disabled = true; this.textContent = 'Lanjut →';
+        stage.querySelector('[data-rev]').innerHTML = '<div class="gm-rev">'
+          + '<div><span>Tebak</span><b>'+g+'%</b></div>'
+          + '<div><span>Di CV</span><b>'+s.v+'%</b></div>'
+          + '<div><span>Poin</span><b>'+got+'</b></div></div>'
+          + '<p class="gm-note">'+(d===0 ? 'Persis!' : d<=5 ? 'Nyaris — selisih '+d+' poin.' : 'Selisih '+d+' poin.')+'</p>';
+        this.addEventListener('click', function(){
+          i++;
+          if(i < SK.length) render(); else end();
+        }, {once:true});
+      }, {once:true});
+    }
+    function end(){
+      var v = pts>=340 ? 'Pembaca CV' : pts>=220 ? 'Pengamat Tajam' : 'Penebak Berani';
+      scoreEl.textContent = pts + ' / 400';
+      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Hasil</span>'
+        + '<div class="gm-num">'+pts+'<small>/400</small></div>'
+        + '<div class="gm-skill" style="margin-top:5px">'+v+'</div>'
+        + '<p class="gm-note">Skor keahlian di CV adalah penilaian dokumen, bukan sertifikasi.</p>'
+        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
+      stage.querySelector('[data-again]').addEventListener('click', function(){ i=0; pts=0; render(); });
+      markQuest('tebak');
+    }
+    render();
+    return { reset: function(){} };
+  })();
+
+  /* ============ 4. CARI YANG BEDA (setelah Karya & Organisasi) ============ */
+  var beda = (function(){
+    var card = document.getElementById('gc-beda');
+    if(!card) return null;
+    var stage = card.querySelector('[data-stage]'), scoreEl = card.querySelector('[data-score]');
+    var IN  = ['Debat','Sosiologi','Desain','Kopma','Skripsi','Juri','Webinar','Latsar','Pidato','Moderator','Riset','Kebijakan','Prestasi','Editor','Musyawarah','Narasumber'];
+    var OUT = ['Kripto','Motor','Kucing','Sepak bola','Kopi susu','Drone','Memancing','Balap','Tanaman','Karaoke','Panjat tebing','Futsal'];
+    var score=0, left=30, timer=null, playing=false, gen=0, ended=false;
+    function stopTimers(){ clearInterval(timer); }
+    function tick(){
+      left -= 0.1;
+      if(left <= 0){ left = 0; playing = false; stopTimers(); scoreEl.textContent = score; end(); return; }
+      var bar = card.querySelector('.gm-timer i'); if(bar) bar.style.width = (left/30*100) + '%';
+      var lab = card.querySelector('[data-clock]'); if(lab) lab.textContent = left.toFixed(1)+'s';
+    }
+    function intro(){
+      clearInterval(timer); playing = false; ended = false; scoreEl.textContent = '0';
+      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Siap?</span>'
+        + '<p class="gm-note" style="margin:8px 0 4px">Delapan kata dari CV, satu penyusup. Anda punya 30 detik.</p>'
+        + '<button class="gm-btn wide" data-start>Mulai</button></div>';
+      stage.querySelector('[data-start]').addEventListener('click', start);
+    }
+    function start(){
+      score = 0; left = 30; playing = true; gen = 0;
+      scoreEl.textContent = '0';
+      round();
+      clearInterval(timer);
+      timer = setInterval(tick, 100);
+    }
+    function end(){
+      ended = true;
+      stage.innerHTML = '<div class="gm-center"><span class="gm-tag">Waktu habis</span>'
+        + '<div class="gm-num">'+score+'</div>'
+        + '<p class="gm-note">penyusup ditemukan</p>'
+        + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
+      stage.querySelector('[data-again]').addEventListener('click', intro);
+      markQuest('beda');
+    }
+    function round(){
+      gen++;
+      var picks = shuffle(IN.slice()).slice(0,8);
+      var odd = OUT[Math.floor(Math.random()*OUT.length)];
+      var all = shuffle(picks.concat([odd]));
+      var html = '<div class="gm-timer"><i style="width:'+(left/30*100)+'%"></i></div>'
+        + '<div class="gm-meta"><span>Waktu <b data-clock>'+left.toFixed(1)+'s</b></span><span>Skor <b>'+score+'</b></span></div>'
+        + '<div class="gm-words">';
+      all.forEach(function(w){ html += '<button class="gm-w" type="button">'+w+'</button>'; });
+      html += '</div><p class="gm-flash" aria-live="polite">Mana yang bukan dari CV?</p>';
+      stage.innerHTML = html;
+      $$('.gm-w', stage).forEach(function(b, n){
+        var w = all[n];
+        b.addEventListener('click', function(){
+          if(!playing || b.disabled) return;
+          if(w === odd){
+            b.classList.add('good'); score++;
+            scoreEl.textContent = score;
+            stage.querySelector('.gm-flash').textContent = 'Tepat! ' + odd + ' tidak ada di CV.';
+            markQuest('beda');
+            var my = gen;
+            setTimeout(function(){ if(playing && my === gen) round(); }, reduce ? 200 : 420);
+          } else {
+            b.classList.add('bad'); score = Math.max(0, score - 1);
+            scoreEl.textContent = score;
+            stage.querySelector('.gm-flash').textContent = 'Itu ada di CV. Coba lagi.';
+          }
+        }, {once:true});
+      });
+    }
+    intro();
+    return { reset: function(){ playing = false; stopTimers(); } };
+  })();
+
+  /* ============ NARASI MISI ============ */
+  function markQuest(key){
+    var el = document.querySelector('[data-quest="'+key+'"]');
+    if(!el || el.classList.contains('done')) return;
+    el.classList.add('done');
+    var chip = el.querySelector('[data-quest-state]');
+    if(chip) chip.textContent = 'Selesai';
+    var rows = $$('.quest-row');
+    var done = rows.filter(function(r){ return r.classList.contains('done'); }).length;
+    var count = document.querySelector('[data-quest-count]');
+    if(count) count.textContent = done + ' / ' + rows.length;
+    var lead = document.querySelector('[data-quest-lead]');
+    if(lead && done === rows.length){
+      lead.innerHTML = '<b>Semua game selesai.</b> Kamu sudah menyusuri seluruh CV — silakan lanjut ke bagian Kontak.';
+    } else if(lead && done > 0){
+      lead.innerHTML = 'Bagus. Masih ada <b>' + (rows.length - done) + ' game</b> lain di sepanjang halaman ini.';
+    }
+  }
+  // buka akses fungsi penanda ke modul di atas (deklarasi fungsi di-hoist, jadi aman)
+
+
+  /* ============ NAVIGASI KARTU GAME ============ */
+  $$('.gcard [data-jump]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = document.querySelector(a.getAttribute('data-jump'));
+      if(!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+      var focusEl = target.querySelector('.gm-btn, .gm-opt, .gm-mc, button, input');
+      if(focusEl) setTimeout(function(){ focusEl.focus({preventScroll:true}); }, reduce ? 50 : 480);
+    });
+  });
+
+  var mods = { mem: mem, juri: juri, tebak: tebak, beda: beda };
+  window.__games = {
+    reset: function(k){ if(mods[k] && mods[k].reset) mods[k].reset(); },
+    ready: Object.keys(mods).filter(function(k){ return mods[k]; })
+  };
+})();
+</script>
 </body>
 </html>
