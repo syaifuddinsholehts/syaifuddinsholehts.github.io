@@ -394,7 +394,13 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .gc-stage{min-height:0}
   .gm-btn{font-size:11px;padding:8px 12px}
   .gm-opt{font-size:10.5px;padding:9px 10px}
-  .carousel{padding:16px 14px 13px;margin-top:14px}
+  .carousel{display:block;padding:16px 14px 13px;margin-top:14px}
+  .car-track{display:flex;gap:10px;overflow-x:auto}
+  .car-slide{display:flex;flex-direction:column;flex:0 0 86%}
+  .car-head{margin-bottom:10px}
+  .car-dots,.car-status{display:flex}
+  .car-dots{gap:4px}
+  .car-status{display:block;margin-left:auto}
   .car-slide{padding:13px 14px}
   .car-slide h4{font-size:13px}
   .quest{padding:13px 14px}
@@ -674,18 +680,21 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         <li><strong>4 delegasi</strong><span>2013 – 2019</span></li>
         <li><strong>3 seminar &amp; pelatihan</strong><span>2015 – 2018</span></li>
       </ul>
-      <p class="footnote">Dari forum nasional PIONIR di Malang sampai pelatihan kader pemimpin muda — daftar lengkapnya ada di kartu bergeser di bawah ini. Kartu berpindah sendiri, tapi bisa juga digeser atau diklik panahnya.</p>
+      <p class="footnote">Rincian tiap kegiatan ada di kartu bergeser pada bagian berikutnya.</p>
     </div>
   </div>
+
+  <div class="sec-head" style="margin-top:30px"><span class="no">03a</span><h2 style="font-size:clamp(20px,2.4vw,25px)">Delegasi, Seminar &amp; Pelatihan</h2><span class="en">Track record</span>
+    <p>Empat delegasi dan tiga seminar/pelatihan pilihan — kartu bergeser sendiri, bisa juga digeser manual.</p></div>
 
   <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Delegasi dan seminar serta pelatihan">
     <div class="car-head">
       <h3 class="mini">Delegasi &amp; seminar · Delegations &amp; seminars</h3>
       <div class="car-nav">
-        <button type="button" class="car-btn" data-prev aria-label="Kegiatan sebelumnya">
+        <button type="button" class="car-btn js-prev" aria-label="Kegiatan sebelumnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
         </button>
-        <button type="button" class="car-btn" data-next aria-label="Kegiatan berikutnya">
+        <button type="button" class="car-btn js-next" aria-label="Kegiatan berikutnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
         </button>
       </div>
@@ -978,7 +987,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         + '<div class="gm-skill gm-q">Mana argumen yang lebih kuat?</div>'
         + '<button class="gm-opt" data-k="a"><b>A</b><span>'+r.a.x+'</span></button>'
         + '<button class="gm-opt" data-k="b"><b>B</b><span>'+r.b.x+'</span></button>'
-        + '<p class="gm-why" aria-live="polite"></p><div data-next></div>';
+        + '<p class="gm-why" aria-live="polite"></p><div class="gm-next"></div>';
       $$('.gm-opt', stage).forEach(function(btn){
         btn.addEventListener('click', function(){
           var ok = r[btn.getAttribute('data-k')].ok;
@@ -993,7 +1002,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
           b2.className = 'gm-btn wide';
           if(i < 4){ b2.textContent = 'Babak berikutnya →'; b2.addEventListener('click', function(){ i++; render(); }); }
           else { b2.textContent = 'Lihat hasil'; b2.addEventListener('click', end); }
-          stage.querySelector('[data-next]').appendChild(b2);
+          stage.querySelector('.gm-next').appendChild(b2);
         }, {once:true});
       });
     }
@@ -1155,8 +1164,8 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
     var slides = Array.prototype.slice.call(root.querySelectorAll('.car-slide'));
     var dotsBox = root.querySelector('[data-dots]');
     var status = root.querySelector('[data-status]');
-    var prevBtn = root.querySelector('[data-prev]');
-    var nextBtn = root.querySelector('[data-next]');
+    var prevBtn = root.querySelector('.js-prev');
+    var nextBtn = root.querySelector('.js-next');
     if(!track || !slides.length) return;
 
     var idx = 0, timer = null, paused = false, inView = true;
