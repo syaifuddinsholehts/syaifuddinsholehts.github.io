@@ -23,7 +23,8 @@
 :root{--paper:#F4F3ED;--forest:#203C35;--ink:#1C2924;--lilac:#E3DDEF;--lime:#D6EB78;
   --line:rgba(32,60,53,.14);--muted:rgba(28,41,36,.62);--card:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;
   font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
@@ -84,10 +85,10 @@ section{padding:52px 0 6px}
   color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
 .sec-head p{flex-basis:100%;margin:0;max-width:72ch;color:var(--muted);font-size:14.5px}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;min-width:0}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
 @media (max-width:860px){.two{grid-template-columns:1fr}}
-.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two-eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media (max-width:860px){.two-eq{grid-template-columns:1fr}}
 
 /* profil */
@@ -325,8 +326,8 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 }
 
 /* ===== CAROUSEL REKAM JEJAK (di dalam panel) ===== */
-.track-panel{padding:18px 18px 15px}
-.carousel{min-width:0}
+.track-panel{padding:18px 18px 15px;overflow:hidden;display:flex;flex-direction:column}
+.carousel{min-width:0;display:flex;flex-direction:column;flex:1}
 .car-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .car-head-txt{min-width:0}
 .car-head h3.mini{display:block;margin:0;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
@@ -337,7 +338,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 .car-btn svg{width:15px;height:15px}
 .car-btn:hover{background:var(--lime);border-color:rgba(32,60,53,.3)}
 .car-btn:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
-.car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+.car-track{display:flex;gap:12px;min-width:0;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
   padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-ms-overflow-style:none}
 .car-track::-webkit-scrollbar{display:none}
 .car-track:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:12px}
@@ -352,7 +353,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 .b-train{background:rgba(32,60,53,.12);color:var(--forest)}
 .car-slide h4{margin:0;font-size:13px;font-weight:600;line-height:1.38;color:var(--ink)}
 .car-slide p{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
-.car-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
 .car-dots{display:flex;gap:5px;flex-wrap:wrap}
 .car-dots button{width:6px;height:6px;border-radius:50%;border:none;padding:0;cursor:pointer;
   background:rgba(32,60,53,.22);transition:background .18s,width .18s}
@@ -469,10 +470,11 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   h3,h4,h5{break-after:avoid}
   a{text-decoration:none}
 }
-/* kartu: 2-up di panel, 3-up saat panel melebar, 1-up di ponsel */
+/* kartu: 2-up di panel, 86% di ponsel */
 @media (max-width:560px){
   .car-slide{flex-basis:86%;padding:12px 13px}
   .car-head{flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .car-head-txt{flex:1 1 100%}
   .car-nav{margin-left:auto}
   .car-head h3.mini{font-size:9.5px}
   .car-sub{font-size:10px}
