@@ -173,9 +173,6 @@ section{padding:52px 0 6px}
 .orgs li:first-child{border-top:0}
 .orgs strong{color:var(--forest);font-weight:600}
 .orgs span{color:var(--muted);font-size:12.5px;text-align:right}
-.deleg{list-style:none;margin:12px 0 0;padding:0}
-.deleg li{display:flex;gap:12px;font-size:13.5px;padding:6px 0;color:var(--ink)}
-.deleg b{color:var(--forest);flex:none;width:38px}
 
 /* kontak */
 .cta{background:var(--forest);border-radius:22px;padding:40px 34px;color:var(--paper);text-align:center}
@@ -327,6 +324,41 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .gsec,.quest{display:none}
 }
 
+/* ===== CAROUSEL DELEGASI & SEMINAR ===== */
+.carousel{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px 16px}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.car-head .mini{margin:0}
+.car-nav{display:flex;gap:6px;flex:none}
+.car-btn{width:30px;height:30px;border-radius:50%;background:#FBFBF7;border:1px solid var(--line);
+  display:grid;place-items:center;cursor:pointer;color:var(--forest);padding:0;transition:background .15s,border-color .15s}
+.car-btn svg{width:15px;height:15px}
+.car-btn:hover{background:var(--lime);border-color:rgba(32,60,53,.3)}
+.car-btn:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:12px}
+.car-slide{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start;background:#FBFBF7;
+  border:1px solid var(--line);border-radius:15px;padding:15px 16px;display:flex;flex-direction:column;gap:6px}
+.cs-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cs-year{font-size:12.5px;font-weight:700;color:var(--forest);letter-spacing:-.01em}
+.cs-badge{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:3px 8px}
+.b-deleg{background:var(--lilac);color:var(--forest)}
+.b-sem{background:rgba(214,235,120,.75);color:var(--forest)}
+.b-train{background:rgba(32,60,53,.12);color:var(--forest)}
+.car-slide h4{margin:0;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
+.car-slide p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.car-dots{display:flex;gap:5px;flex-wrap:wrap}
+.car-dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;cursor:pointer;
+  background:rgba(32,60,53,.22);transition:background .18s,width .18s}
+.car-dots button[aria-current="true"]{background:var(--forest);width:20px;border-radius:99px}
+.car-dots button:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.car-status{margin:0;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:860px){.car-slide{flex-basis:calc((100% - 12px)/2)}}
+@media (max-width:560px){.car-slide{flex-basis:86%}}
+
 /* ===== PONSEL ===== */
 @media (max-width:720px){
   .wrap{padding:0 18px}
@@ -362,6 +394,9 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .gc-stage{min-height:0}
   .gm-btn{font-size:11px;padding:8px 12px}
   .gm-opt{font-size:10.5px;padding:9px 10px}
+  .carousel{padding:16px 14px 13px;margin-top:14px}
+  .car-slide{padding:13px 14px}
+  .car-slide h4{font-size:13px}
   .quest{padding:13px 14px}
   .quest-lead{font-size:11.5px}
   .quest-links span{font-size:10px;padding:4px 9px}
@@ -459,7 +494,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .init p{font-size:9.5px;margin-bottom:6px}
   .orgs li{padding:4.5px 0;font-size:10px}
   .orgs span{font-size:9px}
-  .deleg li{font-size:9.5px;padding:3px 0}
   .cta{padding:16px 14px;border-radius:12px}
   .cta h2{font-size:19px}
   .cta p{font-size:10.5px;margin-bottom:10px}
@@ -635,15 +669,69 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
       <ul class="tl"><li class="tl-item"><span class="tl-dot"></span><div class="tl-period">2017 — 2021</div><div class="tl-body"><h4>Sarjana (S1) Sosiologi — S.Sos.</h4><p>Universitas Islam Negeri Sunan Kalijaga, Yogyakarta</p></div></li><li class="tl-item"><span class="tl-dot"></span><div class="tl-period">2013 — 2016</div><div class="tl-body"><h4>Multimedia (SMK)</h4><p>SMKN 1 Rangas, Mamuju</p></div></li></ul>
     </div>
     <div class="panel">
-      <h3 class="mini">Delegasi · Delegations</h3>
-      <ul class="deleg"><li><b>2019</b>PIONIR IX PTKIN Nasional — Malang · Delegasi UIN Sunan Kalijaga</li><li><b>2017</b>Student Interfaith Peace Camp by YIPC — Yogyakarta · Delegasi UIN Sunan Kalijaga</li><li><b>2014</b>Pelatihan Pemantapan Kader Pemimpin Muda Berkarakter · Delegasi Provinsi Sulawesi Barat</li><li><b>2013</b>Lomba Debat Bahasa Indonesia SMK Tingkat Nasional · Delegasi Provinsi Sulawesi Barat</li></ul>
-      <div class="divide"></div>
-      <h3 class="mini">Seminar &amp; pelatihan pilihan</h3>
-      <ul class="deleg">
-        <li><b>2018</b>Seminar Politik “Generasi Milenial di Pemilu 2019” — DEMA UIN Sunan Kalijaga</li>
-        <li><b>2018</b>Seminar Integritas “Yang Muda Melawan Korupsi” — GPMK &amp; DEMA Fishum</li>
-        <li><b>2015</b>Asean Goes to School (AGtS) — Kementerian Luar Negeri RI</li>
+      <h3 class="mini">Rekam jejak · Track record</h3>
+      <ul class="orgs">
+        <li><strong>4 delegasi</strong><span>2013 – 2019</span></li>
+        <li><strong>3 seminar &amp; pelatihan</strong><span>2015 – 2018</span></li>
       </ul>
+      <p class="footnote">Dari forum nasional PIONIR di Malang sampai pelatihan kader pemimpin muda — daftar lengkapnya ada di kartu bergeser di bawah ini. Kartu berpindah sendiri, tapi bisa juga digeser atau diklik panahnya.</p>
+    </div>
+  </div>
+
+  <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Delegasi dan seminar serta pelatihan">
+    <div class="car-head">
+      <h3 class="mini">Delegasi &amp; seminar · Delegations &amp; seminars</h3>
+      <div class="car-nav">
+        <button type="button" class="car-btn" data-prev aria-label="Kegiatan sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="car-btn" data-next aria-label="Kegiatan berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="car-track" data-track tabindex="0" aria-label="Daftar kegiatan, gunakan panah kiri dan kanan">
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="1 dari 7">
+        <div class="cs-top"><span class="cs-year">2019</span><span class="cs-badge b-deleg">Delegasi</span></div>
+        <h4>PIONIR IX PTKIN Nasional</h4>
+        <p>Malang · Delegasi UIN Sunan Kalijaga</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="2 dari 7">
+        <div class="cs-top"><span class="cs-year">2017</span><span class="cs-badge b-deleg">Delegasi</span></div>
+        <h4>Student Interfaith Peace Camp</h4>
+        <p>Yogyakarta · YIPC · Delegasi UIN Sunan Kalijaga</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="3 dari 7">
+        <div class="cs-top"><span class="cs-year">2014</span><span class="cs-badge b-deleg">Delegasi</span></div>
+        <h4>Pelatihan Pemantapan Kader Pemimpin Muda Berkarakter</h4>
+        <p>Delegasi Provinsi Sulawesi Barat</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="4 dari 7">
+        <div class="cs-top"><span class="cs-year">2013</span><span class="cs-badge b-deleg">Delegasi</span></div>
+        <h4>Lomba Debat Bahasa Indonesia SMK Tingkat Nasional</h4>
+        <p>Delegasi Provinsi Sulawesi Barat</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="5 dari 7">
+        <div class="cs-top"><span class="cs-year">2018</span><span class="cs-badge b-sem">Seminar</span></div>
+        <h4>Seminar Politik “Generasi Milenial di Pemilu 2019”</h4>
+        <p>DEMA UIN Sunan Kalijaga</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="6 dari 7">
+        <div class="cs-top"><span class="cs-year">2018</span><span class="cs-badge b-sem">Seminar</span></div>
+        <h4>Seminar Integritas “Yang Muda Melawan Korupsi”</h4>
+        <p>GPMK &amp; DEMA Fishum</p>
+      </article>
+      <article class="car-slide" role="group" aria-roledescription="slide" aria-label="7 dari 7">
+        <div class="cs-top"><span class="cs-year">2015</span><span class="cs-badge b-train">Pelatihan</span></div>
+        <h4>Asean Goes to School (AGtS)</h4>
+        <p>Kementerian Luar Negeri RI</p>
+      </article>
+    </div>
+
+    <div class="car-foot">
+      <div class="car-dots" data-dots aria-label="Pilih kartu kegiatan"></div>
+      <p class="car-status" data-status aria-live="polite">1 / 7</p>
     </div>
   </div>
 </section>
@@ -1058,6 +1146,109 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
       if(focusEl) setTimeout(function(){ focusEl.focus({preventScroll:true}); }, reduce ? 50 : 480);
     });
   });
+
+  /* ============ CAROUSEL DELEGASI & SEMINAR ============ */
+  (function(){
+    var root = document.querySelector('.carousel');
+    if(!root) return;
+    var track = root.querySelector('[data-track]');
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.car-slide'));
+    var dotsBox = root.querySelector('[data-dots]');
+    var status = root.querySelector('[data-status]');
+    var prevBtn = root.querySelector('[data-prev]');
+    var nextBtn = root.querySelector('[data-next]');
+    if(!track || !slides.length) return;
+
+    var idx = 0, timer = null, paused = false, inView = true;
+    var AUTOPLAY = 4200;
+
+    // bangun titik navigasi
+    slides.forEach(function(_, n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-current', n === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Kartu ' + (n+1));
+      b.addEventListener('click', function(){ go(n, true); });
+      dotsBox.appendChild(b);
+    });
+    var dots = Array.prototype.slice.call(dotsBox.children);
+
+    function markDots(){
+      dots.forEach(function(d, n){ d.setAttribute('aria-current', n === idx ? 'true' : 'false'); });
+      if(status) status.textContent = (idx+1) + ' / ' + slides.length;
+    }
+    function go(n, userAction){
+      idx = (n + slides.length) % slides.length;
+      var slide = slides[idx];
+      // geser berdasarkan posisi kartu, bukan lebar track
+      track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      markDots();
+      if(userAction){ pause(); restart(); }
+    }
+    function next(){ go(idx + 1); }
+    function start(){
+      stop();
+      if(reduce || document.hidden || !inView) return;
+      timer = setInterval(function(){ if(!paused) next(); }, AUTOPLAY);
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function pause(){ paused = true; stop(); }
+    function restart(){ paused = false; start(); }
+
+    // kontrol manual
+    prevBtn.addEventListener('click', function(){ go(idx - 1, true); });
+    nextBtn.addEventListener('click', function(){ go(idx + 1, true); });
+
+    // keyboard
+    track.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ e.preventDefault(); go(idx + 1, true); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); go(idx - 1, true); }
+      if(e.key === 'Home'){ e.preventDefault(); go(0, true); }
+      if(e.key === 'End'){ e.preventDefault(); go(slides.length - 1, true); }
+    });
+
+    // geser manual -> sinkronkan titik
+    var scrollTimer = null;
+    track.addEventListener('scroll', function(){
+      if(scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function(){
+        var nearest = 0, best = Infinity;
+        slides.forEach(function(sl, n){
+          var d = Math.abs(sl.offsetLeft - track.offsetLeft - track.scrollLeft);
+          if(d < best){ best = d; nearest = n; }
+        });
+        if(nearest !== idx){ idx = nearest; markDots(); }
+      }, 90);
+    }, {passive:true});
+
+    // berhenti saat disentuh / kursor di atasnya / fokus keyboard
+    ['pointerdown','mouseenter','focusin'].forEach(function(ev){
+      root.addEventListener(ev, pause);
+    });
+    ['mouseleave','focusout'].forEach(function(ev){
+      root.addEventListener(ev, function(){ if(!document.hidden) restart(); });
+    });
+    track.addEventListener('touchend', function(){ setTimeout(restart, 2600); }, {passive:true});
+
+    // hemat: berhenti saat tab tidak aktif atau carousel di luar layar
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        inView ? start() : stop();
+      }, {threshold:.2}).observe(root);
+    }
+
+    // hormati prefers-reduced-motion: tanpa autoplay
+    markDots();
+    start();
+    window.__carousel = {
+      go: function(n){ go(n, true); },
+      count: function(){ return slides.length; },
+      current: function(){ return idx; },
+      playing: function(){ return !!timer && !paused; }
+    };
+  })();
 
   var mods = { mem: mem, juri: juri, tebak: tebak, beda: beda };
   window.__games = {
