@@ -293,27 +293,15 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 /* ===== NARASI TANTANGAN ===== */
-.quest{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px 12px}
-.quest-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px;
-  font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
-.quest-head [data-quest-count]{background:var(--forest);color:var(--paper);border-radius:999px;
-  padding:2px 8px;font-size:9.5px;letter-spacing:.04em}
-.quest-lead{margin:0 0 11px;font-size:12px;line-height:1.55;color:var(--ink)}
+.quest{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.quest-head{margin:0 0 6px;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.quest-lead{margin:0 0 10px;font-size:12px;line-height:1.55;color:var(--ink)}
 .quest-lead b{color:var(--forest)}
-.quest-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dashed rgba(32,60,53,.2);
-  text-decoration:none;color:inherit;transition:opacity .15s}
-.quest-row:hover .ql b{text-decoration:underline}
-.quest-row .qn{flex:none;width:19px;height:19px;border-radius:50%;background:var(--lilac);color:var(--forest);
-  display:grid;place-items:center;font-size:10px;font-weight:700}
-.quest-row .ql{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.quest-row .ql b{font-size:12px;color:var(--forest);line-height:1.3}
-.quest-row .ql small{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.quest-row .qs{flex:none;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  color:var(--muted);background:#FBFBF7;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
-.quest-row.done .qn{background:var(--lime)}
-.quest-row.done .qs{background:var(--lime);color:var(--forest);border-color:rgba(32,60,53,.25)}
-.quest-row.done .qs::before{content:"✓ "}
-.quest-row:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:8px}
+.quest-links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.quest-links span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;
+  color:var(--forest);background:#FBFBF7;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.quest-links span b{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;
+  background:var(--lilac);font-size:8.5px;color:var(--forest)}
 
 /* ===== KARTU GAME DI DALAM ALUR CV ===== */
 .gsec{padding:30px 0 4px;scroll-margin-top:78px}
@@ -337,6 +325,73 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 }
 @media print{
   .gsec,.quest{display:none}
+}
+
+/* ===== PONSEL ===== */
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .nav-in{padding:9px 18px;gap:10px}
+  .nav .wm{height:22px}
+  .nav-links{gap:0}
+  .nav-links a{font-size:12px;padding:6px 8px}
+  .hero{padding:34px 0 34px}
+  .hero-grid{gap:22px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .eyebrow{font-size:10px;letter-spacing:.14em}
+  .hero .nick{font-size:14px}
+  .role{font-size:15px}
+  .tagline{font-size:19px;margin-bottom:16px}
+  .contact-row{gap:7px;margin-bottom:20px}
+  .chip{font-size:11.5px;padding:7px 11px;max-width:100%}
+  .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn{font-size:12.5px;padding:9px 15px}
+  .playcard{height:auto;padding:44px 12px 12px}
+  .pc-stage{min-height:0;overflow:visible;padding-right:0}
+  .pc-kicker{font-size:9.5px}
+  .gm-mem{gap:5px}
+  .gm-mc{border-radius:9px}
+  .gm-mc-b svg{width:17px;height:17px}
+  .gm-fact{font-size:10px;min-height:0}
+  .gm-words{gap:4px}
+  .gm-w{font-size:9px;min-height:36px;padding:7px 2px}
+  .gsec{padding:22px 0 2px;scroll-margin-top:64px}
+  .gcard{padding:42px 14px 14px;border-radius:18px;gap:12px}
+  .gc-intro h3{font-size:17px}
+  .gc-intro > p{font-size:12.5px}
+  .gc-why{font-size:11px}
+  .gc-stage{min-height:0}
+  .gm-btn{font-size:11px;padding:8px 12px}
+  .gm-opt{font-size:10.5px;padding:9px 10px}
+  .quest{padding:13px 14px}
+  .quest-lead{font-size:11.5px}
+  .quest-links span{font-size:10px;padding:4px 9px}
+  section{padding:38px 0 4px}
+  .sec-head{margin-bottom:16px;gap:10px}
+  .sec-head .no{font-size:22px}
+  .sec-head .en{font-size:10px;padding:4px 9px}
+  .panel{padding:18px 16px;border-radius:16px}
+  .bio p{font-size:14px}
+  .quote p{font-size:18px}
+  .tl-body h4{font-size:15px}
+  .ach{columns:1}
+  .cta{padding:28px 18px}
+  .disclaim{font-size:11.5px;padding:14px 16px}
+  footer{margin-top:36px;padding:20px 0 40px}
+  .stats{gap:8px;margin-top:22px}
+  .stat{padding:11px 12px}
+  .stat b{font-size:22px}
+  .stat span{font-size:11px}
+}
+@media (max-width:430px){
+  .wrap{padding:0 14px}
+  .hero h1{font-size:32px}
+  .tagline{font-size:17px}
+  .chip{font-size:10.5px;padding:6px 9px;gap:6px}
+  .gm-w{font-size:8.5px}
+  .quest-links{gap:5px}
+  .quest-links span{font-size:9.5px}
+  .gcard{padding:40px 12px 12px}
+  .gc-intro h3{font-size:16px}
 }
 
 @media print{
@@ -456,23 +511,13 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         </aside>
 
         <div class="quest">
-          <p class="quest-head">Tantangan <span data-quest-count>0 / 3</span></p>
-          <p class="quest-lead" data-quest-lead>Selesaikan kartu di atas, lalu temukan <b>tiga game lain</b> yang tersebar di sepanjang CV ini.</p>
-          <a class="quest-row" href="#gc-juri" data-jump="#gc-juri" data-quest="juri">
-            <span class="qn">2</span>
-            <span class="ql"><b>Juri Debat</b><small>sebelum Pengalaman</small></span>
-            <span class="qs" data-quest-state>Belum</span>
-          </a>
-          <a class="quest-row" href="#gc-tebak" data-jump="#gc-tebak" data-quest="tebak">
-            <span class="qn">3</span>
-            <span class="ql"><b>Tebak Skor</b><small>sebelum Pendidikan</small></span>
-            <span class="qs" data-quest-state>Belum</span>
-          </a>
-          <a class="quest-row" href="#gc-beda" data-jump="#gc-beda" data-quest="beda">
-            <span class="qn">4</span>
-            <span class="ql"><b>Cari yang Beda</b><small>setelah Karya &amp; Organisasi</small></span>
-            <span class="qs" data-quest-state>Belum</span>
-          </a>
+          <p class="quest-head">Tantangan</p>
+          <p class="quest-lead">Masih ada <b>tiga game menarik</b> lain yang tersebar di sepanjang CV ini — mulai dari kartu di atas, lalu temukan sisanya.</p>
+          <p class="quest-links">
+            <span><b>2</b> Juri Debat</span>
+            <span><b>3</b> Tebak Skor</span>
+            <span><b>4</b> Cari yang Beda</span>
+          </p>
         </div>
       </div>
 
@@ -795,9 +840,8 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         scoreEl.textContent = found + ' / 6';
         first = null;
         if(found === 6){
-          face.innerHTML = '<b>Selesai!</b> ' + moves + ' langkah. Sekarang cari tiga game lain di halaman ini.<button class="gm-btn gm-inline" data-again>Main lagi</button>';
+          face.innerHTML = '<b>Selesai!</b> ' + moves + ' langkah. Masih ada tiga game lain di halaman ini.<button class="gm-btn gm-inline" data-again>Main lagi</button>';
           face.querySelector('[data-again]').addEventListener('click', build);
-          markQuest('mem');
         }
       } else {
         lock = true;
@@ -875,7 +919,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         + '<p class="gm-note">'+msg+'</p>'
         + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
       stage.querySelector('[data-again]').addEventListener('click', function(){ i=0; hit=0; render(); });
-      markQuest('juri');
     }
     render();
     return { reset: function(){} };
@@ -929,7 +972,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         + '<p class="gm-note">Skor keahlian di CV adalah penilaian dokumen, bukan sertifikasi.</p>'
         + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
       stage.querySelector('[data-again]').addEventListener('click', function(){ i=0; pts=0; render(); });
-      markQuest('tebak');
     }
     render();
     return { reset: function(){} };
@@ -971,7 +1013,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         + '<p class="gm-note">penyusup ditemukan</p>'
         + '<button class="gm-btn wide" data-again>Main lagi</button></div>';
       stage.querySelector('[data-again]').addEventListener('click', intro);
-      markQuest('beda');
     }
     function round(){
       gen++;
@@ -992,7 +1033,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
             b.classList.add('good'); score++;
             scoreEl.textContent = score;
             stage.querySelector('.gm-flash').textContent = 'Tepat! ' + odd + ' tidak ada di CV.';
-            markQuest('beda');
             var my = gen;
             setTimeout(function(){ if(playing && my === gen) round(); }, reduce ? 200 : 420);
           } else {
@@ -1006,27 +1046,6 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
     intro();
     return { reset: function(){ playing = false; stopTimers(); } };
   })();
-
-  /* ============ NARASI MISI ============ */
-  function markQuest(key){
-    var el = document.querySelector('[data-quest="'+key+'"]');
-    if(!el || el.classList.contains('done')) return;
-    el.classList.add('done');
-    var chip = el.querySelector('[data-quest-state]');
-    if(chip) chip.textContent = 'Selesai';
-    var rows = $$('.quest-row');
-    var done = rows.filter(function(r){ return r.classList.contains('done'); }).length;
-    var count = document.querySelector('[data-quest-count]');
-    if(count) count.textContent = done + ' / ' + rows.length;
-    var lead = document.querySelector('[data-quest-lead]');
-    if(lead && done === rows.length){
-      lead.innerHTML = '<b>Semua game selesai.</b> Kamu sudah menyusuri seluruh CV — silakan lanjut ke bagian Kontak.';
-    } else if(lead && done > 0){
-      lead.innerHTML = 'Bagus. Masih ada <b>' + (rows.length - done) + ' game</b> lain di sepanjang halaman ini.';
-    }
-  }
-  // buka akses fungsi penanda ke modul di atas (deklarasi fungsi di-hoist, jadi aman)
-
 
   /* ============ NAVIGASI KARTU GAME ============ */
   $$('.gcard [data-jump]').forEach(function(a){
