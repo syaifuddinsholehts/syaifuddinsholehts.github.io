@@ -196,8 +196,19 @@ footer p{margin:0 0 7px;max-width:86ch}
 footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 
 /* ===== KARTU MINI GAME (pengganti kartu identitas) ===== */
-.playcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 10px;
-  display:flex;flex-direction:column;gap:10px;height:430px}
+.playcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:13px 14px 10px;
+  display:flex;flex-direction:column;gap:9px;height:462px}
+.pc-play{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--forest);background:rgba(214,235,120,.75);border-radius:999px;
+  padding:4px 10px 4px 8px;margin-bottom:9px;width:fit-content}
+.pc-play .pd{position:relative;width:6px;height:6px;border-radius:50%;background:var(--forest);flex:none}
+.pc-play .pd::after{content:"";position:absolute;inset:-3px;border-radius:50%;
+  border:1.5px solid var(--forest);opacity:.45;animation:pcPing 2.4s ease-out infinite}
+@keyframes pcPing{0%{transform:scale(.55);opacity:.5}70%,100%{transform:scale(1.75);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pc-play .pd::after{animation:none}}
+.pc-menu-label{display:flex;align-items:center;gap:7px;margin:0 2px 7px;font-size:9px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pc-menu-label::after{content:"";flex:1;height:1px;background:var(--line)}
 .pc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1px 3px 0}
 .pc-kicker{font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
 .pc-score{font-size:11px;font-weight:700;color:var(--forest);background:rgba(214,235,120,.6);
@@ -395,6 +406,8 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
         <a class="btn ghost" href="#profil">Lihat profil lengkap ↓</a>
       </div>
       <aside class="playcard" id="playcard" aria-label="Mini game dari CV Syaifuddin">
+  <div class="pc-play"><span class="pd" aria-hidden="true"></span>Bisa dimainkan</div>
+
   <div class="pc-head">
     <span class="pc-kicker" data-kicker>Kartu Ingatan</span>
     <span class="pc-score" data-score>0 / 6</span>
@@ -402,6 +415,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
 
   <div class="pc-stage" data-stage></div>
 
+  <p class="pc-menu-label">Pilih game</p>
   <div class="pc-menu" role="tablist" aria-label="Pilih mini game">
     <button type="button" role="tab" aria-selected="true" aria-controls="playcard" data-game="mem">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.6"/></svg>
@@ -459,7 +473,7 @@ footer .wm{height:20px;width:auto;display:block;margin-bottom:12px}
       clearTimers();
       first=null; lock=false; found=0; moves=0;
       scoreEl.textContent = '0 / 6';
-      stage.innerHTML = '<div class="gm-mem"></div><p class="gm-fact" aria-live="polite">Ketuk dua kartu untuk mencari pasangan.</p>';
+      stage.innerHTML = '<div class="gm-mem"></div><p class="gm-fact" aria-live="polite"><b>Ini game — coba main.</b> Ketuk dua kartu untuk mencari pasangan.</p>';
       var grid = $('.gm-mem');
       var deck = shuffle(
         PAIRS.map(function(p,i){ return {i:i,p:p}; })
